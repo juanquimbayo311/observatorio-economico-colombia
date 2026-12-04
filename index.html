@@ -333,6 +333,124 @@
     }
     .qs-dismiss:hover { background: rgba(15, 41, 66, 0.08); color: var(--navy); }
 
+    /* Simulador Intuitivo: Mi Presupuesto (Alzas y Bajas) */
+    .budget-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .budget-expense-list {
+      display: grid;
+      gap: 10px;
+    }
+    .budget-expense-row {
+      display: grid;
+      grid-template-columns: 1fr 145px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+    }
+    .budget-expense-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .budget-expense-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .budget-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .budget-tag.up { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+    .budget-tag.ok { background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .budget-tag.warn { background: var(--amber-light); color: #92400e; border: 1px solid var(--amber-border); }
+
+    .budget-verdict {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--emerald-border);
+      background: linear-gradient(135deg, #ffffff 0%, var(--emerald-light) 100%);
+      box-shadow: var(--shadow);
+    }
+    .budget-verdict.negative {
+      border-color: var(--red-border);
+      background: linear-gradient(135deg, #ffffff 0%, var(--red-light) 100%);
+    }
+    .budget-verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .budget-verdict-num {
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .budget-verdict.negative .budget-verdict-num { color: var(--red); }
+    .budget-verdict:not(.negative) .budget-verdict-num { color: var(--emerald-dark); }
+
+    .budget-diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .budget-diff-box {
+      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .budget-diff-box.alzas { border-top: 3px solid var(--red); }
+    .budget-diff-box.alivios { border-top: 3px solid var(--emerald); }
+    .budget-diff-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .budget-diff-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.78rem;
+    }
+    .budget-diff-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .budget-diff-list li:last-child { border-bottom: none; padding-bottom: 0; }
+
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--emerald);
       outline-offset: 2px;
@@ -1017,7 +1135,8 @@
       .kpi-card { padding: 11px 12px; }
       .kpi-value { font-size: 1.12rem; }
       .kpi-label { font-size: 0.66rem; }
-      .timeline-grid, .grid-2-equal, .comp-cols, .subtabs, .steps-3 { grid-template-columns: 1fr; }
+      .timeline-grid, .grid-2-equal, .comp-cols, .subtabs, .steps-3, .budget-diff-grid { grid-template-columns: 1fr; }
+      .budget-expense-row { grid-template-columns: 1fr 125px; gap: 8px; padding: 8px 9px; }
       .css-chart-grid { gap: 8px; padding: 16px 2px 8px; height: 170px; }
       .css-bar-col { width: 22px; }
       .css-bar-val { font-size: 0.6rem; }
@@ -1087,9 +1206,10 @@
       </div>
     </div>
 
-    <nav class="tabs-nav" aria-label="Navegación de 9 módulos">
+    <nav class="tabs-nav" aria-label="Navegación de módulos">
       <div class="tabs-inner">
-        <button type="button" class="tab-btn active" data-tab="personas">Personas</button>
+        <button type="button" class="tab-btn active" data-tab="presupuesto">Mi Presupuesto</button>
+        <button type="button" class="tab-btn" data-tab="personas">Renta Detallada</button>
         <button type="button" class="tab-btn" data-tab="vida2030">2027–2030</button>
         <button type="button" class="tab-btn" data-tab="facturas">Facturas</button>
         <button type="button" class="tab-btn" data-tab="macro">Macro y Deuda</button>
@@ -1108,22 +1228,203 @@
       <p style="font-size:0.84rem;">Ley de Rescate Económico (PL 477/2026C - 328/2026S) · Proyección 2027–2030</p>
     </div>
 
-    <div id="quickStartBar" class="quick-start-bar no-print">
-      <div style="font-size:0.82rem; color:var(--navy);">
-        <strong>¿Qué quieres consultar hoy?</strong> <span style="color:var(--text-muted);">Elige un acceso rápido:</span>
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA PRINCIPAL: MI PRESUPUESTO MENSUAL (ALZAS Y BAJAS)             -->
+    <!-- ===================================================================== -->
+    <section id="tab-presupuesto" class="tab-panel active">
+      <div class="grid-2col">
+        <!-- Panel Izquierdo: 2 pasos simples -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="budget-step-badge">1</span> Tu Ingreso Mensual</div>
+            <span class="badge badge-emerald">En Pesos (COP)</span>
+          </div>
+
+          <div class="quick-pills" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="pill-btn b-preset" data-preset="minimo">Salario Mínimo ($1,75M)</button>
+            <button type="button" class="pill-btn b-preset active" data-preset="profesional">Profesional ($4M)</button>
+            <button type="button" class="pill-btn b-preset" data-preset="media">Clase Media ($7M)</button>
+            <button type="button" class="pill-btn b-preset" data-preset="indep">Independiente ($10M)</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bIngresoInput">¿Cuánto ganas al mes (bruto)?</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="bIngresoInput" type="number" min="0" step="50000" value="4000000" class="input-field large" />
+              <span class="input-suffix">COP/mes</span>
+            </div>
+            <input id="bIngresoSlider" type="range" min="1750905" max="25000000" step="100000" value="4000000" />
+            <div id="bIngresoEquiv" class="helper-bar"></div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">Tipo de vinculación</div>
+            <div class="segmented">
+              <button type="button" class="seg-btn b-vinc-btn active" data-vinc="asalariado">Asalariado</button>
+              <button type="button" class="seg-btn b-vinc-btn" data-vinc="independiente">Independiente</button>
+            </div>
+          </div>
+
+          <div class="grid-2-equal" style="gap:10px; margin-bottom:14px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="bRemInput">Remesas que recibes / mes</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bRemInput" type="number" min="0" step="50000" value="0" class="input-field with-prefix" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="bCdtInput">Intereses CDT / año</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bCdtInput" type="number" min="0" step="100000" value="0" class="input-field with-prefix" />
+              </div>
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <div class="card-header" style="border-bottom:none; padding-bottom:4px; margin-bottom:10px;">
+            <div class="card-title"><span class="budget-step-badge">2</span> Tus Gastos del Mes</div>
+            <span class="badge badge-navy">Alzas y bajas en vivo</span>
+          </div>
+
+          <div class="budget-expense-list">
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoVivienda">Arriendo / Vivienda y servicios</label>
+                <span id="bTagVivienda" class="budget-tag ok">Sin alza adicional</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoVivienda" type="number" min="0" step="50000" value="1200000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoMercado">Mercado y canasta básica</label>
+                <span id="bTagMercado" class="budget-tag ok">Salvada · Sin IVA nuevo</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoMercado" type="number" min="0" step="50000" value="750000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoGas">Gasolina y transporte</label>
+                <span id="bTagGas" class="budget-tag warn">Sube en reforma</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoGas" type="number" min="0" step="20000" value="250000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoExt">Compras exterior &lt;US$200 (Temu/Amazon)</label>
+                <span id="bTagExt" class="budget-tag up">Sube +19% IVA</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoExt" type="number" min="0" step="20000" value="150000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoOcio">Eventos, conciertos y ocio (&gt;4 UVT)</label>
+                <span id="bTagOcio" class="budget-tag up">Sube +19% IVA</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoOcio" type="number" min="0" step="20000" value="150000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoOtros">Otros gastos (ropa, salud, educación)</label>
+                <span id="bTagOtros" class="budget-tag ok">Sin cambio directo</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoOtros" type="number" min="0" step="50000" value="400000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Resultado claro de alzas, bajas y saldo libre -->
+        <div>
+          <div id="bVerdictBox" class="budget-verdict">
+            <div class="budget-verdict-top">
+              <div>
+                <div id="bVerdictLabel" style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Impacto mensual en tu presupuesto</div>
+                <div id="bVerdictMes" class="budget-verdict-num">$0 / mes</div>
+                <div id="bVerdictAnual" style="font-size:0.82rem; font-weight:700; color:var(--navy); margin-top:3px;">$0 al año vs. Norma Vigente</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+                <span id="bVerdictBadge" class="badge badge-emerald">Sin alza</span>
+                <button type="button" id="bShareBtn" class="pill-btn">Copiar resumen</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid-2">
+            <div class="kpi-card accent-navy">
+              <div class="kpi-label"><span>Te entra neto / mes</span><span class="badge badge-navy">Post-descuentos</span></div>
+              <div id="bNetoSel" class="kpi-value">$0</div>
+              <div id="bNetoComp" class="kpi-sub">Hoy (Vigente): $0</div>
+            </div>
+            <div class="kpi-card accent-emerald">
+              <div class="kpi-label"><span>Te queda libre / mes</span><span id="bLibreBadge" class="badge badge-emerald">Ahorro</span></div>
+              <div id="bLibreSel" class="kpi-value">$0</div>
+              <div id="bLibreComp" class="kpi-sub">Hoy (Vigente): $0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Distribución de tu Presupuesto Mensual</div>
+              <span id="bGastoTotalBadge" class="badge badge-navy">Gastos: $0</span>
+            </div>
+            <div class="bar-chart" id="bBarsWrap"></div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.75rem; color:var(--text-muted);">¿Quieres ver el cálculo tributario detallado por tramos UVT?</span>
+              <button type="button" id="bGoRentaBtn" class="pill-btn">Ver Renta Detallada →</button>
+            </div>
+          </div>
+
+          <div class="budget-diff-grid">
+            <div class="budget-diff-box alzas">
+              <div class="budget-diff-title" style="color:var(--red);">
+                <span>↑ Qué te sube al mes</span>
+                <span id="bTotalAlzas" class="badge badge-red">$0</span>
+              </div>
+              <ul id="bAlzasList" class="budget-diff-list"></ul>
+            </div>
+
+            <div class="budget-diff-box alivios">
+              <div class="budget-diff-title" style="color:var(--emerald-dark);">
+                <span>✓ Qué se mantiene / se salvó</span>
+                <span class="badge badge-emerald">Protegido</span>
+              </div>
+              <ul id="bAliviosList" class="budget-diff-list"></ul>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="quick-start-actions">
-        <button type="button" class="qs-btn" data-jump="personas">Calcular mi renta</button>
-        <button type="button" class="qs-btn" data-jump="vida2030">Mi bolsillo 2027–2030</button>
-        <button type="button" class="qs-btn" data-jump="radar">TRM, Salario Mínimo y prensa hoy</button>
-        <button type="button" id="qsDismissBtn" class="qs-dismiss" aria-label="Ocultar barra de accesos rápidos" title="Ocultar">×</button>
-      </div>
-    </div>
+    </section>
 
     <!-- ===================================================================== -->
     <!-- PESTAÑA 1: SIMULADOR PERSONAS (HOY) — 100% EN PESOS (V1 ÍNTEGRA)      -->
     <!-- ===================================================================== -->
-    <section id="tab-personas" class="tab-panel active">
+    <section id="tab-personas" class="tab-panel">
       <!-- Guía rápida y Conversor en vivo UVT <-> Pesos -->
       <div class="guide-box no-print">
         <button type="button" id="guideToggleBtn" class="guide-toggle" aria-expanded="false">
@@ -1845,8 +2146,16 @@
 
       <div class="card section-space">
         <div class="card-header">
-          <div class="card-title">Estado Legislativo y Alertas de Verificación</div>
-          <span class="badge badge-amber">Seguimiento Congreso</span>
+          <div class="card-title">Indicadores Estructurales de Colombia (Banco Mundial · API Oficial)</div>
+          <span class="badge badge-emerald">Datos abiertos verificados</span>
+        </div>
+        <div id="rWbGrid" class="kpi-grid-4" style="margin-bottom:0;"></div>
+      </div>
+
+      <div class="card section-space">
+        <div class="card-header">
+          <div class="card-title">Estado Legislativo y Seguimiento del Congreso</div>
+          <span class="badge badge-amber">Congreso de la República</span>
         </div>
         <div class="grid-2-equal" style="gap:12px;">
           <div style="background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:11px 13px;">
@@ -1858,12 +2167,25 @@
             <div id="rProximoHito" style="font-size:0.86rem; font-weight:700; color:var(--navy);">—</div>
           </div>
         </div>
+        <div id="rCongresoLive" style="display:none; margin-top:10px; padding:10px 12px; border-radius:9px; background:var(--blue-light); border:1px solid var(--blue-border); font-size:0.8rem;"></div>
         <ul id="rAlertasList" class="radar-alert-list"></ul>
       </div>
 
       <div class="card section-space">
         <div class="card-header">
-          <div class="card-title">Pulso de Prensa Económica</div>
+          <div class="card-title">Fuentes Oficiales e Institucionales (Congreso, BanRep, DANE, DIAN, DNP, BID, Banco Mundial)</div>
+          <span id="rOficialCount" class="badge badge-emerald">0 comunicados</span>
+        </div>
+        <div id="rFuentesStatus" class="quick-pills" style="margin-top:0; margin-bottom:10px;"></div>
+        <div class="radar-toolbar" style="margin-bottom:12px;">
+          <div id="rOficialPills" class="quick-pills" style="margin-top:0;"></div>
+        </div>
+        <div id="rOficialGrid" class="grid-2-equal"></div>
+      </div>
+
+      <div class="card section-space">
+        <div class="card-header">
+          <div class="card-title">Pulso de Prensa Económica (Complementario)</div>
           <span id="rNewsCount" class="badge badge-navy">0 titulares</span>
         </div>
         <div class="radar-toolbar" style="margin-bottom:12px;">
@@ -1884,13 +2206,13 @@
 
   <!-- Navegación inferior fija para dispositivos móviles -->
   <nav class="mobile-bottom-nav no-print" aria-label="Navegación móvil rápida">
-    <button type="button" class="m-nav-btn active" data-tab="personas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Personas</span>
+    <button type="button" class="m-nav-btn active" data-tab="presupuesto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Presupuesto</span>
     </button>
-    <button type="button" class="m-nav-btn" data-tab="vida2030">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>2027–30</span>
+    <button type="button" class="m-nav-btn" data-tab="personas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Renta</span>
     </button>
     <button type="button" class="m-nav-btn" data-tab="macro">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -1902,11 +2224,11 @@
     </button>
     <button type="button" id="mMenuBtn" class="m-nav-btn" aria-expanded="false" aria-controls="mobileSheet">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      <span>Módulos</span>
+      <span>Más</span>
     </button>
   </nav>
 
-  <!-- Panel desplegable móvil con los 9 módulos y las 4 versiones -->
+  <!-- Panel desplegable móvil con todos los módulos agrupados y las 4 versiones -->
   <div id="mobileSheetBackdrop" class="mobile-sheet-backdrop no-print"></div>
   <aside id="mobileSheet" class="mobile-sheet no-print" aria-label="Menú móvil de módulos y versiones">
     <div class="sheet-handle"></div>
@@ -1915,25 +2237,30 @@
       <button type="button" id="mobileSheetClose" class="sheet-close">Cerrar</button>
     </div>
 
-    <div class="sheet-section-label">Versión Legislativa</div>
+    <div class="sheet-section-label">Escenario Legislativo</div>
     <div class="sheet-grid">
-      <button type="button" class="sheet-item-btn m-sheet-ver" data-version="vigente">Norma Vigente (Ley 2277)</button>
+      <button type="button" class="sheet-item-btn m-sheet-ver" data-version="vigente">Vigente (Ley 2277)</button>
       <button type="button" class="sheet-item-btn m-sheet-ver" data-version="radicado">Radicado (29 Oct)</button>
       <button type="button" class="sheet-item-btn m-sheet-ver" data-version="ponencia">Ponencia (2 Dic)</button>
-      <button type="button" class="sheet-item-btn m-sheet-ver active" data-version="debate1">1er Debate (4 Dic)</button>
+      <button type="button" class="sheet-item-btn m-sheet-ver active" data-version="debate1">1er Debate (Actual)</button>
     </div>
 
-    <div class="sheet-section-label">Todos los módulos (9)</div>
+    <div class="sheet-section-label">Tu Bolsillo</div>
     <div class="sheet-grid">
-      <button type="button" class="sheet-item-btn m-sheet-tab active" data-tab="personas">1. Simulador Personas</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="vida2030">2. Mi Vida Fiscal 2027–30</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="facturas">3. Mis Facturas y Compras</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="macro">4. Déficit y Macro 2024–37</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="empresas">5. Simulador Empresas</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="comparador">6. Comparador Legislativo</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="laboratorio">7. Lab. Sociopolítico</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="glosario">8. Glosario Ciudadano</button>
-      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="radar" style="grid-column: 1 / -1;">9. Radar Diario (En vivo · TRM y Prensa)</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab active" data-tab="presupuesto">Mi Presupuesto (Alzas/Bajas)</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="personas">Renta Detallada</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="vida2030">Mi Vida Fiscal 2027–30</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="facturas">Mis Facturas</button>
+    </div>
+
+    <div class="sheet-section-label">País, Empresas y Reforma</div>
+    <div class="sheet-grid">
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="radar">Radar Diario (En vivo)</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="macro">Macro y Deuda</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="empresas">Empresas</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="comparador">Comparador</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="laboratorio">Laboratorio</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="glosario">Glosario</button>
     </div>
   </aside>
 
@@ -1966,7 +2293,8 @@
 
       var state = {
         version: 'debate1',
-        tab: 'personas',
+        tab: 'presupuesto',
+        bVinc: 'asalariado',
         pVinc: 'asalariado',
         pDep: 0,
         vVinc: 'asalariado',
@@ -1982,7 +2310,8 @@
         lastFacturasTax: 0,
         radarData: null,
         radarCat: 'Todas',
-        radarSearch: ''
+        radarSearch: '',
+        radarOficialEnt: 'Todas'
       };
 
       function safeNum(v) {
@@ -2598,10 +2927,186 @@
       }
 
       /* =====================================================================
-         9. EVENTOS GLOBALES
+         9. EVENTOS GLOBALES Y PRESUPUESTO MENSUAL INTUITIVO
          ===================================================================== */
+      var BUDGET_PRESETS = {
+        minimo: { sal: 1750905, vinc: 'asalariado', rem: 0, cdt: 0, viv: 650000, mer: 450000, gas: 120000, ext: 50000, ocio: 50000, otros: 200000 },
+        profesional: { sal: 4000000, vinc: 'asalariado', rem: 0, cdt: 0, viv: 1200000, mer: 750000, gas: 250000, ext: 150000, ocio: 150000, otros: 400000 },
+        media: { sal: 7000000, vinc: 'asalariado', rem: 0, cdt: 1200000, viv: 2000000, mer: 1100000, gas: 400000, ext: 250000, ocio: 300000, otros: 800000 },
+        indep: { sal: 10000000, vinc: 'independiente', rem: 300000, cdt: 2000000, viv: 2600000, mer: 1300000, gas: 500000, ext: 300000, ocio: 400000, otros: 1100000 }
+      };
+
+      function getBudgetValues() {
+        return {
+          sal: safeNum(document.getElementById('bIngresoInput').value),
+          vinc: state.bVinc,
+          rem: safeNum(document.getElementById('bRemInput').value),
+          cdt: safeNum(document.getElementById('bCdtInput').value),
+          viv: safeNum(document.getElementById('bGastoVivienda').value),
+          mer: safeNum(document.getElementById('bGastoMercado').value),
+          gas: safeNum(document.getElementById('bGastoGas').value),
+          ext: safeNum(document.getElementById('bGastoExt').value),
+          ocio: safeNum(document.getElementById('bGastoOcio').value),
+          otros: safeNum(document.getElementById('bGastoOtros').value)
+        };
+      }
+
+      function saveBudgetValues(v) {
+        try { localStorage.setItem('obs_presupuesto_v1', JSON.stringify(v)); } catch (e) {}
+      }
+
+      function applyBudgetValues(v) {
+        document.getElementById('bIngresoInput').value = Math.round(safeNum(v.sal));
+        document.getElementById('bIngresoSlider').value = Math.min(25000000, Math.max(SMLMV_2026, Math.round(safeNum(v.sal))));
+        state.bVinc = v.vinc === 'independiente' ? 'independiente' : 'asalariado';
+        document.querySelectorAll('.b-vinc-btn').forEach(function (x) {
+          x.classList.toggle('active', x.getAttribute('data-vinc') === state.bVinc);
+        });
+        document.getElementById('bRemInput').value = Math.round(safeNum(v.rem));
+        document.getElementById('bCdtInput').value = Math.round(safeNum(v.cdt));
+        document.getElementById('bGastoVivienda').value = Math.round(safeNum(v.viv));
+        document.getElementById('bGastoMercado').value = Math.round(safeNum(v.mer));
+        document.getElementById('bGastoGas').value = Math.round(safeNum(v.gas));
+        document.getElementById('bGastoExt').value = Math.round(safeNum(v.ext));
+        document.getElementById('bGastoOcio').value = Math.round(safeNum(v.ocio));
+        document.getElementById('bGastoOtros').value = Math.round(safeNum(v.otros));
+      }
+
+      function renderPresupuesto() {
+        var v = getBudgetValues();
+        saveBudgetValues(v);
+
+        var smMult = v.sal / SMLMV_2026;
+        var uvtMes = v.sal / UVT_2026;
+        document.getElementById('bIngresoEquiv').innerHTML =
+          '<span>Equivale a <strong>' + fmtDec(smMult, 2) + ' SMLMV</strong></span>' +
+          '<span><strong>' + fmtDec(uvtMes, 1) + ' UVT</strong> / mes</span>';
+
+        var params = { sal: v.sal, vinc: v.vinc, ded: 0, dep: 0, cdtInt: v.cdt, remMes: v.rem };
+        var rVig = calcularPersona(params, 'vigente');
+        var rSel = calcularPersona(params, state.version);
+
+        // Descuentos mensuales (salud + pensión + renta mensualizada + impuesto remesas)
+        var descVigMes = rVig.saludMes + (rVig.pensAnual / 12) + (rVig.rentaCOP / 12) + (rVig.remTax / 12);
+        var descSelMes = rSel.saludMes + (rSel.pensAnual / 12) + (rSel.rentaCOP / 12) + (rSel.remTax / 12);
+
+        var netoVigMes = Math.max(0, v.sal + v.rem + (v.cdt / 12) - descVigMes);
+        var netoSelMes = Math.max(0, v.sal + v.rem + (v.cdt / 12) - descSelMes);
+
+        // Alzas en gastos de consumo según escenario legislativo
+        var isReforma = state.version !== 'vigente';
+        var alzaMer = state.version === 'radicado' ? v.mer * 0.05 : 0;
+        var alzaGas = isReforma ? v.gas * 0.05 : 0;
+        var alzaExt = isReforma ? v.ext * 0.19 : 0;
+        var alzaOcio = isReforma ? v.ocio * 0.19 : 0;
+
+        // Actualizar badges visuales de cada rubro de gasto
+        var tagMer = document.getElementById('bTagMercado');
+        if (state.version === 'radicado') {
+          tagMer.className = 'budget-tag up'; tagMer.textContent = 'Subía ~5% en Radicado';
+        } else {
+          tagMer.className = 'budget-tag ok'; tagMer.textContent = 'Salvada · Sin IVA nuevo';
+        }
+        var tagGas = document.getElementById('bTagGas');
+        tagGas.className = isReforma ? 'budget-tag warn' : 'budget-tag ok';
+        tagGas.textContent = isReforma ? 'Sube ~5% en reforma' : 'Tarifa actual';
+
+        var tagExt = document.getElementById('bTagExt');
+        tagExt.className = isReforma ? 'budget-tag up' : 'budget-tag ok';
+        tagExt.textContent = isReforma ? 'Sube +19% IVA' : 'Exento (<US$200)';
+
+        var tagOcio = document.getElementById('bTagOcio');
+        tagOcio.className = isReforma ? 'budget-tag up' : 'budget-tag ok';
+        tagOcio.textContent = isReforma ? 'Sube +19% IVA (>4 UVT)' : 'Tarifa actual';
+
+        var gastosBase = v.viv + v.mer + v.gas + v.ext + v.ocio + v.otros;
+        var alzaConsumoMes = alzaMer + alzaGas + alzaExt + alzaOcio;
+        var gastosSel = gastosBase + alzaConsumoMes;
+
+        var libreVig = netoVigMes - gastosBase;
+        var libreSel = netoSelMes - gastosSel;
+
+        // Impacto neto mensual (negativo = pierdes plata / te sube el costo)
+        var impactoMes = libreSel - libreVig;
+        var impactoAnual = impactoMes * 12;
+
+        var vBox = document.getElementById('bVerdictBox');
+        var vBadge = document.getElementById('bVerdictBadge');
+        var isNeg = impactoMes < -500;
+        vBox.classList.toggle('negative', isNeg);
+
+        document.getElementById('bVerdictLabel').textContent = 'Impacto mensual (' + VERSION_META[state.version].name + ')';
+        document.getElementById('bVerdictMes').textContent = (impactoMes > 0 ? '+' : '') + fmtCOP(impactoMes) + ' / mes';
+        document.getElementById('bVerdictAnual').textContent = (impactoAnual > 0 ? '+' : '') + fmtCOP(impactoAnual) + ' al año comparado con Norma Vigente';
+
+        if (state.version === 'vigente') {
+          vBadge.className = 'badge badge-emerald'; vBadge.textContent = 'Escenario base (Hoy)';
+        } else if (isNeg) {
+          vBadge.className = 'badge badge-red'; vBadge.textContent = 'Te cuesta más';
+        } else if (impactoMes > 500) {
+          vBadge.className = 'badge badge-emerald'; vBadge.textContent = 'Ahorro mensual';
+        } else {
+          vBadge.className = 'badge badge-emerald'; vBadge.textContent = 'Sin impacto adicional';
+        }
+
+        document.getElementById('bNetoSel').textContent = fmtCOP(netoSelMes);
+        document.getElementById('bNetoComp').textContent = 'Hoy (Vigente): ' + fmtCOP(netoVigMes);
+
+        var libreEl = document.getElementById('bLibreSel');
+        libreEl.textContent = fmtCOP(libreSel);
+        libreEl.className = 'kpi-value ' + (libreSel < 0 ? 'text-red' : 'text-emerald');
+        document.getElementById('bLibreComp').textContent = 'Hoy (Vigente): ' + fmtCOP(libreVig);
+        var libreBadge = document.getElementById('bLibreBadge');
+        libreBadge.className = 'badge ' + (libreSel < 0 ? 'badge-red' : 'badge-emerald');
+        libreBadge.textContent = libreSel < 0 ? 'Déficit mensual' : 'Disponible / Ahorro';
+
+        document.getElementById('bGastoTotalBadge').textContent = 'Gastos: ' + fmtCOP(gastosSel);
+
+        // Barras visuales del presupuesto mensual
+        var baseBar = Math.max(v.sal + v.rem + (v.cdt / 12), gastosSel + descSelMes, 1);
+        var pctDesc = Math.min(100, (descSelMes / baseBar) * 100);
+        var pctGastos = Math.min(100, (gastosSel / baseBar) * 100);
+        var pctLibre = Math.min(100, (Math.max(0, libreSel) / baseBar) * 100);
+
+        document.getElementById('bBarsWrap').innerHTML =
+          '<div><div class="bar-row-head"><span>Descuentos de ley (salud, pensión, renta)</span><strong>' + fmtCOP(descSelMes) + ' (' + fmtDec(pctDesc, 1) + '%)</strong></div><div class="bar-track"><div class="bar-fill navy" style="width:' + pctDesc + '%"></div></div></div>' +
+          '<div><div class="bar-row-head"><span>Tus gastos del mes (con alzas del escenario)</span><strong>' + fmtCOP(gastosSel) + ' (' + fmtDec(pctGastos, 1) + '%)</strong></div><div class="bar-track"><div class="bar-fill amber" style="width:' + pctGastos + '%"></div></div></div>' +
+          '<div><div class="bar-row-head"><span>Te queda libre para ahorro o imprevistos</span><strong class="' + (libreSel < 0 ? 'text-red' : 'text-emerald') + '">' + fmtCOP(libreSel) + ' (' + fmtDec(pctLibre, 1) + '%)</strong></div><div class="bar-track"><div class="bar-fill emerald" style="width:' + pctLibre + '%"></div></div></div>';
+
+        // Lista de Alzas vs Lo que se mantiene / se salvó
+        var alzas = [];
+        var diffSalud = rSel.saludMes - rVig.saludMes;
+        var diffRenta = (rSel.rentaCOP - rVig.rentaCOP) / 12;
+        var diffRem = (rSel.remTax - rVig.remTax) / 12;
+        if (diffSalud > 100) alzas.push({ lbl: 'Aporte a salud (' + fmtDec(rSel.tSal * 100, 1) + '%)', val: diffSalud });
+        if (diffRenta > 100) alzas.push({ lbl: 'Impuesto de renta (mensualizado)', val: diffRenta });
+        if (diffRem > 100) alzas.push({ lbl: 'Impuesto a remesas (3%)', val: diffRem });
+        if (alzaExt > 100) alzas.push({ lbl: 'IVA 19% compras exterior <US$200', val: alzaExt });
+        if (alzaOcio > 100) alzas.push({ lbl: 'IVA 19% eventos y ocio', val: alzaOcio });
+        if (alzaGas > 100) alzas.push({ lbl: 'Alza estimada gasolina/transporte', val: alzaGas });
+        if (alzaMer > 100) alzas.push({ lbl: 'Impacto canasta (Radicado)', val: alzaMer });
+
+        var totalAlzas = alzas.reduce(function (acc, it) { return acc + it.val; }, 0);
+        document.getElementById('bTotalAlzas').textContent = '+' + fmtCOP(totalAlzas) + '/mes';
+        document.getElementById('bAlzasList').innerHTML = alzas.length
+          ? alzas.map(function (it) { return '<li><span>' + it.lbl + '</span><strong class="text-red">+' + fmtCOP(it.val) + '</strong></li>'; }).join('')
+          : '<li><span class="text-muted">Sin alzas adicionales en este escenario.</span><strong class="text-emerald">$0</strong></li>';
+
+        var alivios = [];
+        if (state.version !== 'radicado') alivios.push('Canasta básica familiar protegida sin IVA nuevo');
+        if (state.version === 'debate1' || state.version === 'vigente') alivios.push('CDT mantiene 55,43% exento (componente inflacionario)');
+        if (diffSalud <= 100) alivios.push('Tu aporte de salud se mantiene sin subir (' + fmtDec(rSel.tSal * 100, 1) + '%)');
+        if (diffRenta <= 100) alivios.push('Sin aumento adicional en tu impuesto de renta');
+        alivios.push('Arriendo y vivienda sin impuesto directo nuevo');
+
+        document.getElementById('bAliviosList').innerHTML = alivios.map(function (txt) {
+          return '<li><span>' + txt + '</span><strong class="text-emerald">✓</strong></li>';
+        }).join('');
+      }
+
       function updateAll() {
         document.getElementById('versionBannerText').textContent = VERSION_META[state.version].banner;
+        renderPresupuesto();
         renderPersonas();
         renderVida2030();
         renderFacturas();
@@ -2611,7 +3116,7 @@
       var mobileSheet = document.getElementById('mobileSheet');
       var mobileSheetBackdrop = document.getElementById('mobileSheetBackdrop');
       var mMenuBtn = document.getElementById('mMenuBtn');
-      var quickMobileTabs = ['personas', 'vida2030', 'macro', 'radar'];
+      var quickMobileTabs = ['presupuesto', 'personas', 'macro', 'radar'];
 
       function setMobileSheetOpen(open) {
         if (!mobileSheet || !mobileSheetBackdrop) return;
@@ -2680,25 +3185,66 @@
         mobileSheetClose.addEventListener('click', function () { setMobileSheetOpen(false); });
       }
 
-      // Barra de inicio rápido (accesos directos UX)
-      var quickStartBar = document.getElementById('quickStartBar');
-      try {
-        if (quickStartBar && localStorage.getItem('obs_qs_hidden') === '1') {
-          quickStartBar.classList.add('hidden');
-        }
-      } catch (e) {}
-      document.querySelectorAll('.qs-btn[data-jump]').forEach(function (b) {
+      // Eventos de Mi Presupuesto (Alzas y Bajas)
+      document.querySelectorAll('.b-preset').forEach(function (b) {
         b.addEventListener('click', function () {
-          selectTab(this.getAttribute('data-jump'));
+          var key = this.getAttribute('data-preset');
+          if (!BUDGET_PRESETS[key]) return;
+          document.querySelectorAll('.b-preset').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          applyBudgetValues(BUDGET_PRESETS[key]);
+          renderPresupuesto();
         });
       });
-      var qsDismissBtn = document.getElementById('qsDismissBtn');
-      if (qsDismissBtn && quickStartBar) {
-        qsDismissBtn.addEventListener('click', function () {
-          quickStartBar.classList.add('hidden');
-          try { localStorage.setItem('obs_qs_hidden', '1'); } catch (e) {}
+
+      document.getElementById('bIngresoInput').addEventListener('input', function () {
+        document.getElementById('bIngresoSlider').value = Math.min(25000000, Math.max(SMLMV_2026, safeNum(this.value)));
+        renderPresupuesto();
+      });
+      document.getElementById('bIngresoSlider').addEventListener('input', function () {
+        document.getElementById('bIngresoInput').value = Math.round(safeNum(this.value));
+        renderPresupuesto();
+      });
+      document.querySelectorAll('.b-vinc-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.bVinc = this.getAttribute('data-vinc');
+          document.querySelectorAll('.b-vinc-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderPresupuesto();
         });
-      }
+      });
+      ['bRemInput', 'bCdtInput', 'bGastoVivienda', 'bGastoMercado', 'bGastoGas', 'bGastoExt', 'bGastoOcio', 'bGastoOtros'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', renderPresupuesto);
+      });
+
+      document.getElementById('bGoRentaBtn').addEventListener('click', function () {
+        var sal = safeNum(document.getElementById('bIngresoInput').value);
+        document.getElementById('pSalarioInput').value = Math.round(sal);
+        document.getElementById('pSalarioSlider').value = Math.min(25000000, Math.max(SMLMV_2026, Math.round(sal)));
+        renderPersonas();
+        selectTab('personas');
+      });
+
+      document.getElementById('bShareBtn').addEventListener('click', function () {
+        var btn = this;
+        var mes = document.getElementById('bVerdictMes').textContent;
+        var libre = document.getElementById('bLibreSel').textContent;
+        var txt = 'Mi presupuesto en el Observatorio Económico Colombia (' + VERSION_META[state.version].name + '):\n' +
+          '• Impacto mensual: ' + mes + '\n' +
+          '• Saldo libre estimado: ' + libre + '/mes\n' +
+          'Simula el tuyo aquí: https://juanquimbayo311.github.io/observatorio-economico-colombia/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            btn.textContent = '¡Copiado!';
+            setTimeout(function () { btn.textContent = 'Copiar resumen'; }, 2000);
+          });
+        }
+      });
+
+      try {
+        var savedBudget = localStorage.getItem('obs_presupuesto_v1');
+        if (savedBudget) applyBudgetValues(JSON.parse(savedBudget));
+      } catch (e) {}
 
       // Guía + Conversor
       document.getElementById('guideToggleBtn').addEventListener('click', function () {
@@ -2943,6 +3489,53 @@
         }).join('');
       }
 
+      function renderRadarOficiales() {
+        var grid = document.getElementById('rOficialGrid');
+        var countEl = document.getElementById('rOficialCount');
+        var pillsEl = document.getElementById('rOficialPills');
+        if (!state.radarData || !grid) return;
+
+        var items = Array.isArray(state.radarData.boletines_oficiales) ? state.radarData.boletines_oficiales : [];
+        var ents = ['Todas'];
+        items.forEach(function (b) {
+          if (b.entidad && ents.indexOf(b.entidad) === -1) ents.push(b.entidad);
+        });
+
+        pillsEl.innerHTML = ents.map(function (ent) {
+          var active = state.radarOficialEnt === ent ? ' active' : '';
+          return '<button type="button" class="pill-btn r-of-btn' + active + '" data-ent="' + escapeHtml(ent) + '">' + escapeHtml(ent) + '</button>';
+        }).join('');
+
+        var filtered = items.filter(function (b) {
+          return state.radarOficialEnt === 'Todas' || b.entidad === state.radarOficialEnt;
+        });
+
+        countEl.textContent = filtered.length + ' de ' + items.length + ' comunicados';
+        if (!filtered.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1; font-size:0.84rem; color:var(--text-muted); padding:10px 0;">No hay comunicados oficiales para esta entidad todavía.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (b) {
+          var href = safeExternalUrl(b.url);
+          return (
+            '<article class="radar-news-card">' +
+              '<div>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">' +
+                  '<span class="badge badge-navy">' + escapeHtml(b.entidad || 'Oficial') + '</span>' +
+                  '<span class="badge badge-emerald">' + escapeHtml(b.area || 'Institucional') + '</span>' +
+                '</div>' +
+                '<a class="radar-news-title" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.titular || 'Documento oficial') + '</a>' +
+              '</div>' +
+              '<div class="radar-news-meta">' +
+                '<strong>Fuente verificada</strong>' +
+                '<span>' + escapeHtml(b.fecha || '') + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
       function renderRadar(data) {
         state.radarData = data;
         document.getElementById('radarErrorBox').style.display = 'none';
@@ -2993,14 +3586,50 @@
         if (headerSmlmvEl) headerSmlmvEl.textContent = smlmvFormatted;
         document.getElementById('rSmlmvSub').textContent = 'Mensual vigente · ' + (macro.smlmv_vigente && macro.uvt_vigente ? (macro.smlmv_vigente / macro.uvt_vigente).toFixed(1) + ' UVT' : 'Colombia 2026');
 
+        // Indicadores Multilaterales (Banco Mundial API)
+        var wbGrid = document.getElementById('rWbGrid');
+        var wb = data.indicadores_multilaterales || {};
+        var wbKeys = ['crecimiento_pib', 'desempleo', 'inflacion_anual_wb', 'pib_per_capita_usd'];
+        if (wbGrid) {
+          var wbCards = wbKeys.filter(function (k) { return wb[k]; }).map(function (k) {
+            var it = wb[k];
+            var valTxt = it.unidad === 'USD' ? ('US$' + formatRadarNumber(it.valor, 0)) : (formatRadarNumber(it.valor, 2) + '%');
+            return (
+              '<div class="kpi-card accent-blue">' +
+                '<div class="kpi-label"><span>' + escapeHtml(it.nombre) + '</span><span class="badge badge-navy">' + escapeHtml(it.anio) + '</span></div>' +
+                '<div class="kpi-value">' + valTxt + '</div>' +
+                '<div class="kpi-sub">' + escapeHtml(it.fuente || 'Banco Mundial') + '</div>' +
+              '</div>'
+            );
+          });
+          wbGrid.innerHTML = wbCards.length ? wbCards.join('') : '<div style="grid-column:1/-1; font-size:0.82rem; color:var(--text-muted);">Sin datos multilaterales cargados aún.</div>';
+        }
+
+        // Estado de verificación de fuentes oficiales
+        var fStatusEl = document.getElementById('rFuentesStatus');
+        var fMap = data.fuentes_verificadas || {};
+        if (fStatusEl) {
+          fStatusEl.innerHTML = Object.keys(fMap).map(function (k) {
+            var ok = fMap[k] === 'OK';
+            return '<span class="badge ' + (ok ? 'badge-emerald' : 'badge-amber') + '">' + escapeHtml(k) + ': ' + escapeHtml(fMap[k]) + '</span>';
+          }).join('');
+        }
+
         var leg = data.estado_legislativo || {};
         document.getElementById('rEtapaActual').textContent = leg.etapa_actual || '—';
         document.getElementById('rProximoHito').textContent = leg.proximo_hito || '—';
+        var congEl = document.getElementById('rCongresoLive');
+        if (congEl && leg.ultimo_registro_congreso && leg.ultimo_registro_congreso.titular) {
+          var rc = leg.ultimo_registro_congreso;
+          congEl.style.display = 'block';
+          congEl.innerHTML = '<strong>Último documento oficial del Congreso (' + escapeHtml(rc.fecha || '') + '):</strong> <a href="' + escapeHtml(safeExternalUrl(rc.url)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700;">' + escapeHtml(rc.titular) + '</a>';
+        }
         var alertas = Array.isArray(leg.alertas_verificacion) ? leg.alertas_verificacion : [];
         document.getElementById('rAlertasList').innerHTML = alertas.map(function (a) {
           return '<li class="radar-alert-item"><strong>Alerta de verificación:</strong> ' + escapeHtml(a) + '</li>';
         }).join('');
 
+        renderRadarOficiales();
         renderRadarNews();
       }
 
@@ -3024,6 +3653,13 @@
           });
       }
 
+      var rOfPills = document.getElementById('rOficialPills');
+      if (rOfPills) {
+        rOfPills.addEventListener('click', function (e) {
+          var b = e.target.closest('.r-of-btn');
+          if (b) { state.radarOficialEnt = b.getAttribute('data-ent'); renderRadarOficiales(); }
+        });
+      }
       document.getElementById('rCatPills').addEventListener('click', function (e) {
         var b = e.target.closest('.r-cat-btn');
         if (b) { state.radarCat = b.getAttribute('data-cat'); renderRadarNews(); }

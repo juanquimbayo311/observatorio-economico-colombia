@@ -1,5 +1,7 @@
 import json
 import os
+import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -7,10 +9,29 @@ from datetime import datetime, timezone, timedelta
 COL_TZ = timezone(timedelta(hours=-5))
 DATA_PATH = os.path.join("data", "radar_diario.json")
 
-# API oficial de Datos Abiertos Colombia (TRM Superfinanciera)
-TRM_API = "https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=2"
+# 1. API oficial de Datos Abiertos Colombia (TRM Superfinanciera - últimos 30 días)
+TRM_API = "https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=30"
 
-# Feeds RSS económicos (puedes agregar o quitar medios)
+# 2. API oficial del Banco Mundial (World Bank Open Data v2 - Colombia)
+WORLD_BANK_INDICATORS = {
+    "crecimiento_pib": ("NY.GDP.MKTP.KD.ZG", "Crecimiento PIB anual (%)", "%"),
+    "inflacion_anual_wb": ("FP.CPI.TOTL.ZG", "Inflación anual IPC (%)", "%"),
+    "desempleo": ("SL.UEM.TOTL.ZS", "Tasa de desempleo (%)", "%"),
+    "pib_per_capita_usd": ("NY.GDP.PCAP.CD", "PIB per cápita (USD)", "USD"),
+}
+
+# 3. Fuentes oficiales e institucionales comprobadas (Congreso, BanRep, DANE, DIAN, DNP, BID, Banco Mundial)
+OFFICIAL_FEEDS = [
+    ("Banco de la República", "Monetaria y Macro", "https://www.banrep.gov.co/es/rss.xml"),
+    ("Congreso de la República", "Congreso y Reforma", "https://news.google.com/rss/search?q=(site:senado.gov.co+OR+site:camara.gov.co)+(%22Ley+de+Rescate%22+OR+%22reforma+tributaria%22+OR+presupuesto+OR+econom%C3%ADa)&hl=es-419&gl=CO&ceid=CO:es-419"),
+    ("DANE", "Inflación y Empleo", "https://news.google.com/rss/search?q=site:dane.gov.co+(IPC+OR+inflaci%C3%B3n+OR+PIB+OR+desempleo+OR+mercado+laboral)&hl=es-419&gl=CO&ceid=CO:es-419"),
+    ("DIAN", "Tributario y Recaudo", "https://news.google.com/rss/search?q=site:dian.gov.co+(recaudo+OR+renta+OR+UVT+OR+IVA+OR+tributaria)&hl=es-419&gl=CO&ceid=CO:es-419"),
+    ("DNP", "Planeación y Gasto", "https://news.google.com/rss/search?q=site:dnp.gov.co+(presupuesto+OR+inversi%C3%B3n+OR+regal%C3%ADas+OR+econom%C3%ADa+OR+fiscal)&hl=es-419&gl=CO&ceid=CO:es-419"),
+    ("BID", "Multilateral (BID)", "https://news.google.com/rss/search?q=site:iadb.org+Colombia+(econom%C3%ADa+OR+fiscal+OR+crecimiento+OR+productividad)&hl=es-419&gl=CO&ceid=CO:es-419"),
+    ("Banco Mundial", "Multilateral (BM)", "https://news.google.com/rss/search?q=(site:bancomundial.org+OR+site:worldbank.org)+Colombia+(econom%C3%ADa+OR+crecimiento+OR+fiscal+OR+pobreza)&hl=es-419&gl=CO&ceid=CO:es-419"),
+]
+
+# 4. Feeds RSS de prensa económica complementaria
 RSS_FEEDS = [
     ("Google News - Ley de Rescate", "https://news.google.com/rss/search?q=%22Ley+de+Rescate%22+OR+%22reforma+tributaria%22+Colombia&hl=es-419&gl=CO&ceid=CO:es-419"),
     ("Google News - Macro Colombia", "https://news.google.com/rss/search?q=(inflaci%C3%B3n+DANE+OR+%22Banco+de+la+Rep%C3%BAblica%22+OR+DIAN)+Colombia&hl=es-419&gl=CO&ceid=CO:es-419"),
@@ -18,35 +39,76 @@ RSS_FEEDS = [
 ]
 
 KEYWORDS_IMPACTO = {
-    "Congreso y Reforma": ["rescate", "reforma tributaria", "ponencia", "plenaria", "senado", "cámara", "artículo"],
-    "Bolsillo y Clase Media": ["renta", "uvt", "salario", "salud", "iva", "remesas", "cdt", "gasolina", "soat", "inflación"],
-    "Empresas y Empleo": ["empresas", "sobretasa", "mipymes", "parafiscales", "ruge", "simple", "desempleo", "ica"],
-    "Macro y BanRep": ["dólar", "trm", "banco de la república", "tasas de interés", "déficit", "deuda", "regla fiscal", "tes"],
+    "Congreso y Reforma": ["rescate", "reforma tributaria", "ponencia", "plenaria", "senado", "cámara", "artículo", "proyecto de ley"],
+    "Bolsillo y Clase Media": ["renta", "uvt", "salario", "salud", "iva", "remesas", "cdt", "gasolina", "soat", "inflación", "ipc"],
+    "Empresas y Empleo": ["empresas", "sobretasa", "mipymes", "parafiscales", "desempleo", "mercado laboral", "ica", "productividad"],
+    "Macro y BanRep": ["dólar", "trm", "banco de la república", "tasas de interés", "política monetaria", "déficit", "deuda", "regla fiscal", "pib"],
 }
 
+
 def fetch_url(url, timeout=15):
-    req = urllib.request.Request(url, headers={"User-Agent": "ObservatorioCiudadanoCO/1.0"})
+    if "news.google.com" in url:
+        time.sleep(1.2)
+    req = urllib.request.Request(url, headers={"User-Agent": "ObservatorioCiudadanoCO/2.0"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
+
 
 def obtener_trm():
     try:
         raw = fetch_url(TRM_API)
         datos = json.loads(raw)
         if not datos:
-            return None
+            return None, []
         actual = float(datos[0]["valor"])
         anterior = float(datos[1]["valor"]) if len(datos) > 1 else actual
         var_pct = ((actual - anterior) / anterior) * 100 if anterior else 0.0
-        return {
+
+        historico = []
+        for row in reversed(datos[:30]):
+            try:
+                historico.append({
+                    "fecha": row.get("vigenciadesde", "")[:10],
+                    "valor": round(float(row["valor"]), 2),
+                })
+            except Exception:
+                continue
+
+        trm_info = {
             "valor": round(actual, 2),
             "variacion_dia": f"{var_pct:+.2f}%",
             "vigencia": datos[0].get("vigenciadesde", "")[:10],
-            "fuente": "Superfinanciera / Datos Abiertos Colombia"
+            "fuente": "Superfinanciera / Datos Abiertos Colombia",
         }
+        return trm_info, historico
     except Exception as e:
         print(f"Error consultando TRM: {e}")
-        return None
+        return None, []
+
+
+def obtener_banco_mundial():
+    resultados = {}
+    ok = False
+    for key, (code, label, unit) in WORLD_BANK_INDICATORS.items():
+        try:
+            url = f"https://api.worldbank.org/v2/country/COL/indicator/{code}?format=json&per_page=8"
+            data = json.loads(fetch_url(url))
+            if isinstance(data, list) and len(data) > 1 and isinstance(data[1], list):
+                validos = [x for x in data[1] if x.get("value") is not None]
+                if validos:
+                    ultimo = validos[0]
+                    resultados[key] = {
+                        "nombre": label,
+                        "valor": round(float(ultimo["value"]), 2),
+                        "unidad": unit,
+                        "anio": str(ultimo.get("date", "")),
+                        "fuente": "Banco Mundial (API oficial)",
+                    }
+                    ok = True
+        except Exception as e:
+            print(f"Error consultando Banco Mundial ({code}): {e}")
+    return resultados, ok
+
 
 def clasificar_titular(texto):
     t = texto.lower()
@@ -55,6 +117,44 @@ def clasificar_titular(texto):
             impacto = "Alto" if categoria in ("Congreso y Reforma", "Bolsillo y Clase Media") else "Medio"
             return categoria, impacto
     return "Economía General", "Informativo"
+
+
+def obtener_boletines_oficiales(max_per_source=4):
+    boletines = []
+    vistos = set()
+    estado_fuentes = {}
+
+    for entidad, area, url in OFFICIAL_FEEDS:
+        count = 0
+        try:
+            xml_data = fetch_url(url)
+            root = ET.fromstring(xml_data)
+            for item in root.findall(".//item"):
+                if count >= max_per_source:
+                    break
+                titulo = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub_date = (item.findtext("pubDate") or "").strip()
+                # Limpiar etiquetas HTML si el RSS directo las trae
+                titulo = re.sub(r"<[^>]+>", "", titulo).strip()
+                if not titulo or titulo.lower() in vistos:
+                    continue
+                vistos.add(titulo.lower())
+                boletines.append({
+                    "entidad": entidad,
+                    "area": area,
+                    "fecha": pub_date[:16] if pub_date else datetime.now(COL_TZ).strftime("%Y-%m-%d"),
+                    "titular": titulo,
+                    "url": link,
+                })
+                count += 1
+            estado_fuentes[entidad] = "OK" if count > 0 else "Sin novedades"
+        except Exception as e:
+            print(f"Error leyendo fuente oficial {entidad}: {e}")
+            estado_fuentes[entidad] = "Error temporal"
+
+    return boletines, estado_fuentes
+
 
 def obtener_noticias(max_items=12):
     noticias = []
@@ -80,11 +180,12 @@ def obtener_noticias(max_items=12):
                     "titular": titulo,
                     "categoria": categoria,
                     "impacto_bolsillo": impacto,
-                    "url": link
+                    "url": link,
                 })
         except Exception as e:
             print(f"Error leyendo RSS {medio_default}: {e}")
     return noticias[:max_items]
+
 
 def cargar_base():
     if os.path.exists(DATA_PATH):
@@ -95,20 +196,26 @@ def cargar_base():
         "estado_legislativo": {
             "etapa_actual": "Aprobado en 1er Debate (Comisiones Conjuntas - 4 dic 2026)",
             "proximo_hito": "Plenarias de Senado y Cámara (antes del 22 dic 2026)",
+            "ultimo_registro_congreso": None,
             "alertas_verificacion": [
                 "Confirmar texto definitivo sobre remesas (3%) en plenarias",
-                "Verificar votación final de sobretasa empresarial del 40% (>= 38.000 UVT)"
-            ]
+                "Verificar votación final de sobretasa empresarial del 40% (>= 38.000 UVT)",
+            ],
         },
         "indicadores_macro": {
             "trm": {"valor": 0, "variacion_dia": "0.00%", "vigencia": "", "fuente": "Datos Abiertos Colombia"},
             "inflacion_anual_ipc": {"valor": 6.24, "periodo": "Último dato DANE", "meta_banrep": 3.0},
             "tasa_banrep": {"valor": 12.25, "proxima_reunion": "Diciembre 2026"},
             "uvt_vigente": 52374,
-            "smlmv_vigente": 1750905
+            "smlmv_vigente": 1750905,
         },
-        "pulso_prensa": []
+        "indicadores_multilaterales": {},
+        "historico_trm_30d": [],
+        "boletines_oficiales": [],
+        "fuentes_verificadas": {},
+        "pulso_prensa": [],
     }
+
 
 def main():
     os.makedirs("data", exist_ok=True)
@@ -116,17 +223,50 @@ def main():
     ahora = datetime.now(COL_TZ).isoformat(timespec="seconds")
     estado["ultima_actualizacion"] = ahora
 
-    trm_nueva = obtener_trm()
+    fuentes_status = {}
+
+    # 1. TRM oficial (Superfinanciera / Datos Abiertos Colombia)
+    trm_nueva, historico_trm = obtener_trm()
     if trm_nueva:
         estado["indicadores_macro"]["trm"] = trm_nueva
+        estado["historico_trm_30d"] = historico_trm
+        fuentes_status["Superfinanciera / Datos Abiertos"] = "OK"
+    else:
+        fuentes_status["Superfinanciera / Datos Abiertos"] = "Fallback"
 
+    # 2. Indicadores macro oficiales (Banco Mundial API)
+    wb_data, wb_ok = obtener_banco_mundial()
+    if wb_data:
+        estado["indicadores_multilaterales"] = wb_data
+        fuentes_status["Banco Mundial (API)"] = "OK"
+    else:
+        fuentes_status["Banco Mundial (API)"] = "Fallback"
+
+    # 3. Boletines y seguimiento directo de fuentes oficiales
+    boletines, estado_of = obtener_boletines_oficiales(max_per_source=4)
+    if boletines:
+        estado["boletines_oficiales"] = boletines
+        # Actualizar automáticamente el último registro oficial del Congreso si existe
+        congreso_items = [b for b in boletines if b.get("entidad") == "Congreso de la República"]
+        if congreso_items:
+            estado.setdefault("estado_legislativo", {})["ultimo_registro_congreso"] = {
+                "titular": congreso_items[0]["titular"],
+                "fecha": congreso_items[0]["fecha"],
+                "url": congreso_items[0]["url"],
+                "fuente": "Congreso de la República (senado.gov.co / camara.gov.co)",
+            }
+    fuentes_status.update(estado_of)
+    estado["fuentes_verificadas"] = fuentes_status
+
+    # 4. Prensa económica complementaria
     noticias = obtener_noticias()
     if noticias:
         estado["pulso_prensa"] = noticias
 
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(estado, f, ensure_ascii=False, indent=2)
-    print(f"Radar actualizado correctamente: {ahora}")
+    print(f"Radar oficial actualizado correctamente: {ahora} | Boletines oficiales: {len(boletines)} | Fuentes: {len(fuentes_status)}")
+
 
 if __name__ == "__main__":
     main()
