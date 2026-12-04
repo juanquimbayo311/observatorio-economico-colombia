@@ -33,11 +33,20 @@ Permite contrastar en tiempo real los efectos entre:
 
 ```text
 .
-├── index.html                           # Aplicación web completa (HTML + CSS + JS)
+├── index.html                           # Estructura HTML de los 10 módulos y navegación móvil
+├── css/
+│   └── styles.css                       # Estilos, variables institucionales y diseño responsive
+├── js/
+│   ├── motor_fiscal.js                  # Constantes UVT/SMLMV y motor tributario exacto
+│   ├── radar.js                         # Radar Diario, BanRep SDMX, Banco Mundial y gráfica TRM 30d
+│   └── app.js                           # Mi Presupuesto, simuladores, histórico mensual y eventos UI
+├── icons/                               # Iconos PWA (SVG/PNG) y vista previa OpenGraph (1200x630)
+├── manifest.json                        # Configuración de App instalable (PWA)
+├── sw.js                                # Service Worker (caché Network-First)
 ├── data/
-│   └── radar_diario.json                # Datos diarios generados automáticamente
+│   └── radar_diario.json                # Datos diarios generados automáticamente (10 fuentes oficiales)
 ├── scripts/
-│   └── actualizar_radar.py              # Recolector Python (TRM oficial + RSS económicos)
+│   └── actualizar_radar.py              # Recolector Python (TRM, BanRep SDMX, Banco Mundial y RSS)
 ├── .github/
 │   └── workflows/
 │       └── radar_diario.yml             # GitHub Action diaria (7:00 a. m. hora Colombia)
