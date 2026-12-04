@@ -12,6 +12,16 @@ DATA_PATH = os.path.join("data", "radar_diario.json")
 # 1. API oficial de Datos Abiertos Colombia (TRM Superfinanciera - últimos 30 días)
 TRM_API = "https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=30"
 
+# 1B. API oficial SDMX del Banco de la República (totoro.banrep.gov.co/sdmx/rest)
+BANREP_SDMX_BASE = "https://totoro.banrep.gov.co/sdmx/rest/data/BANREP.CIE,{flow},1.0/?startPeriod={start}&dimensionAtObservation=TIME_PERIOD&detail=dataonly"
+BANREP_SDMX_FLOWS = {
+    "tpm": ("DF_TPM", "Tasa de Política Monetaria (TPM)", "%"),
+    "uvr": ("DF_UVR", "Unidad de Valor Real (UVR)", "COP"),
+    "dtf": ("DF_DTF", "DTF (90 días E.A.)", "%"),
+    "tib": ("DF_TIB", "Tasa Interbancaria (TIB)", "%"),
+    "colcap": ("DF_COLCAP", "Índice MSCI COLCAP", "pts"),
+}
+
 # 2. API oficial del Banco Mundial (World Bank Open Data v2 - Colombia)
 WORLD_BANK_INDICATORS = {
     "crecimiento_pib": ("NY.GDP.MKTP.KD.ZG", "Crecimiento PIB anual (%)", "%"),
@@ -84,6 +94,78 @@ def obtener_trm():
     except Exception as e:
         print(f"Error consultando TRM: {e}")
         return None, []
+
+
+def obtener_sdmx_banrep():
+    hoy_str = datetime.now(COL_TZ).strftime("%Y-%m-%d")
+    start_dt = (datetime.now(COL_TZ) - timedelta(days=45)).strftime("%Y-%m-%d")
+    resultados = {}
+    ok = False
+    for key, (flow, label, unit) in BANREP_SDMX_FLOWS.items():
+        try:
+            url = BANREP_SDMX_BASE.format(flow=flow, start=start_dt)
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "ObservatorioCiudadanoCO/2.0", "Accept": "application/xml"},
+            )
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                xml_raw = resp.read().decode("utf-8", errors="ignore")
+            root = ET.fromstring(xml_raw)
+
+            # Extraer observaciones agrupadas por cada <Series> para no mezclar variaciones con valores
+            series_list = []
+            for s_elem in root.iter():
+                if s_elem.tag.endswith("Series"):
+                    s_obs = {}
+                    for obs in s_elem:
+                        if obs.tag.endswith("Obs"):
+                            tp = obs.attrib.get("TIME_PERIOD")
+                            ov = obs.attrib.get("OBS_VALUE")
+                            if tp is None or ov is None:
+                                for ch in obs:
+                                    if ch.tag.endswith("ObsDimension"):
+                                        tp = ch.attrib.get("value")
+                                    elif ch.tag.endswith("ObsValue"):
+                                        ov = ch.attrib.get("value")
+                            if tp and ov and tp <= hoy_str:
+                                try:
+                                    s_obs[tp] = float(ov)
+                                except ValueError:
+                                    pass
+                    if s_obs:
+                        series_list.append(s_obs)
+
+            if not series_list:
+                continue
+
+            # Seleccionar la serie principal (nivel > 100 para UVR/COLCAP; tasa 0..50% para TPM/DTF/TIB)
+            chosen = series_list[0]
+            if key in ("uvr", "colcap"):
+                high_series = [s for s in series_list if s[sorted(s.keys())[-1]] > 100]
+                if high_series:
+                    chosen = high_series[0]
+            elif key in ("tpm", "dtf", "tib"):
+                rate_series = [s for s in series_list if 0 < s[sorted(s.keys())[-1]] < 50]
+                if rate_series:
+                    chosen = rate_series[0]
+
+            fechas = sorted(chosen.keys())
+            ult_f = fechas[-1]
+            ult_v = chosen[ult_f]
+            ant_v = chosen[fechas[-2]] if len(fechas) > 1 else ult_v
+            diff = ult_v - ant_v
+            resultados[key] = {
+                "nombre": label,
+                "valor": round(ult_v, 4 if key == "uvr" else 2),
+                "cambio": round(diff, 4 if key == "uvr" else 2),
+                "unidad": unit,
+                "fecha": ult_f,
+                "fuente": "Banco de la República (API SDMX)",
+            }
+            ok = True
+        except Exception as e:
+            print(f"Error consultando BanRep SDMX ({flow}): {e}")
+    return resultados, ok
 
 
 def obtener_banco_mundial():
@@ -233,6 +315,21 @@ def main():
         fuentes_status["Superfinanciera / Datos Abiertos"] = "OK"
     else:
         fuentes_status["Superfinanciera / Datos Abiertos"] = "Fallback"
+
+    # 1B. Indicadores oficiales en vivo del Banco de la República (API SDMX)
+    sdmx_data, sdmx_ok = obtener_sdmx_banrep()
+    if sdmx_data:
+        estado["indicadores_banrep_sdmx"] = sdmx_data
+        if "tpm" in sdmx_data:
+            estado["indicadores_macro"]["tasa_banrep"] = {
+                "valor": sdmx_data["tpm"]["valor"],
+                "fecha": sdmx_data["tpm"]["fecha"],
+                "proxima_reunion": f"Vigencia {sdmx_data['tpm']['fecha']} · BanRep SDMX",
+                "fuente": "Banco de la República (API SDMX)",
+            }
+        fuentes_status["Banco de la República (SDMX)"] = "OK"
+    else:
+        fuentes_status["Banco de la República (SDMX)"] = "Fallback"
 
     # 2. Indicadores macro oficiales (Banco Mundial API)
     wb_data, wb_ok = obtener_banco_mundial()

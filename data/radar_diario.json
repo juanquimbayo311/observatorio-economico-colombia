@@ -1,12 +1,18 @@
 {
-  "ultima_actualizacion": "2026-12-04T11:31:25-05:00",
+  "ultima_actualizacion": "2026-12-04T11:42:25-05:00",
   "estado_legislativo": {
     "etapa_actual": "Aprobado en 1er Debate (Comisiones Conjuntas - 4 dic 2026)",
     "proximo_hito": "Plenarias de Senado y Cámara (antes del 22 dic 2026)",
     "alertas_verificacion": [
       "Confirmar texto definitivo sobre remesas (3%) en plenarias",
       "Verificar votación final de sobretasa empresarial del 40% (>= 38.000 UVT)"
-    ]
+    ],
+    "ultimo_registro_congreso": {
+      "titular": "INFORME DE PONENCIA POSITIVA PARA PRIMER DEBATE EN LAS COMISIONES ECONÓMCAS CONJUNTAS DE LA CÁMARA DE REPRESENTANTES Y EL SENA - La Silla Vacía",
+      "fecha": "Wed, 02 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUUxjc1FBR2FKWTBtbVdrMnV5N29MRU1WdFg2cmN6RXIxc3NoMm55TmVrSEFSNVpEWjh5TVQ1eXIyX2lLR05OaFVQdmh2WFh5QS1IMmRwQlBPV3d5aGs2ckZYZGpFQnR3eGpFRm91QkhBQy0zSDAzNHFtQUJkRnFlbmFGaFpKYm03Y0ZBcTNUMDBWbWJtYVllRG05OENxSWZTM1NSbVozc3kydVFDY2prdEp5M2VJR01tMlo3MC12TmJEMjd5am1hQ08wdEVFUQ?oc=5",
+      "fuente": "Congreso de la República (senado.gov.co / camara.gov.co)"
+    }
   },
   "indicadores_macro": {
     "trm": {
@@ -22,7 +28,9 @@
     },
     "tasa_banrep": {
       "valor": 12.25,
-      "proxima_reunion": "Diciembre 2026"
+      "fecha": "2026-12-04",
+      "proxima_reunion": "Vigencia 2026-12-04 · BanRep SDMX",
+      "fuente": "Banco de la República (API SDMX)"
     },
     "uvt_vigente": 52374,
     "smlmv_vigente": 1750905
@@ -62,6 +70,14 @@
     },
     {
       "fecha": "Fri, 04 Dec 2026",
+      "medio": "ABC Economía",
+      "titular": "Reforma tributaria en Colombia 2026: aprobada en primer debate - ABC Economía",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONzl0Nlc0bU5yTVNGMXVabGJwbFlLbS1lUHJOTWFDM0JzOUFKdzVrWFNxMlZHS1l6c0RHTlJOa2VtNGJvXzRfTXBESDkzNzdRWmZSMEhDNXU5T0pYdy1VQ2VWUUZDR1BkemlRaHh5b05uUTEzc1htb0lHQlB1S3VMNGtjQlNXdzFMbDljcFB6Y3g2ZnVxRDNLXw?oc=5"
+    },
+    {
+      "fecha": "Fri, 04 Dec 2026",
       "medio": "Diario del Cauca",
       "titular": "¿Será más caro tomar en Colombia con la Ley de Rescate? - Diario del Cauca",
       "categoria": "Congreso y Reforma",
@@ -83,14 +99,6 @@
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQWV9YZHJpdnJrLXI2WVdnOVVlRi1lYVB1MGtycGEwQnI4dk1iUzF4czM3aGNLMVRNQTEzMGg1YTdCX0k1WlQ0aVNLSkF2bHJkVVdEWXdqcTVGOGQ3REQzX1hHRjFpSjJnVndudjhtckFTa3R6c1VjRlJQQnd2cGJoQ09Eb2RfbUFqR28yeFZCdGdCUTFmTDFEejM2TEo4SEgwbmo2U3VjY0x0bTc1WHBWOVlycmJuTUZ2RDdMTm5XczZURER20gHKAUFVX3lxTFBfZElUc0d4Z25vUjJQX2pNUjlaRml4NXhIMWlEMVcyTXJOc0F4RXZLYTZBQXBXZllvNHV2akcxUXRfMUlsVTVzR0hkNm9Nb09RWGxDV0NpZWNZYzVydUxwclVwdS1mbWZDSjFzTjFIZlM2cDdTME16S18wR1BUanpWZHN3aVItUzBFaFhtbFpoRnB4X3M4QnBYTmNoUm5XcVBFZGJDajJMVmlRRGRJUUtIY0ppbm9ZNUtyY1NXT3R4Q1ZUaDZFMFdVTGc?oc=5"
-    },
-    {
-      "fecha": "Fri, 04 Dec 2026",
-      "medio": "Valora Analitik",
-      "titular": "Congreso aprueba en primer debate la reforma tributaria del Gobierno De la Espriella tras 18 horas de sesión - Valora Analitik",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQMFYyaU5iUFBVT3lZT28zUlM0ZGY3ci1PTDQwZEhuUnpQWGRUVEk4NFhZQnNiRHN5WVB2aW95UTRURUM2RjMxektFSWk3bFNoVm5VWmdSSUdZd1VtdEN5MHVuS3laai04RVk4ZHpsd29JUDlTeE1WWWs2cnF5UTNMU00tNUlIanFpeHAyWXZHQVFxX3d5THFjWEJEM2F4ZDVMWXZPNXBHQ29HdC1uNm8zakxENGZKaVUtODNObllMN1dsMGlTTHE5NE1CS0FiU1RCUTlkbkNvUdIB3AFBVV95cUxOWlRYeS1vMTY0ZjYyZ0tjNFZ3cHJ1QVY3UEhfVTRERXBCNFBIa25wYmpVOG9Tdm83Wm9LYmhsaG9OTC03czVUaUhpeEk3MS1kVHZpU3hkX05VdWRISEJhSFRUOE1kOUNhck1lTXFlLXNXUEd0allGZHFaWkFwaGQyakFudTlFbEhwZ1RIclAxVDhMQWkxMW8yZmJEUngtLS1XZy1KXzFOX0s3ZGJIbkVkdmozWlB4X3BXNDBPNHZLbktFMklybFBZUlZtRDY1LUlfNVhqc09pVmg3X05x?oc=5"
     },
     {
       "fecha": "Tue, 01 Dec 2026",
@@ -127,9 +135,10 @@
   ],
   "fuentes_verificadas": {
     "Superfinanciera / Datos Abiertos": "OK",
+    "Banco de la República (SDMX)": "OK",
     "Banco Mundial (API)": "OK",
     "Banco de la República": "OK",
-    "Congreso de la República": "Error temporal",
+    "Congreso de la República": "OK",
     "DANE": "OK",
     "DIAN": "OK",
     "DNP": "OK",
@@ -318,6 +327,34 @@
       "url": "https://www.banrep.gov.co/es/borrador-1046"
     },
     {
+      "entidad": "Congreso de la República",
+      "area": "Congreso y Reforma",
+      "fecha": "Wed, 02 Dec 2026",
+      "titular": "INFORME DE PONENCIA POSITIVA PARA PRIMER DEBATE EN LAS COMISIONES ECONÓMCAS CONJUNTAS DE LA CÁMARA DE REPRESENTANTES Y EL SENA - La Silla Vacía",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUUxjc1FBR2FKWTBtbVdrMnV5N29MRU1WdFg2cmN6RXIxc3NoMm55TmVrSEFSNVpEWjh5TVQ1eXIyX2lLR05OaFVQdmh2WFh5QS1IMmRwQlBPV3d5aGs2ckZYZGpFQnR3eGpFRm91QkhBQy0zSDAzNHFtQUJkRnFlbmFGaFpKYm03Y0ZBcTNUMDBWbWJtYVllRG05OENxSWZTM1NSbVozc3kydVFDY2prdEp5M2VJR01tMlo3MC12TmJEMjd5am1hQ08wdEVFUQ?oc=5"
+    },
+    {
+      "entidad": "Congreso de la República",
+      "area": "Congreso y Reforma",
+      "fecha": "Thu, 29 Oct 2026",
+      "titular": "Proyecto de Ley No. ________de 2026 “Por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNMDFqbHlrbDhMZGxrQUthMTY3RlNFc3BhVzZWQ0w4XzJWcHcwZU9Nc01EZnNZbXoyUjA4VTlJRURRRG1xRUZvWnpkVmhlWmduZTJFY3BiQjVBSnNwVTBVc2p3dlBIUjBZRHo3MTBlMFRGeWNUM1hlTG1oVlQ2SlYzLU5VRVNzeVBHQnN2Wjl5MmVEUC11NFZQRUMxT1d3eGZDV2h0LTdta1h3MV9CbHRBNFNFR0ZSVXpRWjJGTzdOQWhjOFRBdElmczVMc3MtWUs1NklFeEpXUHFVUHVFOVV6NGc0QmQ?oc=5"
+    },
+    {
+      "entidad": "Congreso de la República",
+      "area": "Congreso y Reforma",
+      "fecha": "Fri, 27 Nov 2026",
+      "titular": "En Cali, gremios y sectores políticos debatieron el Rescate Económico - Senado de Colombia",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPUmdhRG01eFNvaTlNVUZoTHplUF9NMFM2NUhYeDVRQjlPOE5CeWpYSmF1dUNJUFFfZm82d3BtU1RUeWVjWUxOYVB3RVpVbGxtaXFidUdHVU9WZmxLdzc1TEo0SFFIdjdlRHUwWkRXaTd0bXNfWWZ0QUl6UkNmcmFqQllCZEo3TWRHV3BNV1ZiaUxzaFhRN1VVNEYzLXVUOE54azBzZWhtSVdBcGlEd1ZQS2ljc1N4MjcwUHdYQ0s4RDREeUgxcXlZ?oc=5"
+    },
+    {
+      "entidad": "Congreso de la República",
+      "area": "Congreso y Reforma",
+      "fecha": "Fri, 06 Nov 2026",
+      "titular": "Senador John Amaya logra la aprobación de su primera ponencia: un proyecto para dignificar la labor docente en las universidades públicas - Senado de Colombia",
+      "url": "https://news.google.com/rss/articles/CBMiywJBVV95cUxOdnlLSXRNV0RTTFZFa3llRExTeU9lSGRLbDh2NTNlNTNyYUlvdEl1YlNkbm9JSlhjUVhNSG1xMDh1aDRFM0doQ0Q0VXNScFhUZW5ITnhldzlEejBSYjZxQzhHc0FCc1h4VGE3QnhLLUd5U3ZLQzZHOTQwcFdpTm9iTkRQUFZBY083WFJVRUxiYUVzMHpLWXNuT3Nna3hySGJsWEFHa1g4OC11REVFcWdGUUwwN0VReHB3ZXRHX3diSDNJQWRTQk5PcHdTa3lIaHlYUkNxdVBkZ190UEpoTU41eElGcmw1X0JmbWFva3lac2YtbU9NNGVlU2ViblJGV3RPS1Nza3UyS0tuU1drTzczYmVKdnVVR3hWRGxSNDZ6dUFLREJ6OEstWjlOTkJvbGx6SEI2eVVoSXdEVzBDejQ1Um9FOHZna2F4U3dj?oc=5"
+    },
+    {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
       "fecha": "Fri, 20 Jan 2023",
@@ -327,23 +364,23 @@
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Fri, 25 Apr 2025",
-      "titular": "Estadísticas por tema: Mercado Laboral - DANE",
-      "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNczU0eThVcm02SDBkOTBWS0pyemZlanZPWHA1c19rcnY5THIzNWE4blNHV21EcVUxdUY3cFBsVnEtWkJiVHdUYlBNUW1HOFRRUW9mQTdHVnVEOE1vaWJISTZSZjBaTWlEZHViak05N3ZUQkRCajBYSkJWMVdCZWdhaXNYQXVHalJqQXZ0VWp4cURuaDVjT1VoTjJlZDlYdG5jTGIyRHB0aFkxLTJoTFRORWQ0NzJCMTVzTFU2dE96WlZfT0JoeUdrU00zUDUtdWVSaV9yazJUMWI2cEdidmFucVA0QThQQzFpZnQyYWtOZzgxbTdzb0g1V196YzQ0RFRLYU1teUliNW1UcTI3Zlc0emtXQ2MxNzU1WXB5cGtuV1VPTk1wUFVTTkxnXzNzYTFYYVUtRWJtbUFwakdMaGsybVNfZG5lZGkxVjBtU05KYw?oc=5"
+      "fecha": "Fri, 22 Aug 2014",
+      "titular": "Estadísticas por tema: Cuentas nacionales - DANE",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1rR3pGSHNrSWh4Uk9OT2dpV09qYXhCakdCek5YYnp4c0NiWmpYZG5ZNlF0aHpBOS1oUF9kNm40Ty1hRE9NWGlWNGpqNS1UQXJ1ZXVwbDRhbFZscXlFZTZ0YjNYMnVXTHlkbURwYjlrZlVjZ1lvMENKcUswbExfOE0?oc=5"
     },
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Tue, 10 May 2022",
-      "titular": "Mercado laboral de la población LGBT - DANE",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQa1RUenNNbXRvaHFxM0dRLXU2cldjRG5WV3hsTjhBUG9XSUtVdGFUY2o4cGZTVW9Xb2U4bTVfYTFWZHMtQXB1SWZKeTFxM2ZuOHJNWElWWVdSUE1hcWh3NDV2bWJMbnZkb1JzUmtGYlc5a09HcGVaNW1CUmpBRE9sRzg3Ykw2ZkNIUzU3X0pQTzVlSzJVbUo4UUJadm9zZlhZd1cyNnVzVVU4U1Nm?oc=5"
+      "fecha": "Mon, 30 Nov 2026",
+      "titular": "Perspectivas del mercado laboral desde el Registro Estadístico de Relaciones Laborales - DANE",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE95SjF0YldlUFJNQ0YxcDhoYVhkTHhTVlZETVZwcXRSblVld196Q1hGZkVRQVhBNEgyLU1vbGhOR3JRZ25CaGs5Sjk2Vng0ZmZNRlJpMHpuTWQzcHVHcUxTelVpVFpTd283OHRuMldBTDJmMTFnc3BURmdB?oc=5"
     },
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Thu, 11 Jul 2024",
-      "titular": "Boletín de mercado laboral segun sexo - DANE",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGb3VXcnhJNmdnOHR4ZEpqcWVfd2dXWVNaaTNZVlZIcmJ1cjNSbXBheXNaZjJRUVdyUnBrdW0xUGxMOUZVRjlXelFnX2FnazcwVGQ1M2NSWlVoMS1HRTVaZFhIVHhGYkhhUXVSa1VoaHZkeGE1SmNsZUVVeUp3RUE?oc=5"
+      "fecha": "Thu, 05 Nov 2026",
+      "titular": "DANE establece comité de expertos externos para fortalecer la medición del mercado laboral en Colombia - DANE",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOUWZ6ZUk3UHEyalZfcmdpNGhXcVEyU2c5YVdxd1lmNkNwRkxDNHZNMTFHemFORnA5T29fMGtzdUpYeG01WjlEVXNHSHQtNHFTWDJVMl9ZQzVzazBRNlNvSXdPckc4UEZ1QVNkZVJOejZObUJTcW8xUlpMX1J1NXhaSkFXTTl5djYzazhTMFBOeDB6MXlWbUl0SDZpc2pJenZvaG9BY3VRbnVPRkZDVVNvN3h0d3RvellWV1dpSVV1MGh5d0haX2ZtSC1pak5td3hJRlNQSk12R04zbDlsbDZMbm16a0c5bFZ1d2dTVWZR?oc=5"
     },
     {
       "entidad": "DIAN",
@@ -369,9 +406,9 @@
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
-      "fecha": "Sat, 29 Jul 2006",
-      "titular": "Trámites y servicios DIAN - DIAN: Muisca",
-      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE90X19yT0ROeEE1VTVFVEQ0Rm9Bd1B5d2lIblJCU0dNRTBENXdXSVJBaTlCUDV6bGlIbUw3RlFJX28?oc=5"
+      "fecha": "Wed, 10 Jun 2020",
+      "titular": "Consulte aquí los códigos de actividad económica - DIAN",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qRlFxOS1id1RVZGY3SS1MVFpQdzFTM1I4bHQzT2l1ZkpXV1lNWmJqb2FOWHZwRnJQMkZWYXlOdTlMdkVMNXNzQ0R4VGVJR3hodWt3X21ONGlvcnd0cExDZmNpalRJc2s?oc=5"
     },
     {
       "entidad": "DNP",
@@ -390,16 +427,16 @@
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Sat, 28 Nov 2026",
-      "titular": "Gobierno apuesta por reglas claras y \"Operación Destrabe\" para atraer $1.269 billones de capital privado en infraestructura y desarrollo - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNT0pCaUdyMWdsS19keFFCaXQxVUZINk9ubENyUXM3MVViNG1KRkxfNlZpc1RfV0NXZUVXYnJrZHh0R2hnMHdEbHR2QlNLUkpnRE8zekozWjB5bzhVRTFKc3Nad1FEVTJGWWpXR21WMkZmTWItUmI2Ml9pcDhMc2xObnpOb01BNTlpSkd0Qy1rbDlqeUVxRlc0Y1FpMXE2NDZJUUlWNGhuXzc0SFBNTXU0cW5iUEhGaW9xQk9lVU0tbU9QTjk2N3JNYUpBUG9PUzdCRUtYNm5xMFl2dW5aV2xOWEEyMi1mWjgwMVFkMG9kaHVpX3FaUlE5RWM3U3Z1Q3hmMGc?oc=5"
+      "fecha": "Fri, 10 Feb 2023",
+      "titular": "Plataforma Integrada de Inversión Pública - PIIP - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE43dHNnVXAyQlIxRXk3clZZQkdGMzRDbWJKZl94VGE5M3JnMGFXd0p0djd6STh2aV81YnJiUQ?oc=5"
     },
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Fri, 10 May 2024",
-      "titular": "Sisbén - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNVHJCUmY4V1BxcEo1cjRTaEF3dUtpSFVxa0tSeDlIQ1YzT0MzN0RoV0plcjNmZ2lDSkNxMEIyXzdTU3RQajM5aDAwSW1GSENvdXdvb2daeHV2SFQ5Q3NfYWFvYWtyQmJMOG05R19UWW5hZUFBb0gzREoyQkpuOV9NRThMb2dvTThpRkpidC1MY2JJVnVfT2VHcndpdTVnU1BMWHdxYzdoZ05FeHBNSGV4c1lvRlZmQUNXRm56eWp1M2FjRkRndjRGdTRQZ2hMUzQ?oc=5"
+      "fecha": "Sat, 28 Nov 2026",
+      "titular": "Gobierno apuesta por reglas claras y \"Operación Destrabe\" para atraer $1.269 billones de capital privado en infraestructura y desarrollo - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNT0pCaUdyMWdsS19keFFCaXQxVUZINk9ubENyUXM3MVViNG1KRkxfNlZpc1RfV0NXZUVXYnJrZHh0R2hnMHdEbHR2QlNLUkpnRE8zekozWjB5bzhVRTFKc3Nad1FEVTJGWWpXR21WMkZmTWItUmI2Ml9pcDhMc2xObnpOb01BNTlpSkd0Qy1rbDlqeUVxRlc0Y1FpMXE2NDZJUUlWNGhuXzc0SFBNTXU0cW5iUEhGaW9xQk9lVU0tbU9QTjk2N3JNYUpBUG9PUzdCRUtYNm5xMFl2dW5aV2xOWEEyMi1mWjgwMVFkMG9kaHVpX3FaUlE5RWM3U3Z1Q3hmMGc?oc=5"
     },
     {
       "entidad": "BID",
@@ -457,5 +494,47 @@
       "titular": "World Bank Open Data - Banco Mundial",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ERkd6WHc4d3BvU3Uta0pPdHJ1QU9CRHJLcnYxU2I3cVBhSkhFdG91VXVzaVhzSWRoTzRZY2FLRkUzdGhEbTlMX0cyWmxOY1lnekROZWUxejZ6d3c?oc=5"
     }
-  ]
+  ],
+  "indicadores_banrep_sdmx": {
+    "tpm": {
+      "nombre": "Tasa de Política Monetaria (TPM)",
+      "valor": 12.25,
+      "cambio": 0.0,
+      "unidad": "%",
+      "fecha": "2026-12-04",
+      "fuente": "Banco de la República (API SDMX)"
+    },
+    "uvr": {
+      "nombre": "Unidad de Valor Real (UVR)",
+      "valor": 421.7548,
+      "cambio": 0.0281,
+      "unidad": "COP",
+      "fecha": "2026-12-04",
+      "fuente": "Banco de la República (API SDMX)"
+    },
+    "dtf": {
+      "nombre": "DTF (90 días E.A.)",
+      "valor": 10.7,
+      "cambio": 0.0,
+      "unidad": "%",
+      "fecha": "2026-12-04",
+      "fuente": "Banco de la República (API SDMX)"
+    },
+    "tib": {
+      "nombre": "Tasa Interbancaria (TIB)",
+      "valor": 12.24,
+      "cambio": 0.02,
+      "unidad": "%",
+      "fecha": "2026-12-02",
+      "fuente": "Banco de la República (API SDMX)"
+    },
+    "colcap": {
+      "nombre": "Índice MSCI COLCAP",
+      "valor": 2426.66,
+      "cambio": -110.95,
+      "unidad": "pts",
+      "fecha": "2026-11",
+      "fuente": "Banco de la República (API SDMX)"
+    }
+  }
 }
