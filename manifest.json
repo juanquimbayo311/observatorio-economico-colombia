@@ -1,0 +1,31 @@
+{
+  "name": "Observatorio Económico Colombia",
+  "short_name": "Observatorio CO",
+  "description": "Simulador de presupuesto ciudadano, impuestos directos e indirectos, reforma tributaria y radar macro-fiscal diario con fuentes oficiales de Colombia.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f2942",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

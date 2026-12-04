@@ -4,9 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f2942" />
+  <meta name="description" content="Simula tu presupuesto mensual con alzas, bajas y deudas, descubre cuántos impuestos directos e indirectos pagas y sigue en vivo la TRM, BanRep SDMX y la Reforma Económica de Colombia." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Observatorio CO" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <!-- Vista previa profesional para WhatsApp, LinkedIn y X/Twitter (OpenGraph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:site_name" content="Observatorio Económico Colombia" />
+  <meta property="og:title" content="Observatorio Económico Colombia · Presupuesto Ciudadano y Radar Diario" />
+  <meta property="og:description" content="Calcula tu presupuesto mensual con deudas e impuestos directos/indirectos, recibe recomendaciones según la tasa BanRep y sigue en vivo TRM, UVR, DTF y Congreso." />
+  <meta property="og:url" content="https://juanquimbayo311.github.io/observatorio-economico-colombia/" />
+  <meta property="og:image" content="https://juanquimbayo311.github.io/observatorio-economico-colombia/icons/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Observatorio Económico Colombia · Presupuesto Ciudadano y Radar Diario" />
+  <meta name="twitter:description" content="Simula tu presupuesto mensual, impuestos y salud financiera con datos oficiales diarios de Colombia (Superfinanciera, BanRep SDMX, Banco Mundial)." />
+  <meta name="twitter:image" content="https://juanquimbayo311.github.io/observatorio-economico-colombia/icons/og-preview.png" />
+
   <title>Observatorio Ciudadano: Ley de Rescate Económico (PL 477/2026C - 328/2026S)</title>
   <style>
     /* =========================================================================
@@ -4306,6 +4326,10 @@
       renderGlosario();
       updateAll();
       loadRadar();
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      }
     });
   </script>
 </body>
