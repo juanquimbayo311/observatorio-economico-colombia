@@ -1,4 +1,4 @@
-const CACHE_NAME = 'observatorio-co-v5';
+const CACHE_NAME = 'observatorio-co-v6';
 const CORE_ASSETS = [
   './',
   './index.html',

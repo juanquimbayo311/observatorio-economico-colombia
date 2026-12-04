@@ -1378,11 +1378,12 @@ tr.total-row td { border-bottom: none; }
 }
 
 @media print {
-  .site-header, .tabs-nav, .profiles-grid, .no-print, .site-footer, .mobile-bottom-nav, .mobile-sheet, .mobile-sheet-backdrop { display: none !important; }
+  .site-header, .tabs-nav, .profiles-grid, .no-print, .site-footer, .mobile-bottom-nav, .mobile-sheet, .mobile-sheet-backdrop, .budget-live-strip, .budget-mobile-steps, .budget-cta-btn, .budget-step-footer { display: none !important; }
   body { background: #ffffff; color: #000000; }
   .main-container { padding: 0; max-width: 100%; }
-  .card, .kpi-card, .year-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+  .card, .kpi-card, .year-card, .budget-verdict, .budget-diff-box { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
   .grid-2col { grid-template-columns: 1fr; }
+  #tab-presupuesto .budget-pane { display: block !important; }
   .print-header { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #0f2942; padding-bottom: 8px; }
 }
 .print-header { display: none; }

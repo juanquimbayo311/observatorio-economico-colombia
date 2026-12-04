@@ -1347,6 +1347,85 @@ document.addEventListener('DOMContentLoaded', function () {
       var a = document.createElement('a'); a.href = url; a.download = 'historico_presupuesto_colombia.csv'; a.click(); URL.revokeObjectURL(url);
     });
   }
+  var bPdfBtn = document.getElementById('bPdfBtn');
+  if (bPdfBtn) {
+    bPdfBtn.addEventListener('click', function () {
+      window.print();
+    });
+  }
+
+  var bBackupExportBtn = document.getElementById('bBackupExportBtn');
+  if (bBackupExportBtn) {
+    bBackupExportBtn.addEventListener('click', function () {
+      var payload = {
+        app: 'Observatorio Economico Colombia',
+        version: 1,
+        fecha_respaldo: new Date().toISOString(),
+        presupuesto: getBudgetValues(),
+        historico: budgetHistory,
+        deuda_sim: {
+          saldo: safeNum(document.getElementById('dSaldoInput').value),
+          tasa: safeNum(document.getElementById('dTasaInput').value),
+          cuota: safeNum(document.getElementById('dCuotaInput').value),
+          extra: safeNum(document.getElementById('dExtraInput').value)
+        },
+        facturas: state.facturas || []
+      };
+      var fechaTag = new Date().toISOString().slice(0, 10);
+      var url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' }));
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'respaldo_observatorio_' + fechaTag + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      bBackupExportBtn.textContent = '¡Descargado!';
+      setTimeout(function () { bBackupExportBtn.textContent = 'Respaldo JSON'; }, 1800);
+    });
+  }
+
+  var bBackupImportBtn = document.getElementById('bBackupImportBtn');
+  var bBackupFile = document.getElementById('bBackupFile');
+  if (bBackupImportBtn && bBackupFile) {
+    bBackupImportBtn.addEventListener('click', function () { bBackupFile.click(); });
+    bBackupFile.addEventListener('change', function (e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          var obj = JSON.parse(String(ev.target.result || ''));
+          if (obj.presupuesto) {
+            applyBudgetValues(obj.presupuesto);
+            saveBudgetValues(obj.presupuesto);
+          }
+          if (Array.isArray(obj.historico)) {
+            budgetHistory = obj.historico;
+            saveBudgetHistory();
+          }
+          if (obj.deuda_sim) {
+            document.getElementById('dSaldoInput').value = Math.round(safeNum(obj.deuda_sim.saldo));
+            document.getElementById('dTasaInput').value = safeNum(obj.deuda_sim.tasa);
+            document.getElementById('dCuotaInput').value = Math.round(safeNum(obj.deuda_sim.cuota));
+            document.getElementById('dExtraInput').value = Math.round(safeNum(obj.deuda_sim.extra));
+          }
+          if (Array.isArray(obj.facturas)) {
+            state.facturas = obj.facturas;
+            try { localStorage.setItem('obs_facturas_v2', JSON.stringify(state.facturas)); } catch (err) {}
+            renderFacturas();
+          }
+          renderPresupuesto();
+          renderBudgetHistory();
+          bBackupImportBtn.textContent = '¡Restaurado!';
+          setTimeout(function () { bBackupImportBtn.textContent = 'Restaurar JSON'; }, 2000);
+        } catch (err) {
+          alert('El archivo seleccionado no es un respaldo válido del Observatorio.');
+        }
+        bBackupFile.value = '';
+      };
+      reader.readAsText(file);
+    });
+  }
+
   var bHistBody = document.getElementById('bHistBody');
   if (bHistBody) {
     bHistBody.addEventListener('click', function (e) {

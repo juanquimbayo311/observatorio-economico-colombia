@@ -278,7 +278,10 @@
               </div>
               <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
                 <span id="bVerdictBadge" class="badge badge-emerald">Sin alza</span>
-                <button type="button" id="bShareBtn" class="pill-btn">Copiar resumen</button>
+                <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" id="bShareBtn" class="pill-btn">Copiar resumen</button>
+                  <button type="button" id="bPdfBtn" class="pill-btn active">Descargar PDF</button>
+                </div>
               </div>
             </div>
           </div>
@@ -438,11 +441,14 @@
             <div class="card-title">Histórico Mes a Mes de tu Presupuesto (Seguimiento de Subidas)</div>
             <div style="font-size:0.76rem; color:var(--text-light);">Guarda tu presupuesto cada mes para ver cómo suben o bajan tus gastos, deudas e impuestos en tu propio dispositivo.</div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <div class="no-print" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <input id="bHistMonth" type="month" value="2026-12" class="input-field" style="width:auto; min-height:36px; padding:5px 9px; font-size:0.8rem;" aria-label="Mes a guardar" />
             <button type="button" id="bHistSaveBtn" class="pill-btn active">Guardar mes</button>
             <button type="button" id="bHistSampleBtn" class="pill-btn">Ejemplo 4 meses</button>
             <button type="button" id="bHistCsvBtn" class="pill-btn">Exportar CSV</button>
+            <button type="button" id="bBackupExportBtn" class="pill-btn">Respaldo JSON</button>
+            <button type="button" id="bBackupImportBtn" class="pill-btn">Restaurar JSON</button>
+            <input id="bBackupFile" type="file" accept="application/json,.json" style="display:none;" />
             <button type="button" id="bHistClearBtn" class="pill-btn">Limpiar</button>
           </div>
         </div>
