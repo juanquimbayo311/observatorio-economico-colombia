@@ -1521,6 +1521,15 @@
           </div>
         </div>
         <div id="bHistTrendAlert" style="display:none; margin-bottom:10px; padding:9px 12px; border-radius:8px; font-size:0.79rem;"></div>
+        <div id="bHistChartBox" style="display:none; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.74rem; color:var(--text-muted); margin-bottom:8px;">
+            <span><span class="legend-dot" style="background:var(--amber);"></span>Gastos + Deudas</span>
+            <span><span class="legend-dot" style="background:var(--red);"></span>Impuestos al Estado</span>
+            <span><span class="legend-dot" style="background:var(--emerald);"></span>Saldo Libre / Ahorro</span>
+          </div>
+          <div id="bHistSvgWrap" class="svg-box"></div>
+          <div id="bHistChartDetail" class="macro-detail-bar">Toca o pasa el cursor sobre cualquier mes para ver su detalle.</div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -2272,6 +2281,18 @@
           <div id="rBanrepVal" class="kpi-value">—</div>
           <div id="rBanrepSub" class="kpi-sub">—</div>
         </div>
+      </div>
+
+      <div class="card section-space">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Tendencia TRM Oficial — Últimos 30 días (Superfinanciera)</div>
+            <div id="rTrmRangeTxt" style="font-size:0.75rem; color:var(--text-light);">Cargando serie histórica oficial...</div>
+          </div>
+          <span id="rTrm30dBadge" class="badge badge-emerald">—</span>
+        </div>
+        <div id="rTrmSvgWrap" class="svg-box"></div>
+        <div id="rTrmChartDetail" class="macro-detail-bar">Toca o pasa el cursor sobre cualquier punto de la curva para ver la TRM exacta de ese día.</div>
       </div>
 
       <div class="card section-space">
@@ -3170,11 +3191,88 @@
         document.getElementById('bGastoOtros').value = Math.round(safeNum(v.otros));
       }
 
+      function renderBudgetHistoryChart() {
+        var box = document.getElementById('bHistChartBox');
+        var wrap = document.getElementById('bHistSvgWrap');
+        var detail = document.getElementById('bHistChartDetail');
+        if (!box || !wrap || !detail) return;
+
+        if (!budgetHistory.length) {
+          box.style.display = 'none';
+          return;
+        }
+        box.style.display = 'block';
+
+        var W = 680, H = 215, padL = 62, padR = 18, padT = 18, padB = 32;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var maxV = 100000;
+        budgetHistory.forEach(function (r) {
+          maxV = Math.max(maxV, r.gastos || 0, r.impuestos || 0, Math.max(0, r.libre || 0));
+        });
+        maxV = Math.ceil(maxV / 250000) * 250000;
+
+        function yPos(val) { return padT + plotH - (Math.max(0, val) / maxV) * plotH; }
+
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolución mensual del presupuesto">';
+        // Líneas guía horizontales
+        for (var g = 0; g <= 4; g++) {
+          var gv = (maxV / 4) * g;
+          var gy = yPos(gv);
+          svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="#e2e8f0" stroke-width="1" />';
+          var lbl = gv >= 1000000 ? ('$' + (gv / 1000000).toFixed(1) + 'M') : ('$' + Math.round(gv / 1000) + 'k');
+          svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + lbl + '</text>';
+        }
+
+        var n = budgetHistory.length;
+        var groupW = plotW / Math.max(n, 1);
+        var barW = Math.min(26, Math.max(10, (groupW - 18) / 3));
+
+        budgetHistory.forEach(function (r, idx) {
+          var cx = padL + groupW * idx + groupW / 2;
+          var x0 = cx - (barW * 1.5 + 3);
+          var x1 = cx - (barW * 0.5);
+          var x2 = cx + (barW * 0.5 + 3);
+
+          var hG = Math.max(2, plotH - (yPos(r.gastos) - padT));
+          var hT = Math.max(2, plotH - (yPos(r.impuestos) - padT));
+          var hL = Math.max(2, plotH - (yPos(Math.max(0, r.libre)) - padT));
+
+          svg += '<g class="bh-group" data-idx="' + idx + '" style="cursor:pointer;">';
+          svg += '<rect x="' + (padL + groupW * idx + 2) + '" y="' + padT + '" width="' + Math.max(10, groupW - 4) + '" height="' + plotH + '" fill="transparent" />';
+          svg += '<rect x="' + x0 + '" y="' + yPos(r.gastos) + '" width="' + barW + '" height="' + hG + '" rx="3" fill="#d97706" />';
+          svg += '<rect x="' + x1 + '" y="' + yPos(r.impuestos) + '" width="' + barW + '" height="' + hT + '" rx="3" fill="#dc2626" />';
+          svg += '<rect x="' + x2 + '" y="' + yPos(Math.max(0, r.libre)) + '" width="' + barW + '" height="' + hL + '" rx="3" fill="' + (r.libre < 0 ? '#94a3b8' : '#0d9488') + '" />';
+          svg += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f2942">' + escapeHtml(r.mes) + '</text>';
+          svg += '</g>';
+        });
+        svg += '</svg>';
+        wrap.innerHTML = svg;
+
+        function showHistIdx(i) {
+          var r = budgetHistory[i];
+          if (!r) return;
+          var prev = i > 0 ? budgetHistory[i - 1] : null;
+          var varTxt = prev ? (' · Variación gastos: ' + (r.gastos - prev.gastos >= 0 ? '+' : '') + fmtCOP(r.gastos - prev.gastos)) : ' · Mes inicial';
+          detail.innerHTML =
+            '<span><strong>' + escapeHtml(r.mes) + '</strong>' + varTxt + '</span>' +
+            '<span>Gastos+Deudas: <strong>' + fmtCOP(r.gastos) + '</strong> · Impuestos: <strong>' + fmtCOP(r.impuestos) + '</strong> · Libre: <strong>' + fmtCOP(r.libre) + '</strong></span>';
+        }
+
+        wrap.querySelectorAll('.bh-group').forEach(function (gEl) {
+          var idx = parseInt(gEl.getAttribute('data-idx'), 10);
+          gEl.addEventListener('mouseenter', function () { showHistIdx(idx); });
+          gEl.addEventListener('click', function () { showHistIdx(idx); });
+        });
+        showHistIdx(budgetHistory.length - 1);
+      }
+
       function renderBudgetHistory() {
         var body = document.getElementById('bHistBody');
         var alertEl = document.getElementById('bHistTrendAlert');
         if (!body) return;
         budgetHistory.sort(function (a, b) { return String(a.mes).localeCompare(String(b.mes)); });
+        renderBudgetHistoryChart();
 
         if (!budgetHistory.length) {
           if (alertEl) alertEl.style.display = 'none';
@@ -3909,6 +4007,91 @@
         }).join('');
       }
 
+      function renderTrm30dChart(historico) {
+        var wrap = document.getElementById('rTrmSvgWrap');
+        var detail = document.getElementById('rTrmChartDetail');
+        var rangeTxt = document.getElementById('rTrmRangeTxt');
+        var badgeEl = document.getElementById('rTrm30dBadge');
+        if (!wrap || !detail) return;
+
+        var pts = Array.isArray(historico) ? historico.filter(function (p) { return p && isFinite(Number(p.valor)); }) : [];
+        if (pts.length < 2) {
+          wrap.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted); padding:8px 0;">Aún no hay suficientes días en la serie histórica de TRM.</div>';
+          return;
+        }
+
+        var vals = pts.map(function (p) { return Number(p.valor); });
+        var minV = Math.min.apply(null, vals);
+        var maxV = Math.max.apply(null, vals);
+        var avgV = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+        var firstV = vals[0], lastV = vals[vals.length - 1];
+        var pct30 = firstV ? ((lastV - firstV) / firstV) * 100 : 0;
+
+        if (rangeTxt) {
+          rangeTxt.textContent = 'Mín: $' + formatRadarNumber(minV, 2) + ' · Prom: $' + formatRadarNumber(avgV, 2) + ' · Máx: $' + formatRadarNumber(maxV, 2);
+        }
+        if (badgeEl) {
+          badgeEl.textContent = (pct30 >= 0 ? '+' : '') + formatRadarNumber(pct30, 2) + '% (' + pts.length + ' días)';
+          badgeEl.className = 'badge ' + (pct30 > 0 ? 'badge-amber' : 'badge-emerald');
+        }
+
+        var padV = Math.max(15, (maxV - minV) * 0.15);
+        var yMin = minV - padV, yMax = maxV + padV;
+        var W = 680, H = 210, padL = 62, padR = 18, padT = 16, padB = 30;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+
+        function xAt(i) { return padL + (i / (pts.length - 1)) * plotW; }
+        function yAt(v) { return padT + plotH - ((v - yMin) / Math.max(1, yMax - yMin)) * plotH; }
+
+        var linePts = pts.map(function (p, i) { return xAt(i).toFixed(1) + ',' + yAt(Number(p.valor)).toFixed(1); }).join(' ');
+        var areaPts = padL + ',' + (padT + plotH) + ' ' + linePts + ' ' + (padL + plotW) + ',' + (padT + plotH);
+
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva TRM últimos 30 días">';
+        svg += '<defs><linearGradient id="trmGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d9488" stop-opacity="0.28"/><stop offset="100%" stop-color="#0d9488" stop-opacity="0.02"/></linearGradient></defs>';
+
+        // Grid horizontal (mín, prom, máx)
+        [minV, avgV, maxV].forEach(function (gv, gi) {
+          var gy = yAt(gv);
+          svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + (gi === 1 ? '#94a3b8' : '#e2e8f0') + '" stroke-dasharray="' + (gi === 1 ? '4 4' : 'none') + '" stroke-width="1" />';
+          svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10" fill="#64748b">$' + Math.round(gv).toLocaleString('es-CO') + '</text>';
+        });
+
+        svg += '<polygon points="' + areaPts + '" fill="url(#trmGrad)" />';
+        svg += '<polyline points="' + linePts + '" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />';
+
+        // Etiquetas de fechas (inicio, mitad, fin)
+        [0, Math.floor((pts.length - 1) / 2), pts.length - 1].forEach(function (ti) {
+          svg += '<text x="' + xAt(ti) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#64748b">' + escapeHtml(pts[ti].fecha.slice(5)) + '</text>';
+        });
+
+        // Puntos interactivos
+        pts.forEach(function (p, i) {
+          var cx = xAt(i), cy = yAt(Number(p.valor));
+          svg += '<g class="trm-pt" data-i="' + i + '" style="cursor:pointer;">';
+          svg += '<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="transparent" />';
+          svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (i === pts.length - 1 ? '4.5' : '2.8') + '" fill="' + (i === pts.length - 1 ? '#0f2942' : '#0d9488') + '" stroke="#ffffff" stroke-width="1.5" />';
+          svg += '</g>';
+        });
+        svg += '</svg>';
+        wrap.innerHTML = svg;
+
+        function showTrmPt(i) {
+          var p = pts[i];
+          if (!p) return;
+          var diffStart = Number(p.valor) - firstV;
+          detail.innerHTML =
+            '<span><strong>Fecha: ' + escapeHtml(p.fecha) + '</strong></span>' +
+            '<span>TRM Oficial: <strong>$' + formatRadarNumber(p.valor, 2) + '</strong> (' + (diffStart >= 0 ? '+' : '') + '$' + formatRadarNumber(diffStart, 2) + ' vs. inicio del periodo)</span>';
+        }
+
+        wrap.querySelectorAll('.trm-pt').forEach(function (el) {
+          var idx = parseInt(el.getAttribute('data-i'), 10);
+          el.addEventListener('mouseenter', function () { showTrmPt(idx); });
+          el.addEventListener('click', function () { showTrmPt(idx); });
+        });
+        showTrmPt(pts.length - 1);
+      }
+
       function renderRadarOficiales() {
         var grid = document.getElementById('rOficialGrid');
         var countEl = document.getElementById('rOficialCount');
@@ -4070,6 +4253,7 @@
           return '<li class="radar-alert-item"><strong>Alerta de verificación:</strong> ' + escapeHtml(a) + '</li>';
         }).join('');
 
+        renderTrm30dChart(data.historico_trm_30d);
         renderRadarOficiales();
         renderRadarNews();
         renderPresupuesto();
