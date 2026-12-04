@@ -283,6 +283,28 @@
       if (headerSmlmvEl) headerSmlmvEl.textContent = smlmvFormatted;
       document.getElementById('rSmlmvSub').textContent = 'Mensual vigente · ' + (macro.smlmv_vigente && macro.uvt_vigente ? (macro.smlmv_vigente / macro.uvt_vigente).toFixed(1) + ' UVT' : 'Colombia 2026');
 
+      // Mercado Laboral Oficial (DANE GEIH via Croma MCP)
+      var daneGrid = document.getElementById('rDaneGrid');
+      var dane = data.indicadores_dane_croma || {};
+      var daneKeys = ['desempleo', 'ocupacion', 'participacion'];
+      if (daneGrid) {
+        var daneCards = daneKeys.filter(function (k) { return dane[k]; }).map(function (k) {
+          var it = dane[k];
+          var accent = k === 'desempleo' ? 'accent-amber' : 'accent-emerald';
+          var linkHtml = it.url_oficial
+            ? (' · <a href="' + escapeHtml(safeExternalUrl(it.url_oficial)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-dark);">Anexo DANE</a>')
+            : '';
+          return (
+            '<div class="kpi-card ' + accent + '">' +
+              '<div class="kpi-label"><span>' + escapeHtml(it.nombre) + '</span><span class="badge badge-navy">' + escapeHtml(it.periodo || 'DANE') + '</span></div>' +
+              '<div class="kpi-value">' + formatRadarNumber(it.valor, 2) + '%</div>' +
+              '<div class="kpi-sub">Total nacional · DANE GEIH' + linkHtml + '</div>' +
+            '</div>'
+          );
+        });
+        daneGrid.innerHTML = daneCards.length ? daneCards.join('') : '<div style="grid-column:1/-1; font-size:0.82rem; color:var(--text-muted);">Sin datos de mercado laboral DANE cargados aún.</div>';
+      }
+
       // Indicadores Multilaterales (Banco Mundial API)
       var wbGrid = document.getElementById('rWbGrid');
       var wb = data.indicadores_multilaterales || {};
@@ -321,6 +343,28 @@
         congEl.style.display = 'block';
         congEl.innerHTML = '<strong>Último documento oficial del Congreso (' + escapeHtml(rc.fecha || '') + '):</strong> <a href="' + escapeHtml(safeExternalUrl(rc.url)) + '" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700;">' + escapeHtml(rc.titular) + '</a>';
       }
+      var gacWrap = document.getElementById('rGacetaWrap');
+      var gacGrid = document.getElementById('rGacetaGrid');
+      var gacItems = Array.isArray(data.gaceta_congreso) ? data.gaceta_congreso : [];
+      if (gacWrap && gacGrid && gacItems.length) {
+        gacWrap.style.display = 'block';
+        gacGrid.innerHTML = gacItems.map(function (g) {
+          return (
+            '<article class="radar-news-card">' +
+              '<div>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">' +
+                  '<span class="badge badge-navy">Gaceta ' + escapeHtml(g.gaceta) + '</span>' +
+                  '<span class="badge badge-emerald">' + escapeHtml(g.camara || 'Congreso') + ' · ' + escapeHtml(g.tipo || '') + '</span>' +
+                '</div>' +
+                '<a class="radar-news-title" href="' + escapeHtml(safeExternalUrl(g.url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(g.titulo) + '</a>' +
+                (g.resumen ? '<div style="font-size:0.74rem; color:var(--text-muted); margin-top:4px; line-height:1.35;">' + escapeHtml(g.resumen) + '</div>' : '') +
+              '</div>' +
+              '<div class="radar-news-meta"><strong>Imprenta Nacional</strong><span>' + escapeHtml(g.fecha) + '</span></div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
       var alertas = Array.isArray(leg.alertas_verificacion) ? leg.alertas_verificacion : [];
       document.getElementById('rAlertasList').innerHTML = alertas.map(function (a) {
         return '<li class="radar-alert-item"><strong>Alerta de verificación:</strong> ' + escapeHtml(a) + '</li>';

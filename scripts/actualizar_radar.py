@@ -171,10 +171,48 @@ def obtener_sdmx_banrep():
     return resultados, ok
 
 
+def _croma_call(url, headers, payload):
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers=headers,
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        sid = resp.headers.get("Mcp-Session-Id") or resp.headers.get("mcp-session-id")
+        if sid:
+            headers["Mcp-Session-Id"] = sid
+        raw = resp.read().decode("utf-8", errors="ignore")
+    if raw.lstrip().startswith("{"):
+        return json.loads(raw)
+    for line in raw.splitlines():
+        if line.startswith("data:"):
+            chunk = line[5:].strip()
+            if chunk.startswith("{"):
+                return json.loads(chunk)
+    return {}
+
+
+def _croma_tool(url, headers, req_id, tool_name, arguments):
+    res = _croma_call(url, headers, {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "method": "tools/call",
+        "params": {"name": tool_name, "arguments": arguments},
+    })
+    content = res.get("result", {}).get("content", [])
+    if content and isinstance(content[0], dict) and content[0].get("text"):
+        return json.loads(content[0]["text"])
+    return {}
+
+
 def obtener_croma_mcp():
     token = (os.environ.get("CROMA_API_KEY") or "").strip()
     if not token:
         return None, "Pendiente API Key"
+    if token.lower().startswith("bearer "):
+        token = token[7:].strip()
+
     try:
         headers = {
             "User-Agent": "ObservatorioCiudadanoCO/2.0",
@@ -182,56 +220,99 @@ def obtener_croma_mcp():
             "Accept": "application/json, text/event-stream",
             "Authorization": f"Bearer {token}",
         }
-        init_payload = json.dumps({
+        _croma_call(CROMA_MCP_URL, headers, {
             "jsonrpc": "2.0",
             "id": 1,
             "method": "initialize",
             "params": {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "observatorio-radar", "version": "1.0"},
+                "clientInfo": {"name": "observatorio-radar", "version": "2.0"},
             },
-        }).encode("utf-8")
-        req = urllib.request.Request(CROMA_MCP_URL, data=init_payload, headers=headers, method="POST")
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            session_id = resp.headers.get("Mcp-Session-Id") or resp.headers.get("mcp-session-id")
-            resp.read()
+        })
 
-        if session_id:
-            headers["Mcp-Session-Id"] = session_id
-
-        tools_payload = json.dumps({
-            "jsonrpc": "2.0",
-            "id": 2,
-            "method": "tools/list",
-            "params": {},
-        }).encode("utf-8")
-        req2 = urllib.request.Request(CROMA_MCP_URL, data=tools_payload, headers=headers, method="POST")
-        with urllib.request.urlopen(req2, timeout=20) as resp2:
-            raw = resp2.read().decode("utf-8", errors="ignore")
-
-        # Soporta respuesta JSON directa o SSE (líneas data: {...})
-        parsed = None
-        if raw.lstrip().startswith("{"):
-            parsed = json.loads(raw)
-        else:
-            for line in raw.splitlines():
-                if line.startswith("data:"):
-                    chunk = line[5:].strip()
-                    if chunk.startswith("{"):
-                        parsed = json.loads(chunk)
-                        break
-
-        tools = []
-        if parsed and isinstance(parsed.get("result"), dict):
-            tools = [t.get("name") for t in parsed["result"].get("tools", []) if t.get("name")]
-
-        return {
+        out = {
             "conectado": True,
             "ultima_verificacion": datetime.now(COL_TZ).isoformat(timespec="seconds"),
-            "herramientas_disponibles": tools,
+            "ipc_oficial": None,
+            "mercado_laboral_dane": {},
+            "gaceta_congreso": [],
             "fuente": "Croma MCP (api.croma.run/mcp)",
-        }, "OK"
+        }
+
+        # 1. Inflación anual oficial DANE / BanRep (serie 15270)
+        try:
+            ipc_res = _croma_tool(CROMA_MCP_URL, headers, 2, "banrep_series", {
+                "series_code": "15270",
+                "from_date": "2025-01-01",
+            })
+            obs = ipc_res.get("observations") or ipc_res.get("data") or ipc_res.get("results") or []
+            valid_obs = [o for o in obs if o.get("value") is not None]
+            if valid_obs:
+                valid_obs.sort(key=lambda x: str(x.get("date") or x.get("period") or ""))
+                ult = valid_obs[-1]
+                out["ipc_oficial"] = {
+                    "valor": round(float(ult["value"]), 2),
+                    "periodo": str(ult.get("date") or ult.get("period") or "")[:7],
+                    "meta_banrep": 3.0,
+                    "fuente": "DANE / BanRep (Croma MCP · Serie 15270)",
+                }
+        except Exception as e:
+            print(f"Error Croma IPC 15270: {e}")
+
+        # 2. Mercado laboral nacional mensual (DANE GEIH)
+        try:
+            from_dt = (datetime.now(COL_TZ) - timedelta(days=150)).strftime("%Y-%m-01")
+            lab_res = _croma_tool(CROMA_MCP_URL, headers, 3, "dane_labour_market", {
+                "territory_level": "national",
+                "domain": "total",
+                "period_type": "monthly",
+                "from_date": from_dt,
+                "per_page": 60,
+            })
+            rows = lab_res.get("results") or []
+            wanted = {
+                "unemployment_rate": ("desempleo", "Tasa de Desempleo (TD)"),
+                "employment_rate": ("ocupacion", "Tasa de Ocupación (TO)"),
+                "participation_rate": ("participacion", "Tasa Global de Participación (TGP)"),
+            }
+            for code, (k, label) in wanted.items():
+                matches = [r for r in rows if r.get("indicator_code") == code and r.get("value") is not None]
+                if matches:
+                    matches.sort(key=lambda x: str(x.get("period") or ""))
+                    ult = matches[-1]
+                    out["mercado_laboral_dane"][k] = {
+                        "nombre": label,
+                        "valor": round(float(ult["value"]), 2),
+                        "periodo": str(ult.get("period") or ""),
+                        "fuente": "DANE GEIH (Croma MCP)",
+                        "url_oficial": ult.get("source_document_url") or "",
+                    }
+        except Exception as e:
+            print(f"Error Croma DANE GEIH: {e}")
+
+        # 3. Gaceta del Congreso oficial (Imprenta Nacional)
+        try:
+            gac_res = _croma_tool(CROMA_MCP_URL, headers, 4, "imprenta_gaceta_documents_search", {
+                "query": "Ley de Rescate",
+                "published_from": "2026-10-01",
+                "per_page": 6,
+            })
+            docs = gac_res.get("results") or []
+            for d in docs[:6]:
+                out["gaceta_congreso"].append({
+                    "gaceta": str(d.get("gaceta_number") or ""),
+                    "camara": str(d.get("chamber") or "").capitalize(),
+                    "fecha": str(d.get("published_at") or ""),
+                    "tipo": str(d.get("kind") or "documento"),
+                    "titulo": str(d.get("title") or "").strip(),
+                    "resumen": str(d.get("summary") or "").strip()[:220],
+                    "url": str(d.get("official_url") or ""),
+                })
+        except Exception as e:
+            print(f"Error Croma Gaceta: {e}")
+
+        return out, "OK"
     except Exception as e:
         print(f"Error consultando Croma MCP: {e}")
         return None, "Error auth/conexión"
@@ -400,10 +481,16 @@ def main():
     else:
         fuentes_status["Banco de la República (SDMX)"] = "Fallback"
 
-    # 1C. Croma MCP (opcional: se activa automáticamente al configurar el Secret CROMA_API_KEY)
+    # 1C. Croma MCP (IPC oficial DANE/BanRep, Desempleo GEIH y Gaceta del Congreso)
     croma_data, croma_status = obtener_croma_mcp()
     if croma_data:
         estado["datos_croma"] = croma_data
+        if croma_data.get("ipc_oficial"):
+            estado["indicadores_macro"]["inflacion_anual_ipc"] = croma_data["ipc_oficial"]
+        if croma_data.get("mercado_laboral_dane"):
+            estado["indicadores_dane_croma"] = croma_data["mercado_laboral_dane"]
+        if croma_data.get("gaceta_congreso"):
+            estado["gaceta_congreso"] = croma_data["gaceta_congreso"]
     fuentes_status["Croma MCP"] = croma_status
 
     # 2. Indicadores macro oficiales (Banco Mundial API)
