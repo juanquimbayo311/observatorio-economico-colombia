@@ -510,7 +510,9 @@ document.addEventListener('DOMContentLoaded', function () {
     { t: 'Renta personas (piso 720 UVT)', c: 'Renta/Salud', v: 'Desde 1.090 UVT ($57,1M). Declara 1.400 UVT.', r: 'Tramo 9% desde 720 UVT ($37,7M).', p: 'Tramo 9% + tope declarar 1.040 UVT ($54,5M).', d: 'APROBADO: 9% desde 720 UVT y declaración 1.040 UVT.' },
     { t: 'Aportes progresivos a salud (4%–9%)', c: 'Renta/Salud', v: '4% plano dependientes; 12,5% indep.', r: '4% a 8% (5,5% desde >2 SM).', p: 'Suaviza 2–4 SM (4,5% y 5%); tope 9%.', d: 'APROBADO: escala 4% a 9% dependientes.' },
     { t: 'CDT y componente inflacionario', c: 'Renta/Salud', v: '55,43% de intereses exento.', r: 'Eliminaba exención (100% gravado).', p: 'Mantenía eliminación.', d: 'SALVADO (4 dic): vuelve 55,43% exento.' },
-    { t: 'Remesas del exterior (3%)', c: 'Renta/Salud', v: 'Exentas.', r: 'Proponía gravarlas.', p: 'Tarifa 3% sobre valor bruto.', d: 'PENDIENTE de verificación en plenarias.' },
+    { t: 'Remesas del exterior (3%)', c: 'Renta/Salud', v: 'Exentas.', r: 'Proponía gravarlas.', p: 'Tarifa 3% sobre valor bruto.', d: 'HUNDIDO (4 dic): eliminado el impuesto del 3% a remesas.' },
+    { t: 'Licores, vinos y cerveza', c: 'Canasta', v: 'Impuesto al consumo vigente.', r: 'Subía gravámenes a licores y cerveza.', p: 'Alzas a licores, vinos y cerveza.', d: 'PARCIAL: negado alza a licores/vinos; aprobado $40/grado alcohol en cerveza.' },
+    { t: 'Boletas espectáculos (>4 UVT)', c: 'Canasta', v: 'Excluidos de IVA; 10% parafiscal cultural >=3 UVT (Ley 1493).', r: 'Proponía gravar boletería.', p: 'IVA 19% a boletas >4 UVT ($209k).', d: 'APROBADO IVA 19% (>4 UVT). Vacío: plenarias deben aclarar si concurre con 10% parafiscal.' },
     { t: 'Celulares (<22 UVT) y PCs (<50 UVT)', c: 'Tecnología', v: 'Excluidos de IVA.', r: 'Pasaban a IVA 19%.', p: 'IVA 19% desde promulgación.', d: 'APROBADO IVA 19% (alerta brecha digital).' },
     { t: 'Compras <US$200 (Temu/Shein)', c: 'Tecnología', v: 'Exentas de IVA.', r: 'Eliminaba exención.', p: 'IVA 19% inmediato.', d: 'APROBADO IVA 19%.' },
     { t: 'Alojamiento plataformas (INCAT 16%)', c: 'Tecnología', v: 'Sin impuesto para <3.500 UVT.', r: 'Creaba gravamen digital.', p: 'INCAT 16% sobre hospedaje.', d: 'APROBADO INCAT 16%.' },
@@ -962,7 +964,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var alivios = [];
     if (state.version !== 'radicado') alivios.push('Canasta básica familiar protegida sin IVA nuevo');
-    if (state.version === 'debate1' || state.version === 'vigente') alivios.push('CDT mantiene 55,43% exento (componente inflacionario)');
+    if (state.version === 'debate1' || state.version === 'vigente') {
+      alivios.push('CDT mantiene 55,43% exento (componente inflacionario)');
+      alivios.push('Remesas del exterior sin impuesto del 3% (hundido en 1er Debate)');
+    }
     if (diffSalud <= 100) alivios.push('Tu aporte de salud se mantiene sin subir (' + fmtDec(rSel.tSal * 100, 1) + '%)');
     if (diffRenta <= 100) alivios.push('Sin aumento adicional en tu impuesto de renta');
     alivios.push('Arriendo y vivienda sin impuesto directo nuevo');

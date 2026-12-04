@@ -20,7 +20,7 @@
     },
     debate1: {
       name: 'Aprobado 1er Debate (4 Dic 2026)',
-      banner: 'Aprobado en Comisiones Conjuntas (4 dic): SE SALVARON los CDT (55,43% exento) y la canasta familiar; siguen tramo 9% renta, declaración 1.040 UVT, salud progresiva y sobretasa 40%. Nota: remesas 3% pendiente de verificación en plenarias.'
+      banner: 'Aprobado 1er Debate (~132/152 arts., 4 dic): SE HUNDIÓ el 3% a remesas y SE SALVARON CDT (55,43% exento), canasta básica y licores/vinos; siguen tramo 9% renta, declaración 1.040 UVT, salud progresiva, sobretasa 40%, INCAT 16% Airbnb, $40/grado cerveza e IVA 19% boletas >4 UVT.'
     }
   };
 
@@ -122,7 +122,7 @@
     var rlgUVT = rlgCOP / uvt;
     var rentaCOP = rentaArt241(rlgUVT, ver) * uvt;
 
-    var remTax = (ver === 'ponencia' || ver === 'debate1') ? safeNum(p.remMes) * 12 * 0.03 : 0;
+    var remTax = (ver === 'ponencia') ? safeNum(p.remMes) * 12 * 0.03 : 0;
     var topeDeclUVT = (ver === 'ponencia' || ver === 'debate1') ? 1040 : 1400;
     var topeDeclCOP = topeDeclUVT * uvt;
     var declara = (bruto >= topeDeclCOP) || ((ver === 'ponencia' || ver === 'debate1') && rlgUVT > 720);

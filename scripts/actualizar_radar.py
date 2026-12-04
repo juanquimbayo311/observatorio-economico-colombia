@@ -430,8 +430,9 @@ def cargar_base():
             "proximo_hito": "Plenarias de Senado y Cámara (antes del 22 dic 2026)",
             "ultimo_registro_congreso": None,
             "alertas_verificacion": [
-                "Confirmar texto definitivo sobre remesas (3%) en plenarias",
-                "Verificar votación final de sobretasa empresarial del 40% (>= 38.000 UVT)",
+                "Remesas (3%), CDT, licores/vinos y pensiones altas se salvaron en 1er Debate (4 dic); vigilar que no los revivan en plenarias",
+                "Aclarar en plenarias si el IVA 19% a boletas >4 UVT concurre con el 10% parafiscal cultural (Ley 1493/2011)",
+                "Verificar texto definitivo compilado en Gaceta del Congreso (~132 de 152 artículos aprobados)"
             ],
         },
         "indicadores_macro": {
