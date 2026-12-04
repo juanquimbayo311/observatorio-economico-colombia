@@ -800,10 +800,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Alzas en gastos de consumo según escenario legislativo
     var isReforma = state.version !== 'vigente';
+    var umbral3UVT = 3 * UVT_2026; // $157.122 (Ley 1493/2011 Art. 7: 10% parafiscal cultural)
+    var umbral4UVT = 4 * UVT_2026; // $209.496 (PL 477/2026C: IVA 19% solo > 4 UVT)
     var alzaMer = state.version === 'radicado' ? v.mer * 0.05 : 0;
     var alzaGas = isReforma ? v.gas * 0.05 : 0;
     var alzaExt = isReforma ? v.ext * 0.19 : 0;
-    var alzaOcio = isReforma ? v.ocio * 0.19 : 0;
+    var ocioSupera4UVT = v.ocio > umbral4UVT;
+    var alzaOcio = (isReforma && ocioSupera4UVT) ? v.ocio * 0.19 : 0;
 
     // Actualizar badges visuales de cada rubro de gasto
     var tagMer = document.getElementById('bTagMercado');
@@ -821,8 +824,16 @@ document.addEventListener('DOMContentLoaded', function () {
     tagExt.textContent = isReforma ? 'Sube +19% IVA' : 'Exento (<US$200)';
 
     var tagOcio = document.getElementById('bTagOcio');
-    tagOcio.className = isReforma ? 'budget-tag up' : 'budget-tag ok';
-    tagOcio.textContent = isReforma ? 'Sube +19% IVA (>4 UVT)' : 'Tarifa actual';
+    if (isReforma && ocioSupera4UVT) {
+      tagOcio.className = 'budget-tag up';
+      tagOcio.textContent = 'Sube +19% IVA (>4 UVT) · Ver nota 10% Ley 1493';
+    } else if (isReforma) {
+      tagOcio.className = 'budget-tag ok';
+      tagOcio.textContent = 'Exento de IVA nuevo (≤4 UVT = ' + fmtCOP(umbral4UVT) + ')';
+    } else {
+      tagOcio.className = 'budget-tag ok';
+      tagOcio.textContent = 'Excluido de IVA (Ley 1493/2011)';
+    }
 
     var gastosBase = v.deudas + v.viv + v.mer + v.gas + v.ext + v.ocio + v.otros;
     var alzaConsumoMes = alzaMer + alzaGas + alzaExt + alzaOcio;
@@ -834,8 +845,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var taxMer = (v.mer * 0.04) + alzaMer; // ~4% IVA promedio en cesta mixta (alimentos procesados/aseo)
     var taxGas = (v.gas * 0.25) + alzaGas; // Impuesto nacional + sobretasa + IVA en combustibles
     var taxExt = isReforma ? (v.ext * 0.19) : 0;
-    var taxOcio = (v.ocio * 0.08) + alzaOcio; // Impoconsumo 8% restaurantes + IVA reforma eventos
-    var taxOtros = v.otros * (0.16 / 1.16);   // IVA incluido promedio (~16%)
+    var taxParafiscalOcio = v.ocio >= umbral3UVT ? (v.ocio * 0.10) : 0; // Ley 1493/2011 Art. 7 (>= 3 UVT)
+    var taxOcio = taxParafiscalOcio + alzaOcio;
+    var taxOtros = v.otros * (0.12 / 1.12);   // Promedio restaurantes (8% impoconsumo) y ropa/otros (19% IVA)
     var taxGmf = (gastosBase - v.deudas) * 0.004;
 
     document.getElementById('bTaxDeudas').textContent = '4x1000 est. en pagos: ' + fmtCOP(taxDeudas) + '/mes';
@@ -843,8 +855,14 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('bTaxMercado').textContent = 'IVA implícito canasta mixta: ' + fmtCOP(taxMer) + '/mes';
     document.getElementById('bTaxGas').textContent = 'Impuestos en combustible: ' + fmtCOP(taxGas) + '/mes';
     document.getElementById('bTaxExt').textContent = 'IVA al Estado: ' + fmtCOP(taxExt) + '/mes';
-    document.getElementById('bTaxOcio').textContent = 'IVA / Impoconsumo al Estado: ' + fmtCOP(taxOcio) + '/mes';
-    document.getElementById('bTaxOtros').textContent = 'IVA incluido estimado: ' + fmtCOP(taxOtros) + '/mes';
+    if (isReforma && ocioSupera4UVT) {
+      document.getElementById('bTaxOcio').textContent = '10% parafiscal Ley 1493 (' + fmtCOP(taxParafiscalOcio) + ') + 19% IVA (' + fmtCOP(alzaOcio) + ') = ' + fmtCOP(taxOcio) + '/mes · Plenarias deben aclarar si concurren.';
+    } else if (v.ocio >= umbral3UVT) {
+      document.getElementById('bTaxOcio').textContent = 'Parafiscal cultural 10% (Ley 1493 ≥3 UVT): ' + fmtCOP(taxParafiscalOcio) + '/mes · Sin IVA nuevo (≤4 UVT).';
+    } else {
+      document.getElementById('bTaxOcio').textContent = 'Sin IVA ni parafiscal cultural (<3 UVT = ' + fmtCOP(umbral3UVT) + '): $0/mes';
+    }
+    document.getElementById('bTaxOtros').textContent = 'IVA / Impoconsumo est. (~12%): ' + fmtCOP(taxOtros) + '/mes';
 
     // Nivel de endeudamiento sobre ingreso neto
     var deudaPct = netoSelMes > 0 ? (v.deudas / netoSelMes) * 100 : 0;
