@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2942" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Observatorio CO" />
   <title>Observatorio Ciudadano: Ley de Rescate Económico (PL 477/2026C - 328/2026S)</title>
   <style>
     /* =========================================================================
@@ -748,18 +752,203 @@
       margin-bottom: 14px;
     }
 
+    /* Navegación Mobile (Bottom Bar + Bottom Sheet) */
+    .mobile-bottom-nav,
+    .mobile-sheet-backdrop,
+    .mobile-sheet {
+      display: none;
+    }
+
     @media (max-width: 1080px) {
       .profiles-grid { grid-template-columns: repeat(3, 1fr); }
       .grid-2col, .guide-content.open { grid-template-columns: 1fr; }
       .kpi-grid-4, .timeline-grid, .comp-cols { grid-template-columns: repeat(2, 1fr); }
     }
+
+    @media (max-width: 768px) {
+      body { overflow-x: hidden; }
+      .site-header { position: static; }
+      .header-top { padding: 12px 14px 10px; gap: 10px; }
+      .brand-title { font-size: 0.96rem; line-height: 1.25; }
+      .brand-sub { font-size: 0.71rem; gap: 6px; }
+      .version-bar {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .version-bar::-webkit-scrollbar { display: none; }
+      .version-btn { padding: 8px 11px; font-size: 0.74rem; min-height: 36px; }
+      .status-banner { padding: 7px 14px; font-size: 0.73rem; line-height: 1.4; }
+      .tabs-inner {
+        padding: 0 10px;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+      }
+      .tabs-inner::-webkit-scrollbar { display: none; }
+      .tab-btn { padding: 11px 10px; font-size: 0.78rem; scroll-snap-align: start; }
+
+      .main-container { padding: 14px 12px calc(86px + env(safe-area-inset-bottom, 0px)); }
+      .card { padding: 14px; }
+      .card-header { padding-bottom: 10px; margin-bottom: 12px; }
+      .card-title { font-size: 0.9rem; }
+
+      /* Evitar zoom automático en iOS Safari y mejorar áreas táctiles */
+      .input-field, .select-field { font-size: 16px; min-height: 44px; }
+      .input-field.large { font-size: 1.05rem; padding-right: 68px; }
+      .seg-btn, .pill-btn { min-height: 38px; }
+      .table-wrap { -webkit-overflow-scrolling: touch; }
+      th, td { padding: 8px 8px; font-size: 0.75rem; }
+
+      /* Bottom Navigation Bar fija */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 250;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 16px rgba(15, 41, 66, 0.08);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .m-nav-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 4px 2px;
+        min-height: 46px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: color 0.15s, background 0.15s;
+      }
+      .m-nav-btn svg { width: 20px; height: 20px; }
+      .m-nav-btn.active { color: var(--emerald-dark); background: var(--emerald-light); }
+
+      /* Bottom Sheet de todos los módulos y versiones */
+      .mobile-sheet-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 300;
+      }
+      .mobile-sheet-backdrop.open { display: block; }
+      .mobile-sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 310;
+        background: var(--card);
+        border-radius: 18px 18px 0 0;
+        padding: 14px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+        max-height: 82vh;
+        overflow-y: auto;
+        box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.22);
+      }
+      .mobile-sheet.open { display: block; animation: sheetUp 0.2s ease; }
+      @keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+      .sheet-handle {
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: #cbd5e1;
+        margin: 0 auto 12px;
+      }
+      .sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .sheet-title { font-size: 0.94rem; font-weight: 800; color: var(--navy); }
+      .sheet-close {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--navy);
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .sheet-section-label {
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-light);
+        margin: 12px 0 8px;
+      }
+      .sheet-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .sheet-item-btn {
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--navy);
+        border-radius: 10px;
+        padding: 10px 10px;
+        font-size: 0.77rem;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        line-height: 1.3;
+      }
+      .sheet-item-btn.active {
+        background: var(--emerald-light);
+        border-color: var(--emerald);
+        color: var(--emerald-dark);
+      }
+
+      .site-footer { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+    }
+
     @media (max-width: 680px) {
-      .profiles-grid, .kpi-grid-4, .kpi-grid-2, .timeline-grid, .grid-2-equal, .comp-cols, .subtabs, .steps-3 { grid-template-columns: 1fr; }
-      .version-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+      .profiles-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .kpi-grid-4, .kpi-grid-2 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-value { font-size: 1.12rem; }
+      .kpi-label { font-size: 0.66rem; }
+      .timeline-grid, .grid-2-equal, .comp-cols, .subtabs, .steps-3 { grid-template-columns: 1fr; }
+      .css-chart-grid { gap: 8px; padding: 16px 2px 8px; height: 170px; }
+      .css-bar-col { width: 22px; }
+      .css-bar-val { font-size: 0.6rem; }
+      .radar-toolbar input, #gSearch, #cSearch { max-width: 100% !important; width: 100%; }
+      .tip-wrap:hover .tip-popover { display: none; }
+      .tip-wrap.open .tip-popover {
+        display: block;
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        transform: none;
+        width: auto;
+        max-width: none;
+        z-index: 400;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .kpi-grid-4, .kpi-grid-2, .profiles-grid, .sheet-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
-      .site-header, .tabs-nav, .profiles-grid, .no-print, .site-footer { display: none !important; }
+      .site-header, .tabs-nav, .profiles-grid, .no-print, .site-footer, .mobile-bottom-nav, .mobile-sheet, .mobile-sheet-backdrop { display: none !important; }
       body { background: #ffffff; color: #000000; }
       .main-container { padding: 0; max-width: 100%; }
       .card, .kpi-card, .year-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
@@ -1585,6 +1774,61 @@
     </div>
   </footer>
 
+  <!-- Navegación inferior fija para dispositivos móviles -->
+  <nav class="mobile-bottom-nav no-print" aria-label="Navegación móvil rápida">
+    <button type="button" class="m-nav-btn active" data-tab="personas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Personas</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-tab="vida2030">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>2027–30</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-tab="macro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Macro</span>
+    </button>
+    <button type="button" class="m-nav-btn" data-tab="radar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+      <span>Radar</span>
+    </button>
+    <button type="button" id="mMenuBtn" class="m-nav-btn" aria-expanded="false" aria-controls="mobileSheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Módulos</span>
+    </button>
+  </nav>
+
+  <!-- Panel desplegable móvil con los 9 módulos y las 4 versiones -->
+  <div id="mobileSheetBackdrop" class="mobile-sheet-backdrop no-print"></div>
+  <aside id="mobileSheet" class="mobile-sheet no-print" aria-label="Menú móvil de módulos y versiones">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <span class="sheet-title">Observatorio Ciudadano · Menú</span>
+      <button type="button" id="mobileSheetClose" class="sheet-close">Cerrar</button>
+    </div>
+
+    <div class="sheet-section-label">Versión Legislativa</div>
+    <div class="sheet-grid">
+      <button type="button" class="sheet-item-btn m-sheet-ver" data-version="vigente">Norma Vigente (Ley 2277)</button>
+      <button type="button" class="sheet-item-btn m-sheet-ver" data-version="radicado">Radicado (29 Oct)</button>
+      <button type="button" class="sheet-item-btn m-sheet-ver" data-version="ponencia">Ponencia (2 Dic)</button>
+      <button type="button" class="sheet-item-btn m-sheet-ver active" data-version="debate1">1er Debate (4 Dic)</button>
+    </div>
+
+    <div class="sheet-section-label">Todos los módulos (9)</div>
+    <div class="sheet-grid">
+      <button type="button" class="sheet-item-btn m-sheet-tab active" data-tab="personas">1. Simulador Personas</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="vida2030">2. Mi Vida Fiscal 2027–30</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="facturas">3. Mis Facturas y Compras</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="macro">4. Déficit y Macro 2024–37</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="empresas">5. Simulador Empresas</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="comparador">6. Comparador Legislativo</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="laboratorio">7. Lab. Sociopolítico</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="glosario">8. Glosario Ciudadano</button>
+      <button type="button" class="sheet-item-btn m-sheet-tab" data-tab="radar" style="grid-column: 1 / -1;">9. Radar Diario (En vivo · TRM y Prensa)</button>
+    </div>
+  </aside>
+
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       /* =====================================================================
@@ -2256,24 +2500,77 @@
         renderEmpresas();
       }
 
-      document.querySelectorAll('.version-btn').forEach(function (b) {
+      var mobileSheet = document.getElementById('mobileSheet');
+      var mobileSheetBackdrop = document.getElementById('mobileSheetBackdrop');
+      var mMenuBtn = document.getElementById('mMenuBtn');
+      var quickMobileTabs = ['personas', 'vida2030', 'macro', 'radar'];
+
+      function setMobileSheetOpen(open) {
+        if (!mobileSheet || !mobileSheetBackdrop) return;
+        mobileSheet.classList.toggle('open', open);
+        mobileSheetBackdrop.classList.toggle('open', open);
+        if (mMenuBtn) mMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      function selectVersion(ver) {
+        state.version = ver;
+        document.querySelectorAll('.version-btn, .m-sheet-ver').forEach(function (x) {
+          x.classList.toggle('active', x.getAttribute('data-version') === ver);
+        });
+        updateAll();
+      }
+
+      function selectTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll('.tab-btn').forEach(function (x) {
+          var isAct = x.getAttribute('data-tab') === tab;
+          x.classList.toggle('active', isAct);
+          if (isAct && x.scrollIntoView) {
+            try { x.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+          }
+        });
+        document.querySelectorAll('.m-sheet-tab').forEach(function (x) {
+          x.classList.toggle('active', x.getAttribute('data-tab') === tab);
+        });
+        document.querySelectorAll('.m-nav-btn[data-tab]').forEach(function (x) {
+          x.classList.toggle('active', x.getAttribute('data-tab') === tab);
+        });
+        if (mMenuBtn) {
+          mMenuBtn.classList.toggle('active', quickMobileTabs.indexOf(tab) === -1);
+        }
+        document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+        var panel = document.getElementById('tab-' + state.tab);
+        if (panel) panel.classList.add('active');
+        setMobileSheetOpen(false);
+        if (window.innerWidth <= 768) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      document.querySelectorAll('.version-btn, .m-sheet-ver').forEach(function (b) {
         b.addEventListener('click', function () {
-          state.version = this.getAttribute('data-version');
-          document.querySelectorAll('.version-btn').forEach(function (x) { x.classList.remove('active'); });
-          this.classList.add('active');
-          updateAll();
+          selectVersion(this.getAttribute('data-version'));
         });
       });
 
-      document.querySelectorAll('.tab-btn').forEach(function (b) {
+      document.querySelectorAll('.tab-btn, .m-nav-btn[data-tab], .m-sheet-tab').forEach(function (b) {
         b.addEventListener('click', function () {
-          state.tab = this.getAttribute('data-tab');
-          document.querySelectorAll('.tab-btn').forEach(function (x) { x.classList.remove('active'); });
-          this.classList.add('active');
-          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-          document.getElementById('tab-' + state.tab).classList.add('active');
+          selectTab(this.getAttribute('data-tab'));
         });
       });
+
+      if (mMenuBtn) {
+        mMenuBtn.addEventListener('click', function () {
+          setMobileSheetOpen(!mobileSheet.classList.contains('open'));
+        });
+      }
+      if (mobileSheetBackdrop) {
+        mobileSheetBackdrop.addEventListener('click', function () { setMobileSheetOpen(false); });
+      }
+      var mobileSheetClose = document.getElementById('mobileSheetClose');
+      if (mobileSheetClose) {
+        mobileSheetClose.addEventListener('click', function () { setMobileSheetOpen(false); });
+      }
 
       // Guía + Conversor
       document.getElementById('guideToggleBtn').addEventListener('click', function () {
