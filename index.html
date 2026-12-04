@@ -1675,17 +1675,21 @@
             <div class="card-title">¿Cómo afecta a las personas según su salario mensual en pesos?</div>
             <div style="font-size:0.76rem; color:var(--text-light);">Haz clic en cualquier fila para cargar ese salario en el simulador.</div>
           </div>
+          <span class="badge badge-navy">Comparado vs. Ley Vigente</span>
+        </div>
+        <div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:0.76rem; color:var(--text-muted); margin-bottom:12px; line-height:1.45;">
+          <strong>¿Qué incluye cada columna?</strong> El <strong>Impacto Total Anual</strong> suma el <em>aumento en tu impuesto de renta del año</em> + los <em>12 meses de aporte extra a salud</em>. El <strong>Impacto Mensual Promedio</strong> divide ese total anual entre 12 para mostrar cuánto te cuesta de más al mes en promedio.
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Salario Mensual (COP)</th>
-                <th class="text-center">¿Declara?</th>
-                <th class="text-right">Renta Hoy (Anual)</th>
-                <th class="text-right">Renta Reforma (Anual)</th>
-                <th class="text-right">Salud Extra / Mes</th>
-                <th class="text-right">Impacto Total Anual</th>
+                <th>Salario Mensual<br /><span style="font-weight:500; font-size:0.68rem; color:var(--text-light);">COP y SMLMV</span></th>
+                <th class="text-center">¿Declara?<br /><span style="font-weight:500; font-size:0.68rem; color:var(--text-light);">Obligación</span></th>
+                <th class="text-right">Renta Anual<br /><span style="font-weight:500; font-size:0.68rem; color:var(--text-light);">Hoy → Escenario</span></th>
+                <th class="text-right">Salud Extra<br /><span style="font-weight:500; font-size:0.68rem; color:var(--text-light);">Por mes (y al año)</span></th>
+                <th class="text-right">Impacto Mensual<br /><span style="font-weight:500; font-size:0.68rem; color:var(--text-light);">Promedio en tu bolsillo</span></th>
+                <th class="text-right">Impacto Total Anual<br /><span style="font-weight:500; font-size:0.68rem; color:var(--text-light);">Renta + 12m Salud</span></th>
               </tr>
             </thead>
             <tbody id="pResumenBody"></tbody>
@@ -2577,15 +2581,22 @@
           var pB = Object.assign({}, params, { sal: it.sal, cdtInt: 0, remMes: 0 });
           var h = calcularPersona(pB, 'vigente');
           var s = calcularPersona(pB, state.version);
-          var exS = s.saludMes - h.saludMes;
-          var impA = (s.rentaCOP - h.rentaCOP) + (s.saludAnual - h.saludAnual);
+          var diffRenta = s.rentaCOP - h.rentaCOP;
+          var exSMes = s.saludMes - h.saludMes;
+          var exSAnual = s.saludAnual - h.saludAnual;
+          var impAnual = diffRenta + exSAnual;
+          var impMes = impAnual / 12;
+          var smRef = fmtDec(it.sal / SMLMV_2026, 1) + ' SMLMV';
+          var rentaSub = diffRenta === 0
+            ? '<div style="font-size:0.68rem; color:var(--text-light);">Sin cambio</div>'
+            : '<div style="font-size:0.68rem; color:' + (diffRenta > 0 ? 'var(--red)' : 'var(--emerald-dark)') + ';">' + (diffRenta > 0 ? '+' : '') + fmtCOP(diffRenta) + '/año</div>';
           return '<tr class="clickable-row ' + (it.isU ? 'highlight-row' : '') + '" data-pick="' + it.sal + '">' +
-            '<td><strong>' + fmtCOP(it.sal) + '</strong>' + (it.isU ? ' <span class="badge badge-navy">Tu salario</span>' : '') + '</td>' +
+            '<td><strong>' + fmtCOP(it.sal) + '</strong>' + (it.isU ? ' <span class="badge badge-navy">Tu salario</span>' : '') + '<div style="font-size:0.68rem; color:var(--text-light);">' + smRef + '</div></td>' +
             '<td class="text-center">' + (s.declara ? '<span class="badge badge-amber">Sí</span>' : '<span class="badge badge-emerald">No</span>') + '</td>' +
-            '<td class="text-right font-mono">' + fmtCOP(h.rentaCOP) + '</td>' +
-            '<td class="text-right font-mono">' + fmtCOP(s.rentaCOP) + '</td>' +
-            '<td class="text-right font-mono ' + (exS > 0 ? 'text-red' : '') + '">' + (exS > 0 ? '+' : '') + fmtCOP(exS) + '</td>' +
-            '<td class="text-right font-mono ' + (impA > 0 ? 'text-red' : '') + '"><strong>' + (impA > 0 ? '+' : '') + fmtCOP(impA) + '</strong></td></tr>';
+            '<td class="text-right font-mono">' + fmtCOP(h.rentaCOP) + ' → <strong>' + fmtCOP(s.rentaCOP) + '</strong>' + rentaSub + '</td>' +
+            '<td class="text-right font-mono ' + (exSMes > 0 ? 'text-red' : '') + '"><strong>' + (exSMes > 0 ? '+' : '') + fmtCOP(exSMes) + '/mes</strong><div style="font-size:0.68rem; color:var(--text-light);">' + (exSAnual > 0 ? '+' : '') + fmtCOP(exSAnual) + '/año</div></td>' +
+            '<td class="text-right font-mono ' + (impMes > 0 ? 'text-red' : 'text-emerald') + '"><strong>' + (impMes > 0 ? '+' : '') + fmtCOP(impMes) + '/mes</strong><div style="font-size:0.68rem; color:var(--text-light);">' + (impMes > 0 ? 'Más pago promedio' : 'Sin alza') + '</div></td>' +
+            '<td class="text-right font-mono ' + (impAnual > 0 ? 'text-red' : 'text-emerald') + '"><strong>' + (impAnual > 0 ? '+' : '') + fmtCOP(impAnual) + '/año</strong><div style="font-size:0.68rem; color:var(--text-light);">Renta + 12m salud</div></td></tr>';
         }).join('');
 
         renderMicroMacro();
