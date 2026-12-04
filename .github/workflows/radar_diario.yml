@@ -21,6 +21,8 @@ jobs:
           python-version: "3.11"
 
       - name: Ejecutar recolector diario
+        env:
+          CROMA_API_KEY: ${{ secrets.CROMA_API_KEY }}
         run: python scripts/actualizar_radar.py
 
       - name: Guardar cambios si hubo actualización

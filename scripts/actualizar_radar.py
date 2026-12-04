@@ -22,6 +22,9 @@ BANREP_SDMX_FLOWS = {
     "colcap": ("DF_COLCAP", "Índice MSCI COLCAP", "pts"),
 }
 
+# 1C. API MCP de Croma (registros públicos y legislación de Colombia — requiere CROMA_API_KEY en entorno/Secrets)
+CROMA_MCP_URL = "https://api.croma.run/mcp"
+
 # 2. API oficial del Banco Mundial (World Bank Open Data v2 - Colombia)
 WORLD_BANK_INDICATORS = {
     "crecimiento_pib": ("NY.GDP.MKTP.KD.ZG", "Crecimiento PIB anual (%)", "%"),
@@ -166,6 +169,72 @@ def obtener_sdmx_banrep():
         except Exception as e:
             print(f"Error consultando BanRep SDMX ({flow}): {e}")
     return resultados, ok
+
+
+def obtener_croma_mcp():
+    token = (os.environ.get("CROMA_API_KEY") or "").strip()
+    if not token:
+        return None, "Pendiente API Key"
+    try:
+        headers = {
+            "User-Agent": "ObservatorioCiudadanoCO/2.0",
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+            "Authorization": f"Bearer {token}",
+        }
+        init_payload = json.dumps({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {},
+                "clientInfo": {"name": "observatorio-radar", "version": "1.0"},
+            },
+        }).encode("utf-8")
+        req = urllib.request.Request(CROMA_MCP_URL, data=init_payload, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            session_id = resp.headers.get("Mcp-Session-Id") or resp.headers.get("mcp-session-id")
+            resp.read()
+
+        if session_id:
+            headers["Mcp-Session-Id"] = session_id
+
+        tools_payload = json.dumps({
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/list",
+            "params": {},
+        }).encode("utf-8")
+        req2 = urllib.request.Request(CROMA_MCP_URL, data=tools_payload, headers=headers, method="POST")
+        with urllib.request.urlopen(req2, timeout=20) as resp2:
+            raw = resp2.read().decode("utf-8", errors="ignore")
+
+        # Soporta respuesta JSON directa o SSE (líneas data: {...})
+        parsed = None
+        if raw.lstrip().startswith("{"):
+            parsed = json.loads(raw)
+        else:
+            for line in raw.splitlines():
+                if line.startswith("data:"):
+                    chunk = line[5:].strip()
+                    if chunk.startswith("{"):
+                        parsed = json.loads(chunk)
+                        break
+
+        tools = []
+        if parsed and isinstance(parsed.get("result"), dict):
+            tools = [t.get("name") for t in parsed["result"].get("tools", []) if t.get("name")]
+
+        return {
+            "conectado": True,
+            "ultima_verificacion": datetime.now(COL_TZ).isoformat(timespec="seconds"),
+            "herramientas_disponibles": tools,
+            "fuente": "Croma MCP (api.croma.run/mcp)",
+        }, "OK"
+    except Exception as e:
+        print(f"Error consultando Croma MCP: {e}")
+        return None, "Error auth/conexión"
 
 
 def obtener_banco_mundial():
@@ -330,6 +399,12 @@ def main():
         fuentes_status["Banco de la República (SDMX)"] = "OK"
     else:
         fuentes_status["Banco de la República (SDMX)"] = "Fallback"
+
+    # 1C. Croma MCP (opcional: se activa automáticamente al configurar el Secret CROMA_API_KEY)
+    croma_data, croma_status = obtener_croma_mcp()
+    if croma_data:
+        estado["datos_croma"] = croma_data
+    fuentes_status["Croma MCP"] = croma_status
 
     # 2. Indicadores macro oficiales (Banco Mundial API)
     wb_data, wb_ok = obtener_banco_mundial()
