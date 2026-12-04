@@ -1,0 +1,32 @@
+name: Actualizar Radar Macro-Fiscal Diario
+
+on:
+  schedule:
+    - cron: "0 12 * * *" # 7:00 a. m. hora Colombia (UTC-5)
+  workflow_dispatch:     # Permite ejecutarlo manualmente en cualquier momento
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-datos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Ejecutar recolector diario
+        run: python scripts/actualizar_radar.py
+
+      - name: Guardar cambios si hubo actualización
+        run: |
+          git config user.name "Radar Observatorio Bot"
+          git config user.email "bot@observatorio-ciudadano.local"
+          git add data/radar_diario.json
+          git diff --staged --quiet || git commit -m "chore(radar): actualización diaria macro-fiscal"
+          git push

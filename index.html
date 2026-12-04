@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio Ciudadano: Ley de Rescate Económico (PL 477/2026C - 328/2026S)</title>
+  <style>
+    /* =========================================================================
+       1. VARIABLES INSTITUCIONALES Y ESTILOS BASE
+       ========================================================================= */
+    :root {
+      --navy: #0f2942;
+      --navy-dark: #091b2c;
+      --navy-soft: #1b3b5a;
+      --emerald: #0d9488;
+      --emerald-dark: #0f766e;
+      --emerald-light: #f0fdfa;
+      --emerald-border: #99f6e4;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --red-border: #fecaca;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #dde3ea;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 41, 66, 0.06), 0 1px 2px rgba(15, 41, 66, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 41, 66, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       2. HEADER GLOBAL, MOTOR DE 4 VERSIONES Y BARRA DE 8 PESTAÑAS
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: var(--navy-dark);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .version-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .version-btn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+    .version-btn.active { background: var(--emerald); color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+
+    .status-banner {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      padding: 7px 20px;
+    }
+    .status-banner-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      flex-shrink: 0;
+    }
+
+    .tabs-nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 12px 11px;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--navy); }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--emerald); background: #f8fafc; }
+
+    /* =========================================================================
+       3. CONTENEDOR, TARJETAS, GRIDS Y UTILIDADES
+       ========================================================================= */
+    .main-container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 48px;
+      flex: 1;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-value {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 5px;
+      line-height: 1.2;
+    }
+    .kpi-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+    .section-space { margin-top: 18px; }
+    .text-red { color: var(--red) !important; }
+    .text-emerald { color: var(--emerald) !important; }
+    .text-amber { color: var(--amber) !important; }
+    .text-navy { color: var(--navy) !important; }
+    .text-muted { color: var(--text-light); }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Botones y Badges */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--navy); color: #ffffff; }
+    .btn-primary:hover { background: var(--navy-soft); }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover { background: var(--emerald-dark); }
+    .btn-outline { background: #ffffff; color: var(--navy); border-color: #cbd5e1; }
+    .btn-outline:hover { background: var(--bg); border-color: var(--navy); }
+    .btn-danger-soft { background: var(--red-light); color: var(--red); border-color: var(--red-border); padding: 5px 9px; font-size: 0.72rem; }
+    .btn-danger-soft:hover { background: #fee2e2; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-navy { background: var(--navy); color: #ffffff; }
+    .badge-emerald { background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .badge-amber { background: var(--amber-light); color: #b45309; border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-blue { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+
+    /* =========================================================================
+       4. GUÍA DESPLEGABLE UVT, FORMULARIOS, SLIDERS Y TOOLTIPS (?)
+       ========================================================================= */
+    .guide-box {
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .guide-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .guide-toggle:hover { background: rgba(13, 148, 136, 0.08); }
+    .guide-content {
+      display: none;
+      background: #ffffff;
+      border-top: 1px solid var(--emerald-border);
+      padding: 16px 18px;
+    }
+    .guide-content.open {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+    }
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.76rem;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .label-left { display: inline-flex; align-items: center; gap: 5px; }
+
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    .input-prefix { position: absolute; left: 11px; font-weight: 800; color: var(--text-light); font-size: 0.92rem; pointer-events: none; }
+    .input-suffix { position: absolute; right: 11px; font-size: 0.72rem; font-weight: 700; color: var(--text-light); pointer-events: none; }
+
+    .input-field, .select-field {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #ffffff;
+    }
+    .input-field.large { font-size: 1.08rem; padding: 10px 66px 10px 26px; }
+    .input-field.with-prefix { padding-left: 25px; }
+    .input-field:focus, .select-field:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    input[type="range"] { width: 100%; margin-top: 6px; accent-color: var(--emerald); cursor: pointer; }
+
+    .helper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); }
+    .pill-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .segmented-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .dep-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .seg-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    /* Tooltips (?) */
+    .tip-wrap { position: relative; display: inline-flex; align-items: center; }
+    .tip-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tip-btn:hover { background: var(--emerald); color: #ffffff; }
+    .tip-popover {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      background: var(--navy);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 400;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.3);
+      z-index: 300;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .tip-wrap:hover .tip-popover, .tip-wrap.open .tip-popover { display: block; }
+
+    /* =========================================================================
+       5. BARRAS CSS, TABLAS, PERFILES, FACTURAS Y GRÁFICOS SVG
+       ========================================================================= */
+    .bar-chart { display: grid; gap: 12px; }
+    .bar-row-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .bar-fill.navy { background: var(--navy); }
+    .bar-fill.emerald { background: var(--emerald); }
+    .bar-fill.amber { background: var(--amber); }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th {
+      text-align: left;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td { padding: 9px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    tr.highlight-row { background: var(--emerald-light); font-weight: 700; }
+    tr.clickable-row { cursor: pointer; transition: background 0.12s; }
+    tr.clickable-row:hover { background: #f1f5f9; }
+    tr.total-row { background: var(--navy); color: #ffffff; font-weight: 800; }
+    tr.total-row td { border-bottom: none; }
+
+    /* Perfiles Ciudadanos 2027-2030 */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: var(--shadow);
+    }
+    .profile-card:hover { border-color: var(--emerald); transform: translateY(-1px); }
+    .profile-card.active { background: var(--emerald-light); border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.15); }
+    .profile-name { font-size: 0.77rem; font-weight: 800; color: var(--navy); }
+    .profile-meta { font-size: 0.69rem; color: var(--text-muted); margin-top: 3px; line-height: 1.3; }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .year-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .year-alert {
+      font-size: 0.71rem;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      line-height: 1.35;
+    }
+
+    .css-chart-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      align-items: end;
+      height: 185px;
+      padding: 16px 8px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .css-bar-group { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 6px; }
+    .css-bars-pair { display: flex; align-items: flex-end; gap: 8px; height: 130px; justify-content: center; }
+    .css-bar-col { width: 32px; border-radius: 6px 6px 0 0; position: relative; transition: height 0.3s ease; min-height: 4px; }
+    .css-bar-col.vig { background: #64748b; }
+    .css-bar-col.sel { background: var(--emerald); }
+    .css-bar-val { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 0.65rem; font-weight: 700; white-space: nowrap; color: var(--navy); }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+
+    /* Dropzone Facturas */
+    .dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 14px;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--emerald); background: var(--emerald-light); }
+    .preview-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      font-size: 0.76rem;
+      color: #065f46;
+    }
+    .preview-box.show { display: flex; align-items: center; gap: 10px; }
+    .preview-thumb { width: 52px; height: 52px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
+    .stacked-bar-wrap { width: 100%; height: 26px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; margin: 10px 0; }
+    .stacked-net { background: var(--emerald); height: 100%; transition: width 0.3s; }
+    .stacked-tax { background: var(--red); height: 100%; transition: width 0.3s; }
+
+    /* SVG Macro */
+    .svg-box { width: 100%; overflow-x: auto; }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .macro-detail-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      font-size: 0.78rem;
+      color: var(--navy);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Comparador, Laboratorio y Glosario */
+    .comp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .comp-head {
+      padding: 10px 15px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .comp-cols { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 0.78rem; }
+    .comp-col { padding: 11px 13px; border-right: 1px solid #f1f5f9; }
+    .comp-col:last-child { border-right: none; }
+    .comp-col-title { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+
+    .subtabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .subtab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .subtab-btn.active { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+    .acc-trigger { width: 100%; background: transparent; border: none; padding: 14px 16px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .acc-body { display: none; padding: 12px 16px 16px; border-top: 1px solid var(--border); background: var(--bg); font-size: 0.8rem; color: var(--text-muted); gap: 8px; }
+    .acc-body.open { display: grid; }
+
+    .site-footer { background: var(--card); border-top: 1px solid var(--border); padding: 15px 20px; font-size: 0.76rem; color: var(--text-light); }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+    /* Radar Diario */
+    .radar-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .radar-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+    .radar-alert-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .radar-alert-item {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+    .radar-news-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .radar-news-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-1px);
+    }
+    .radar-news-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .radar-news-title:hover { color: var(--emerald-dark); text-decoration: underline; }
+    .radar-news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+    }
+    .radar-error-box {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .profiles-grid { grid-template-columns: repeat(3, 1fr); }
+      .grid-2col, .guide-content.open { grid-template-columns: 1fr; }
+      .kpi-grid-4, .timeline-grid, .comp-cols { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .profiles-grid, .kpi-grid-4, .kpi-grid-2, .timeline-grid, .grid-2-equal, .comp-cols, .subtabs, .steps-3 { grid-template-columns: 1fr; }
+      .version-bar { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    }
+
+    @media print {
+      .site-header, .tabs-nav, .profiles-grid, .no-print, .site-footer { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      .main-container { padding: 0; max-width: 100%; }
+      .card, .kpi-card, .year-card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      .grid-2col { grid-template-columns: 1fr; }
+      .print-header { display: block !important; margin-bottom: 14px; border-bottom: 2px solid #0f2942; padding-bottom: 8px; }
+    }
+    .print-header { display: none; }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================= -->
+  <!-- HEADER GLOBAL + MOTOR DE 4 VERSIONES + 8 PESTAÑAS                       -->
+  <!-- ======================================================================= -->
+  <header class="site-header">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6"/>
+          </svg>
+          <span>Observatorio Ciudadano: Ley de Rescate Económico</span>
+        </div>
+        <div class="brand-sub">
+          <span>PL 477/2026C · 328/2026S</span>
+          <span>|</span>
+          <span>UVT 2026: <strong style="color:#fff;">$52.374</strong></span>
+          <span>|</span>
+          <span>SMLMV 2026: <strong style="color:#fff;">$1.750.905</strong></span>
+          <span id="headerTrmWrap" style="display:none;">| TRM hoy: <strong id="headerTrmVal" style="color:#5eead4;"></strong></span>
+        </div>
+      </div>
+
+      <div class="version-bar" role="group" aria-label="Selector de versión legislativa">
+        <button type="button" class="version-btn" data-version="vigente">Norma Vigente (Ley 2277)</button>
+        <button type="button" class="version-btn" data-version="radicado">Radicado (29 Oct)</button>
+        <button type="button" class="version-btn" data-version="ponencia">Ponencia (2 Dic)</button>
+        <button type="button" class="version-btn active" data-version="debate1">Aprobado 1er Debate (4 Dic)</button>
+      </div>
+    </div>
+
+    <div class="status-banner">
+      <div class="status-banner-inner">
+        <span class="status-dot"></span>
+        <span id="versionBannerText"></span>
+      </div>
+    </div>
+
+    <nav class="tabs-nav" aria-label="Navegación de 9 módulos">
+      <div class="tabs-inner">
+        <button type="button" class="tab-btn active" data-tab="personas">1. Simulador Personas (Hoy)</button>
+        <button type="button" class="tab-btn" data-tab="vida2030">2. Mi Vida Fiscal 2027–2030</button>
+        <button type="button" class="tab-btn" data-tab="facturas">3. Mis Facturas y Compras</button>
+        <button type="button" class="tab-btn" data-tab="macro">4. Déficit Fiscal y Macro 2024–2037</button>
+        <button type="button" class="tab-btn" data-tab="empresas">5. Simulador Empresas (SMLMV)</button>
+        <button type="button" class="tab-btn" data-tab="comparador">6. Comparador Legislativo</button>
+        <button type="button" class="tab-btn" data-tab="laboratorio">7. Laboratorio Sociopolítico</button>
+        <button type="button" class="tab-btn" data-tab="glosario">8. Glosario Ciudadano</button>
+        <button type="button" class="tab-btn" data-tab="radar">9. Radar Diario (En vivo)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <div class="print-header">
+      <h2>Diagnóstico Fiscal Personal · Observatorio Ciudadano</h2>
+      <p style="font-size:0.84rem;">Ley de Rescate Económico (PL 477/2026C - 328/2026S) · Proyección 2027–2030</p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 1: SIMULADOR PERSONAS (HOY) — 100% EN PESOS (V1 ÍNTEGRA)      -->
+    <!-- ===================================================================== -->
+    <section id="tab-personas" class="tab-panel active">
+      <!-- Guía rápida y Conversor en vivo UVT <-> Pesos -->
+      <div class="guide-box no-print">
+        <button type="button" id="guideToggleBtn" class="guide-toggle" aria-expanded="false">
+          <span>Guía rápida y Conversor en vivo UVT ↔ Pesos (2026) — Cómo se calcula tu renta en 3 pasos</span>
+          <span id="guideArrow">▼</span>
+        </button>
+        <div id="guideContent" class="guide-content">
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:14px;">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--navy); margin-bottom:8px;">Conversor en vivo (1 UVT = $52.374)</div>
+            <div class="grid-2-equal" style="gap:10px;">
+              <div>
+                <label class="form-label" for="convUvtInput">Valor en UVT</label>
+                <input id="convUvtInput" type="number" min="0" value="720" class="input-field" />
+              </div>
+              <div>
+                <label class="form-label" for="convCopInput">Valor en Pesos (COP)</label>
+                <input id="convCopInput" type="number" min="0" value="37709280" class="input-field" />
+              </div>
+            </div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn conv-preset" data-uvt="720">720 UVT ($37,7M)</button>
+              <button type="button" class="pill-btn conv-preset" data-uvt="1040">1.040 UVT ($54,5M)</button>
+              <button type="button" class="pill-btn conv-preset" data-uvt="1090">1.090 UVT ($57,1M)</button>
+              <button type="button" class="pill-btn conv-preset" data-uvt="1400">1.400 UVT ($73,3M)</button>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:0.82rem; font-weight:800; color:var(--navy);">¿Cómo se calcula tu Impuesto de Renta en 3 pasos?</div>
+            <div class="steps-3">
+              <div class="step-card">
+                <strong class="text-emerald">Paso 1: Ingreso Bruto</strong><br />Sumas tus 12 salarios + 1 prima (asalariado) o tus 12 ingresos (independiente).
+              </div>
+              <div class="step-card">
+                <strong class="text-emerald">Paso 2: Restas de Ley</strong><br />Descuentas salud, pensión, el 25% exento y deducciones (prepagada, vivienda).
+              </div>
+              <div class="step-card">
+                <strong class="text-navy">Paso 3: RLG → Tabla</strong><br />Solo sobre la Renta Líquida Gravable final se aplica la tarifa marginal por tramos.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2col">
+        <!-- Controles Personas -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Tus Datos en Pesos (COP)</div>
+            <span class="badge badge-emerald">2026</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pSalarioInput">
+              <span class="label-left">
+                Salario Mensual Bruto (COP)
+                <span class="tip-wrap">
+                  <button type="button" class="tip-btn" aria-label="Ayuda UVT y SMLMV">?</button>
+                  <span class="tip-popover"><strong>UVT ($52.374) y SMLMV ($1.750.905):</strong> Escribe tu salario exacto en pesos o usa el deslizador. La app muestra la equivalencia en UVT y SMLMV solo como referencia.</span>
+                </span>
+              </span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="pSalarioInput" type="number" min="0" step="50000" value="3500000" class="input-field large" />
+              <span class="input-suffix">COP/mes</span>
+            </div>
+            <input id="pSalarioSlider" type="range" min="1750905" max="25000000" step="100000" value="3500000" />
+            <div id="pSalarioEquiv" class="helper-bar"></div>
+            <div class="quick-pills">
+              <button type="button" class="pill-btn salary-preset" data-sal="1750905">$1.750.905</button>
+              <button type="button" class="pill-btn salary-preset active" data-sal="3500000">$3.500.000</button>
+              <button type="button" class="pill-btn salary-preset" data-sal="4000000">$4.000.000</button>
+              <button type="button" class="pill-btn salary-preset" data-sal="4500000">$4.500.000</button>
+              <button type="button" class="pill-btn salary-preset" data-sal="7000000">$7.000.000</button>
+              <button type="button" class="pill-btn salary-preset" data-sal="10000000">$10.000.000</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span class="label-left">
+                Tipo de vinculación
+                <span class="tip-wrap">
+                  <button type="button" class="tip-btn" aria-label="Ayuda IBC">?</button>
+                  <span class="tip-popover"><strong>IBC (Ingreso Base de Cotización):</strong> Para asalariados es el 100% del salario (13 pagos con prima). Para independientes es el 40% del ingreso mensual (12 pagos, mínimo 1 SMLMV).</span>
+                </span>
+              </span>
+            </div>
+            <div class="segmented">
+              <button type="button" class="seg-btn p-vinc-btn active" data-vinc="asalariado">Asalariado (13 pagos)</button>
+              <button type="button" class="seg-btn p-vinc-btn" data-vinc="independiente">Independiente (IBC 40%)</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pDedInput">Deducciones adicionales anuales (Prepagada / Hipoteca)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="pDedInput" type="number" min="0" step="200000" value="0" class="input-field with-prefix" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">Dependientes económicos (0 a 4)</div>
+            <div class="dep-grid">
+              <button type="button" class="seg-btn p-dep-btn active" data-dep="0">0</button>
+              <button type="button" class="seg-btn p-dep-btn" data-dep="1">1</button>
+              <button type="button" class="seg-btn p-dep-btn" data-dep="2">2</button>
+              <button type="button" class="seg-btn p-dep-btn" data-dep="3">3</button>
+              <button type="button" class="seg-btn p-dep-btn" data-dep="4">4</button>
+            </div>
+          </div>
+
+          <div class="grid-2-equal" style="gap:10px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="pCdtInput">
+                <span class="label-left">
+                  Intereses anuales CDT
+                  <span class="tip-wrap">
+                    <button type="button" class="tip-btn" aria-label="Ayuda CDT">?</button>
+                    <span class="tip-popover"><strong>Componente Inflacionario (55,43%):</strong> Exento hoy y salvado en 1er Debate (4 dic). Eliminado en Radicado y Ponencia.</span>
+                  </span>
+                </span>
+              </label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="pCdtInput" type="number" min="0" step="100000" value="0" class="input-field with-prefix" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="pRemInput">Remesas recibidas / mes</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="pRemInput" type="number" min="0" step="100000" value="0" class="input-field with-prefix" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resultados Personas -->
+        <div>
+          <div class="kpi-grid-2">
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span>Impuesto de Renta Anual</span>
+                <span class="tip-wrap">
+                  <button type="button" class="tip-btn" aria-label="Ayuda Tarifa Marginal">?</button>
+                  <span class="tip-popover"><strong>Tarifa Marginal:</strong> Solo aplica al excedente dentro de cada tramo de tu RLG, nunca sobre todo tu salario.</span>
+                </span>
+              </div>
+              <div id="pKpiRenta" class="kpi-value">$0</div>
+              <div id="pKpiRentaDiff" class="kpi-sub"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">
+                <span>Aporte Salud Mensual / Anual</span>
+                <span id="pKpiSaludPct" class="badge badge-emerald">4,0%</span>
+              </div>
+              <div id="pKpiSalud" class="kpi-value">$0</div>
+              <div id="pKpiSaludAnual" class="kpi-sub"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Obligación de Declarar</span></div>
+              <div id="pKpiDeclBadge" style="margin-top:6px;"></div>
+              <div id="pKpiDeclSub" class="kpi-sub"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Impacto Total Anual en el Bolsillo</span></div>
+              <div id="pKpiImpacto" class="kpi-value">$0</div>
+              <div id="pKpiImpactoSub" class="kpi-sub">Renta + Salud + Remesas vs. Vigente</div>
+            </div>
+          </div>
+
+          <!-- Barras CSS comparativas -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Comparativo Visual Anual: Norma Vigente vs. Versión Seleccionada</div>
+              <span id="pChartBadge" class="badge badge-navy"></span>
+            </div>
+            <div class="bar-chart">
+              <div>
+                <div class="bar-row-head"><span>Carga Total Vigente (Renta + Salud)</span><span id="pBarVigTxt" class="font-mono">$0</span></div>
+                <div class="bar-track"><div id="pBarVig" class="bar-fill navy" style="width:0%"></div></div>
+              </div>
+              <div>
+                <div class="bar-row-head"><span>Carga Total Versión Seleccionada</span><span id="pBarSelTxt" class="font-mono">$0</span></div>
+                <div class="bar-track"><div id="pBarSel" class="bar-fill emerald" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Depuración paso a paso -->
+          <div class="card section-space">
+            <div class="card-header">
+              <div class="card-title">
+                Depuración Paso a Paso de tu Renta (en Pesos)
+                <span class="tip-wrap">
+                  <button type="button" class="tip-btn" aria-label="Ayuda RLG">?</button>
+                  <span class="tip-popover"><strong>Renta Líquida Gravable (RLG):</strong> Base final que entra a la tabla del Art. 241 ET tras restar aportes obligatorios y beneficios.</span>
+                </span>
+              </div>
+              <span id="pPisoBadge" class="badge badge-emerald"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Concepto</th><th class="text-right">Pesos (COP)</th><th class="text-right">Ref. UVT</th></tr>
+                </thead>
+                <tbody id="pDepBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabla Salud Progresiva en Pesos -->
+          <div class="card section-space">
+            <div class="card-header">
+              <div class="card-title">Tabla de Aportes Progresivos a Salud en Pesos (Art. 21/27)</div>
+              <span id="pSaludIbcTxt" class="text-muted" style="font-size:0.76rem;"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rango Mensual en Pesos (COP)</th>
+                    <th class="text-center">Vigente</th>
+                    <th class="text-center">Radicado</th>
+                    <th class="text-center">Ponencia / 1er Deb.</th>
+                  </tr>
+                </thead>
+                <tbody id="pSaludBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla resumen interactiva por salario mensual -->
+      <div class="card section-space">
+        <div class="card-header">
+          <div>
+            <div class="card-title">¿Cómo afecta a las personas según su salario mensual en pesos?</div>
+            <div style="font-size:0.76rem; color:var(--text-light);">Haz clic en cualquier fila para cargar ese salario en el simulador.</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Salario Mensual (COP)</th>
+                <th class="text-center">¿Declara?</th>
+                <th class="text-right">Renta Hoy (Anual)</th>
+                <th class="text-right">Renta Reforma (Anual)</th>
+                <th class="text-right">Salud Extra / Mes</th>
+                <th class="text-right">Impacto Total Anual</th>
+              </tr>
+            </thead>
+            <tbody id="pResumenBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 2: MI VIDA FISCAL 2027-2030 (NUEVO MÓDULO)                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-vida2030" class="tab-panel">
+      <div class="no-print" style="margin-bottom:8px; font-size:0.8rem; font-weight:700; color:var(--text-muted);">
+        Selecciona un Perfil Ciudadano (1 clic) o personaliza tu proyección 2027–2030:
+      </div>
+      <div class="profiles-grid no-print" id="profilesGrid"></div>
+
+      <div class="grid-2col">
+        <div class="card no-print">
+          <div class="card-header">
+            <div class="card-title">Parámetros de Proyección 2027–2030</div>
+            <span class="badge badge-navy">4 años</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="vSalInput">Ingreso mensual bruto inicial (COP)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="vSalInput" type="number" min="0" step="50000" value="3500000" class="input-field with-prefix" />
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Vinculación</div>
+            <div class="segmented">
+              <button type="button" class="seg-btn v-vinc-btn active" data-vinc="asalariado">Asalariado (13 pagos)</button>
+              <button type="button" class="seg-btn v-vinc-btn" data-vinc="independiente">Independiente / OPS</button>
+            </div>
+          </div>
+          <div class="grid-2-equal" style="gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="vInc2027">Aumento 2027 (%)</label>
+              <input id="vInc2027" type="number" min="0" max="25" step="0.1" value="5.6" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vInc2830">Aumento 2028–30 (%)</label>
+              <input id="vInc2830" type="number" min="0" max="25" step="0.1" value="4.5" class="input-field" />
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Movilidad</div>
+            <div class="segmented-3">
+              <button type="button" class="seg-btn v-veh-btn" data-veh="ninguno">Ninguno</button>
+              <button type="button" class="seg-btn v-veh-btn" data-veh="gasolina">Gasolina</button>
+              <button type="button" class="seg-btn v-veh-btn active" data-veh="electrico">Eléctrico</button>
+            </div>
+          </div>
+          <div class="grid-2-equal" style="gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="vExtInput">Compras &lt;US$200 / año</label>
+              <input id="vExtInput" type="number" min="0" step="100000" value="1200000" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vEntInput">Eventos &gt;4 UVT / año</label>
+              <input id="vEntInput" type="number" min="0" step="100000" value="600000" class="input-field" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="vRemInput">Remesas recibidas / mes (COP)</label>
+            <input id="vRemInput" type="number" min="0" step="100000" value="0" class="input-field" />
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Costo Extra 2027</span></div>
+              <div id="vKpi2027" class="kpi-value">$0</div>
+              <div class="kpi-sub">vs. Norma Vigente</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Acumulado 2027–2030</span></div>
+              <div id="vKpiAcum" class="kpi-value">$0</div>
+              <div class="kpi-sub">Impacto en 4 años</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Primera Declaración</span></div>
+              <div id="vKpiDecl" style="margin-top:6px;"></div>
+              <div class="kpi-sub">Con nuevas reglas</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Salud en 2027</span></div>
+              <div id="vKpiSalud" class="kpi-value">4,0%</div>
+              <div id="vKpiSaludMes" class="kpi-sub"></div>
+            </div>
+          </div>
+
+          <div class="timeline-grid" id="vTimeline"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Proyección Anual 2027–2030: Vigente vs. Versión Seleccionada</div>
+              <button type="button" id="printPdfBtn" class="btn btn-primary no-print">Imprimir / Guardar Diagnóstico 2027–2030 (PDF)</button>
+            </div>
+            <div class="css-chart-grid" id="vCssChart"></div>
+            <div style="display:flex; gap:16px; justify-content:center; font-size:0.75rem; color:var(--text-muted); margin-top:10px;">
+              <span><i class="legend-dot" style="background:#64748b;"></i>Norma Vigente</span>
+              <span><i class="legend-dot" style="background:var(--emerald);"></i><span id="vChartSelLbl"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 3: MIS FACTURAS Y COMPRAS (NUEVO MÓDULO)                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-facturas" class="tab-panel">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Cargar Factura o Registrar Compra</div>
+            <button type="button" id="fSampleBtn" class="btn btn-outline" style="padding:5px 10px; font-size:0.74rem;">Cargar mes de ejemplo (6)</button>
+          </div>
+
+          <div id="fDropzone" class="dropzone" tabindex="0">
+            <input id="fFileInput" type="file" accept=".xml,image/*,.pdf" style="display:none;" />
+            <div style="font-weight:800; font-size:0.86rem; color:var(--navy);">Arrastra o haz clic para subir tu factura</div>
+            <div style="font-size:0.73rem; color:var(--text-light); margin-top:4px;">
+              Lee automáticamente <strong>XML Factura Electrónica DIAN (UBL 2.1)</strong> o previsualiza imágenes/PDF.
+            </div>
+          </div>
+
+          <div id="fPreviewBox" class="preview-box">
+            <img id="fPreviewImg" class="preview-thumb" alt="Vista previa" style="display:none;" />
+            <div id="fPreviewTxt"></div>
+          </div>
+
+          <form id="fForm">
+            <div class="form-group">
+              <label class="form-label" for="fDesc">Comercio o Descripción</label>
+              <input id="fDesc" type="text" required placeholder="Ej. Mercado, Temu, Gasolina, Cine..." class="input-field" />
+            </div>
+            <div class="grid-2-equal" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="fFecha">Fecha</label>
+                <input id="fFecha" type="date" required class="input-field" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="fMonto">Total pagado (COP)</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="fMonto" type="number" min="1" required placeholder="120000" class="input-field with-prefix" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fCat">Categoría Tributaria (11 categorías)</label>
+              <select id="fCat" class="select-field"></select>
+            </div>
+            <button type="submit" class="btn btn-emerald" style="width:100%;">Registrar compra</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Total Gastado</span></div>
+              <div id="fKpiTot" class="kpi-value">$0</div>
+              <div id="fKpiCnt" class="kpi-sub">0 compras</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Va al Comercio</span></div>
+              <div id="fKpiNet" class="kpi-value text-emerald">$0</div>
+              <div id="fKpiNetPct" class="kpi-sub">0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Va al Estado</span></div>
+              <div id="fKpiTax" class="kpi-value text-red">$0</div>
+              <div id="fKpiTaxPct" class="kpi-sub">0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Extra vs. Vigente</span></div>
+              <div id="fKpiDiff" class="kpi-value">$0</div>
+              <div class="kpi-sub">Efecto reforma</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Traducción Fiscal de tus Compras</div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" id="fCsvBtn" class="btn btn-outline" style="padding:5px 10px; font-size:0.74rem;">Exportar a CSV</button>
+                <button type="button" id="fClearBtn" class="btn btn-danger-soft">Limpiar</button>
+              </div>
+            </div>
+            <div class="stacked-bar-wrap">
+              <div id="fBarNet" class="stacked-net" style="width:100%;"></div>
+              <div id="fBarTax" class="stacked-tax" style="width:0%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-bottom:14px;">
+              <span><i class="legend-dot" style="background:var(--emerald);"></i>Valor neto al comercio</span>
+              <span><i class="legend-dot" style="background:var(--red);"></i>Impuestos al Estado</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha</th>
+                    <th>Descripción y Categoría</th>
+                    <th class="text-right">Total</th>
+                    <th class="text-right">Comercio</th>
+                    <th class="text-right">Al Estado</th>
+                    <th class="text-center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="fBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 4: DÉFICIT FISCAL Y MACRO 2024-2037 (NUEVO MÓDULO)            -->
+    <!-- ===================================================================== -->
+    <section id="tab-macro" class="tab-panel">
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Deuda Neta (2025)</span></div>
+          <div class="kpi-value">58,6% PIB</div>
+          <div class="kpi-sub">Línea base MHCP</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Deuda 2030 Sin Ajuste</span></div>
+          <div class="kpi-value text-red">83,6% PIB</div>
+          <div class="kpi-sub">Supera límite 71% PIB</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Deuda 2030 Con Ajuste</span></div>
+          <div class="kpi-value text-emerald">64,1% PIB</div>
+          <div class="kpi-sub">Estable ~64,2% a 2037</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Intereses de Deuda</span></div>
+          <div class="kpi-value text-amber">1 de cada 3</div>
+          <div class="kpi-sub">Pesos de impuestos (28,6%)</div>
+        </div>
+      </div>
+
+      <div class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1. Balance Primario GNC 2024–2035 (% del PIB)</div>
+            <span class="badge badge-emerald">Hover / Clic</span>
+          </div>
+          <div class="svg-box" id="svgPrimWrap"></div>
+          <div class="macro-detail-bar" id="macroPrimDetail"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2. Deuda Neta GNC 2024–2037 (% del PIB)</div>
+            <span class="badge badge-amber">Límite 71% · Ancla 55%</span>
+          </div>
+          <div class="svg-box" id="svgDebtWrap"></div>
+          <div class="macro-detail-bar" id="macroDebtDetail"></div>
+        </div>
+      </div>
+
+      <div class="card section-space">
+        <div class="card-header">
+          <div class="card-title">Pilares del Ajuste Fiscal: 70% Recorte de Gasto Estatal vs. 30% Recaudo y Eficiencia</div>
+        </div>
+        <div class="stacked-bar-wrap" style="height:24px;">
+          <div style="width:70%; background:var(--navy); color:#fff; font-size:0.74rem; font-weight:700; display:flex; align-items:center; justify-content:center;">70% Recorte de Gasto (OPS, Nómina, Fondos)</div>
+          <div style="width:30%; background:var(--emerald); color:#fff; font-size:0.74rem; font-weight:700; display:flex; align-items:center; justify-content:center;">30% Recaudo / DIAN</div>
+        </div>
+      </div>
+
+      <div class="card section-space" style="background:var(--emerald-light); border-color:var(--emerald-border);">
+        <div class="card-title" style="margin-bottom:8px;">Conexión Micro–Macro (En vivo con tus simuladores)</div>
+        <div id="microMacroTxt" style="font-size:0.85rem; color:var(--navy); line-height:1.6;"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 5: SIMULADOR EMPRESAS (EN SMLMV — V1 ÍNTEGRA)                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-empresas" class="tab-panel">
+      <div class="grid-2col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Parámetros Empresariales</div>
+            <span class="badge badge-navy">2027–2030</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eRlgInput">Renta Líquida Gravable Anual (Millones COP)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="eRlgInput" type="number" min="0" step="100" value="2500" class="input-field with-prefix" />
+              <span class="input-suffix">Millones</span>
+            </div>
+            <div id="eRlgEquiv" class="helper-bar"></div>
+          </div>
+          <div class="form-group">
+            <div class="form-label">Sector</div>
+            <div class="segmented-3">
+              <button type="button" class="seg-btn e-sec-btn active" data-sec="general">General</button>
+              <button type="button" class="seg-btn e-sec-btn" data-sec="financiero">Financiero</button>
+              <button type="button" class="seg-btn e-sec-btn" data-sec="mipyme">MiPyme</button>
+            </div>
+          </div>
+          <div class="grid-2-equal" style="gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="eIcaInput">ICA Anual (Millones)</label>
+              <input id="eIcaInput" type="number" min="0" step="10" value="80" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="eGmfInput">4x1000 / GMF (Millones)</label>
+              <input id="eGmfInput" type="number" min="0" step="5" value="40" class="input-field" />
+            </div>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+          <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:10px;">
+            Sub-simulador de Nómina Patronal (Art. 114-1 ET) en SMLMV
+          </div>
+          <div class="grid-2-equal" style="gap:10px;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="eEmpCount">Número de empleados</label>
+              <input id="eEmpCount" type="number" min="1" step="1" value="10" class="input-field" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="eSalSm">Salario promedio (SMLMV)</label>
+              <input id="eSalSm" type="number" min="1" max="25" step="0.5" value="4" class="input-field" />
+            </div>
+          </div>
+          <div id="eNominaEquiv" class="helper-bar"></div>
+        </div>
+
+        <div>
+          <div class="kpi-grid-2">
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Tarifa Renta Corporativa</span></div>
+              <div id="eKpiTarifa" class="kpi-value">40%</div>
+              <div id="eKpiTarifaSub" class="kpi-sub"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Impuesto Neto de Renta</span></div>
+              <div id="eKpiNeto" class="kpi-value">$0</div>
+              <div id="eKpiDesc" class="kpi-sub text-emerald"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Parafiscales Nómina / Mes</span></div>
+              <div id="eKpiNomMes" class="kpi-value">$0</div>
+              <div id="eKpiNomAnual" class="kpi-sub"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label"><span>Diferencia Renta vs. Vigente</span></div>
+              <div id="eKpiDiff" class="kpi-value">$0</div>
+              <div class="kpi-sub">Impacto anual corporativo</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Comparativo Aportes Patronales por SMLMV (Salud, ICBF y SENA · Art. 114-1 ET)</div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Salario (SMLMV)</th>
+                    <th class="text-right">COP / mes</th>
+                    <th class="text-right">Vigente (&lt;10 SM exento)</th>
+                    <th class="text-right">Radicado (29 Oct)</th>
+                    <th class="text-right">Ponencia / 1er Deb.</th>
+                  </tr>
+                </thead>
+                <tbody id="eNomBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 6: COMPARADOR LEGISLATIVO (16 TEMAS)                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-comparador" class="tab-panel">
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+          <input id="cSearch" type="text" placeholder="Buscar entre los 16 temas (ej. CDT, canasta, Temu, eléctricos, FONPET)..." class="input-field" style="max-width:440px;" />
+          <div id="cPills" class="quick-pills" style="margin-top:0;"></div>
+        </div>
+      </div>
+      <div id="cList"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 7: LABORATORIO SOCIOPOLÍTICO Y TERRITORIAL                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-laboratorio" class="tab-panel">
+      <div class="subtabs">
+        <button type="button" class="subtab-btn active" data-lab="politica">1. Ciencia Política y Calidad Democrática</button>
+        <button type="button" class="subtab-btn" data-lab="sociocultural">2. Estudios Sociales y Culturales</button>
+        <button type="button" class="subtab-btn" data-lab="territorial">3. Desarrollo Territorial y Gobernanza</button>
+      </div>
+      <div id="labGrid" class="grid-2-equal"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 8: GLOSARIO CIUDADANO (SEPARADO E ÍNTEGRO)                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-glosario" class="tab-panel">
+      <div style="margin-bottom:16px;">
+        <input id="gSearch" type="text" placeholder="Buscar término (ej. UVT, IBC, Regla Fiscal, FONPET, Vigencias Futuras)..." class="input-field" style="max-width:420px;" />
+      </div>
+      <div id="glossGrid" class="grid-2-equal"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PESTAÑA 9: RADAR MACRO-FISCAL DIARIO (CONECTADO A data/radar_diario.json) -->
+    <!-- ===================================================================== -->
+    <section id="tab-radar" class="tab-panel">
+      <div class="radar-toolbar">
+        <div>
+          <h2 style="font-size:1.05rem; color:var(--navy); font-weight:800;">Radar Macro-Fiscal Diario</h2>
+          <div id="radarUpdatedTxt" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Cargando datos de data/radar_diario.json...</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="radar-live-pill">Automatizado · 7:00 a. m. COL</span>
+          <button type="button" id="radarReloadBtn" class="pill-btn">Recargar datos</button>
+        </div>
+      </div>
+
+      <div id="radarErrorBox" class="radar-error-box" style="display:none;"></div>
+
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>TRM Oficial (COP/USD)</span><span id="rTrmVar" class="badge badge-emerald">—</span></div>
+          <div id="rTrmVal" class="kpi-value">—</div>
+          <div id="rTrmSub" class="kpi-sub">Superfinanciera / Datos Abiertos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Inflación Anual (IPC)</span><span class="badge badge-amber">DANE</span></div>
+          <div id="rIpcVal" class="kpi-value">—</div>
+          <div id="rIpcSub" class="kpi-sub">Meta BanRep: 3,0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Tasa BanRep</span><span class="badge badge-navy">Política Monetaria</span></div>
+          <div id="rBanrepVal" class="kpi-value">—</div>
+          <div id="rBanrepSub" class="kpi-sub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Parámetros Fiscales</span><span class="badge badge-emerald">Vigentes</span></div>
+          <div id="rUvtVal" class="kpi-value">—</div>
+          <div id="rSmlmvSub" class="kpi-sub">—</div>
+        </div>
+      </div>
+
+      <div class="card section-space">
+        <div class="card-header">
+          <div class="card-title">Estado Legislativo y Alertas de Verificación</div>
+          <span class="badge badge-amber">Seguimiento Congreso</span>
+        </div>
+        <div class="grid-2-equal" style="gap:12px;">
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:11px 13px;">
+            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:4px;">Etapa actual</div>
+            <div id="rEtapaActual" style="font-size:0.86rem; font-weight:700; color:var(--navy);">—</div>
+          </div>
+          <div style="background:var(--emerald-light); border:1px solid var(--emerald-border); border-radius:9px; padding:11px 13px;">
+            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--emerald-dark); margin-bottom:4px;">Próximo hito</div>
+            <div id="rProximoHito" style="font-size:0.86rem; font-weight:700; color:var(--navy);">—</div>
+          </div>
+        </div>
+        <ul id="rAlertasList" class="radar-alert-list"></ul>
+      </div>
+
+      <div class="card section-space">
+        <div class="card-header">
+          <div class="card-title">Pulso de Prensa Económica</div>
+          <span id="rNewsCount" class="badge badge-navy">0 titulares</span>
+        </div>
+        <div class="radar-toolbar" style="margin-bottom:12px;">
+          <div id="rCatPills" class="quick-pills" style="margin-top:0;"></div>
+          <input id="rSearch" type="text" placeholder="Filtrar titulares o medios..." class="input-field" style="max-width:300px;" />
+        </div>
+        <div id="rNewsGrid" class="grid-2-equal"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>Observatorio Ciudadano · Ley de Rescate Económico (PL 477/2026C - 328/2026S).</strong> Herramienta pedagógica unificada; no sustituye asesoría contable profesional.</span>
+      <span class="font-mono">UVT 2026: $52.374 · SMLMV 2026: $1.750.905</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* =====================================================================
+         1. CONSTANTES Y ESTADO GLOBAL
+         ===================================================================== */
+      var UVT_2026 = 52374;
+      var SMLMV_2026 = 1750905;
+
+      var VERSION_META = {
+        vigente: {
+          name: 'Norma Vigente (Ley 2277/2022)',
+          banner: 'Reglas actuales: renta desde 1.090 UVT ($57,1M), tope declarar 1.400 UVT ($73,3M), salud 4% dependientes, CDT con 55,43% exento y renta empresas 35%.'
+        },
+        radicado: {
+          name: 'Radicado Gobierno (29 Oct 2026)',
+          banner: 'Texto inicial (29 oct): tramo 9% desde 720 UVT ($37,7M), eliminaba componente inflacionario de CDT, subía salud desde 2 SMLMV y bajaba renta empresas al 33%/31%.'
+        },
+        ponencia: {
+          name: 'Ponencia Positiva (2 Dic 2026)',
+          banner: 'Ponencia 586 págs (2 dic): salvó canasta, suavizó salud (4,5% y 5%), bajó tope declarar a 1.040 UVT ($54,5M), fijó remesas 3%, sobretasa 40% (>=38.000 UVT) y descuento 50% ICA/GMF.'
+        },
+        debate1: {
+          name: 'Aprobado 1er Debate (4 Dic 2026)',
+          banner: 'Aprobado en Comisiones Conjuntas (4 dic): SE SALVARON los CDT (55,43% exento) y la canasta familiar; siguen tramo 9% renta, declaración 1.040 UVT, salud progresiva y sobretasa 40%. Nota: remesas 3% pendiente de verificación en plenarias.'
+        }
+      };
+
+      var state = {
+        version: 'debate1',
+        tab: 'personas',
+        pVinc: 'asalariado',
+        pDep: 0,
+        vVinc: 'asalariado',
+        vVeh: 'electrico',
+        activeProf: 0,
+        eSec: 'general',
+        compCat: 'Todos',
+        compSearch: '',
+        labTab: 'politica',
+        glossSearch: '',
+        facturas: [],
+        lastPersonaTotal: 0,
+        lastFacturasTax: 0,
+        radarData: null,
+        radarCat: 'Todas',
+        radarSearch: ''
+      };
+
+      function safeNum(v) {
+        var n = parseFloat(v);
+        return isNaN(n) || !isFinite(n) || n < 0 ? 0 : n;
+      }
+      function fmtCOP(v) {
+        var n = Math.round(isFinite(v) ? v : 0);
+        return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('es-CO');
+      }
+      function fmtDec(v, d) {
+        return (isFinite(v) ? v : 0).toLocaleString('es-CO', { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+
+      /* =====================================================================
+         2. MOTORES TRIBUTARIOS EXACTOS
+         ===================================================================== */
+      function rentaArt241(rlgUVT, ver) {
+        if (rlgUVT <= 0) return 0;
+        if (ver === 'vigente') {
+          if (rlgUVT <= 1090) return 0;
+          if (rlgUVT <= 1700) return (rlgUVT - 1090) * 0.19;
+          if (rlgUVT <= 4100) return (rlgUVT - 1700) * 0.28 + 116;
+          if (rlgUVT <= 8670) return (rlgUVT - 4100) * 0.33 + 788;
+          if (rlgUVT <= 18970) return (rlgUVT - 8670) * 0.35 + 2296;
+          if (rlgUVT <= 31000) return (rlgUVT - 18970) * 0.37 + 5901;
+          return (rlgUVT - 31000) * 0.39 + 10352;
+        }
+        if (rlgUVT <= 720) return 0;
+        if (rlgUVT <= 1090) return (rlgUVT - 720) * 0.09;
+        if (rlgUVT <= 1700) return (rlgUVT - 1090) * 0.19 + 33;
+        if (rlgUVT <= 4100) return (rlgUVT - 1700) * 0.28 + 149;
+        if (rlgUVT <= 8670) return (rlgUVT - 4100) * 0.33 + 821;
+        return (rlgUVT - 8670) * 0.39 + 2329;
+      }
+
+      function tasaSalud(sm, vinc, ver) {
+        if (vinc === 'asalariado') {
+          if (ver === 'vigente') return 0.04;
+          if (ver === 'radicado') {
+            if (sm <= 2) return 0.04;
+            if (sm <= 4) return 0.055;
+            if (sm <= 5) return 0.06;
+            if (sm <= 10) return 0.065;
+            if (sm <= 15) return 0.07;
+            if (sm <= 20) return 0.075;
+            return 0.08;
+          }
+          if (sm <= 2) return 0.04;
+          if (sm <= 3) return 0.045;
+          if (sm <= 4) return 0.05;
+          if (sm <= 5) return 0.06;
+          if (sm <= 10) return 0.07;
+          if (sm <= 15) return 0.08;
+          if (sm <= 20) return 0.085;
+          return 0.09;
+        } else {
+          if (ver === 'vigente') return 0.125;
+          if (sm <= 2) return 0.125;
+          if (sm <= 4) return 0.13;
+          if (sm <= 5) return 0.135;
+          if (sm <= 10) return 0.14;
+          if (sm <= 15) return 0.145;
+          if (sm <= 20) return 0.15;
+          return 0.155;
+        }
+      }
+
+      function calcularPersona(p, ver, uvtY, smlmvY) {
+        var uvt = uvtY || UVT_2026;
+        var smVal = smlmvY || SMLMV_2026;
+        var sal = safeNum(p.sal);
+        var meses = p.vinc === 'asalariado' ? 13 : 12;
+        var ingLab = sal * meses;
+        var ibc = p.vinc === 'asalariado' ? sal : Math.max(smVal, sal * 0.40);
+        var sm = ibc / smVal;
+
+        var tSal = tasaSalud(sm, p.vinc, ver);
+        var saludMes = ibc * tSal;
+        var saludAnual = saludMes * 12;
+        var tPens = p.vinc === 'asalariado' ? 0.04 : 0.16;
+        var fsp = (p.vinc === 'asalariado' && sm >= 4) ? 0.01 : 0;
+        var pensAnual = ibc * (tPens + fsp) * 12;
+
+        var cdtInt = safeNum(p.cdtInt);
+        var cdtGrav = (ver === 'vigente' || ver === 'debate1') ? cdtInt * (1 - 0.5543) : cdtInt;
+        var bruto = ingLab + cdtInt;
+        var neto = Math.max(0, (ingLab + cdtGrav) - saludAnual - pensAnual);
+
+        var ded = safeNum(p.ded);
+        var tope25 = (ver === 'vigente' ? 790 : 630) * uvt;
+        var ex25 = Math.min(Math.max(0, neto - ded) * 0.25, tope25);
+        var topeGlob = Math.min(neto * 0.40, (ver === 'vigente' ? 1340 : 1180) * uvt);
+        var benef = Math.min(ex25 + ded, topeGlob);
+        var dedDep = ver === 'vigente' ? (p.dep || 0) * 72 * uvt : 0;
+
+        var rlgCOP = Math.max(0, neto - benef - dedDep);
+        var rlgUVT = rlgCOP / uvt;
+        var rentaCOP = rentaArt241(rlgUVT, ver) * uvt;
+
+        var remTax = (ver === 'ponencia' || ver === 'debate1') ? safeNum(p.remMes) * 12 * 0.03 : 0;
+        var topeDeclUVT = (ver === 'ponencia' || ver === 'debate1') ? 1040 : 1400;
+        var topeDeclCOP = topeDeclUVT * uvt;
+        var declara = (bruto >= topeDeclCOP) || ((ver === 'ponencia' || ver === 'debate1') && rlgUVT > 720);
+
+        return {
+          bruto: bruto, ibc: ibc, sm: sm, tSal: tSal, saludMes: saludMes, saludAnual: saludAnual,
+          pensAnual: pensAnual, neto: neto, benef: benef + dedDep, rlgCOP: rlgCOP, rlgUVT: rlgUVT,
+          rentaCOP: rentaCOP, remTax: remTax, topeDeclCOP: topeDeclCOP, topeDeclUVT: topeDeclUVT, declara: declara
+        };
+      }
+
+      /* =====================================================================
+         3. PESTAÑA 1: SIMULADOR PERSONAS (HOY)
+         ===================================================================== */
+      var SALUD_TRAMOS = [
+        { min: 0, max: 2, lbl: 'Hasta $3.501.810', ref: '≤ 2 SMLMV', v: '4,0%', r: '4,0%', p: '4,0%' },
+        { min: 2, max: 3, lbl: '$3.501.811 – $5.252.715', ref: '2 – 3 SMLMV', v: '4,0%', r: '5,5%', p: '4,5%' },
+        { min: 3, max: 4, lbl: '$5.252.716 – $7.003.620', ref: '3 – 4 SMLMV', v: '4,0%', r: '5,5%', p: '5,0%' },
+        { min: 4, max: 5, lbl: '$7.003.621 – $8.754.525', ref: '4 – 5 SMLMV', v: '4,0%', r: '6,0%', p: '6,0%' },
+        { min: 5, max: 10, lbl: '$8.754.526 – $17.509.050', ref: '5 – 10 SMLMV', v: '4,0%', r: '6,5%', p: '7,0%' },
+        { min: 10, max: 15, lbl: '$17.509.051 – $26.263.575', ref: '10 – 15 SMLMV', v: '4,0%', r: '7,0%', p: '8,0%' },
+        { min: 15, max: 20, lbl: '$26.263.576 – $35.018.100', ref: '15 – 20 SMLMV', v: '4,0%', r: '7,5%', p: '8,5%' },
+        { min: 20, max: Infinity, lbl: 'Más de $35.018.100', ref: '> 20 SMLMV', v: '4,0%', r: '8,0%', p: '9,0%' }
+      ];
+      var RESUMEN_SALARIOS = [1750905, 3500000, 4000000, 4500000, 6000000, 7000000, 10000000, 15000000];
+
+      function renderPersonas() {
+        var sal = safeNum(document.getElementById('pSalarioInput').value);
+        var params = {
+          sal: sal,
+          vinc: state.pVinc,
+          ded: safeNum(document.getElementById('pDedInput').value),
+          dep: state.pDep,
+          cdtInt: safeNum(document.getElementById('pCdtInput').value),
+          remMes: safeNum(document.getElementById('pRemInput').value)
+        };
+        var rVig = calcularPersona(params, 'vigente');
+        var rSel = calcularPersona(params, state.version);
+        state.lastPersonaTotal = rSel.rentaCOP + rSel.saludAnual + rSel.remTax;
+
+        document.getElementById('pSalarioEquiv').innerHTML =
+          '<span>Bruto anual: <strong>' + fmtCOP(rSel.bruto) + '</strong></span>' +
+          '<span>Ref: ' + fmtDec(sal / SMLMV_2026, 2) + ' SMLMV · ' + fmtDec(rSel.bruto / UVT_2026, 0) + ' UVT</span>';
+
+        var dRenta = rSel.rentaCOP - rVig.rentaCOP;
+        document.getElementById('pKpiRenta').textContent = fmtCOP(rSel.rentaCOP);
+        var elDR = document.getElementById('pKpiRentaDiff');
+        elDR.textContent = dRenta === 0 ? 'Sin cambio vs. Vigente' : (dRenta > 0 ? '+' : '') + fmtCOP(dRenta) + ' vs. Vigente';
+        elDR.className = 'kpi-sub ' + (dRenta > 0 ? 'text-red' : dRenta < 0 ? 'text-emerald' : '');
+
+        document.getElementById('pKpiSaludPct').textContent = fmtDec(rSel.tSal * 100, 1) + '%';
+        document.getElementById('pKpiSalud').textContent = fmtCOP(rSel.saludMes) + '/mes';
+        document.getElementById('pKpiSaludAnual').textContent = 'Anual: ' + fmtCOP(rSel.saludAnual);
+
+        document.getElementById('pKpiDeclBadge').innerHTML = rSel.declara
+          ? '<span class="badge badge-amber">SÍ debes declarar renta</span>'
+          : '<span class="badge badge-emerald">NO estás obligado</span>';
+        document.getElementById('pKpiDeclSub').textContent =
+          'Tope: ' + fmtCOP(rSel.topeDeclCOP) + '/año (' + rSel.topeDeclUVT + ' UVT)';
+
+        var impTot = dRenta + (rSel.saludAnual - rVig.saludAnual) + (rSel.remTax - rVig.remTax);
+        var elImp = document.getElementById('pKpiImpacto');
+        elImp.textContent = (impTot > 0 ? '+' : '') + fmtCOP(impTot);
+        elImp.className = 'kpi-value ' + (impTot > 0 ? 'text-red' : impTot < 0 ? 'text-emerald' : '');
+
+        // Barras CSS
+        document.getElementById('pChartBadge').textContent = VERSION_META[state.version].name;
+        var cVig = rVig.rentaCOP + rVig.saludAnual;
+        var cSel = rSel.rentaCOP + rSel.saludAnual;
+        var mx = Math.max(cVig, cSel, 1);
+        document.getElementById('pBarVigTxt').textContent = fmtCOP(cVig);
+        document.getElementById('pBarSelTxt').textContent = fmtCOP(cSel);
+        document.getElementById('pBarVig').style.width = Math.round((cVig / mx) * 100) + '%';
+        document.getElementById('pBarSel').style.width = Math.round((cSel / mx) * 100) + '%';
+
+        // Depuración
+        document.getElementById('pPisoBadge').textContent =
+          state.version === 'vigente' ? 'Piso: $57.087.660 (1.090 UVT)' : 'Piso: $37.709.280 (720 UVT)';
+        var depRows = [
+          { l: '1. Ingresos Brutos Anuales', v: rSel.bruto },
+          { l: '2. (-) Salud y Pensión Obligatoria', v: rSel.saludAnual + rSel.pensAnual, neg: true },
+          { l: '3. (=) Ingresos Netos', v: rSel.neto },
+          { l: '4. (-) Renta Exenta 25% + Deducciones', v: rSel.benef, neg: true },
+          { l: '5. (=) Renta Líquida Gravable (RLG)', v: rSel.rlgCOP, hl: true },
+          { l: '6. Impuesto de Renta Anual', v: rSel.rentaCOP, tot: true }
+        ];
+        document.getElementById('pDepBody').innerHTML = depRows.map(function (r) {
+          var cls = r.tot ? 'total-row' : r.hl ? 'highlight-row' : '';
+          var pre = r.neg ? '-' : '';
+          return '<tr class="' + cls + '"><td>' + r.l + '</td><td class="text-right font-mono">' + pre + fmtCOP(r.v) + '</td><td class="text-right font-mono" style="opacity:0.75;">' + pre + fmtDec(r.v / UVT_2026, 1) + '</td></tr>';
+        }).join('');
+
+        // Tabla Salud
+        document.getElementById('pSaludIbcTxt').textContent = 'Tu base (IBC): ' + fmtCOP(rSel.ibc);
+        document.getElementById('pSaludBody').innerHTML = SALUD_TRAMOS.map(function (t) {
+          var act = (t.min === 0 && rSel.sm <= t.max) || (rSel.sm > t.min && rSel.sm <= t.max);
+          return '<tr class="' + (act ? 'highlight-row' : '') + '"><td>' + t.lbl + ' <span class="text-muted">(' + t.ref + ')</span>' + (act ? ' <span class="badge badge-emerald">Tu tramo</span>' : '') + '</td><td class="text-center font-mono">' + t.v + '</td><td class="text-center font-mono">' + t.r + '</td><td class="text-center font-mono text-emerald"><strong>' + t.p + '</strong></td></tr>';
+        }).join('');
+
+        // Tabla Resumen Salarios
+        var lista = RESUMEN_SALARIOS.map(function (s) { return { sal: s, isU: Math.round(sal) === s }; });
+        if (!lista.some(function (x) { return x.isU; }) && sal > 0) {
+          lista.push({ sal: Math.round(sal), isU: true });
+          lista.sort(function (a, b) { return a.sal - b.sal; });
+        }
+        document.getElementById('pResumenBody').innerHTML = lista.map(function (it) {
+          var pB = Object.assign({}, params, { sal: it.sal, cdtInt: 0, remMes: 0 });
+          var h = calcularPersona(pB, 'vigente');
+          var s = calcularPersona(pB, state.version);
+          var exS = s.saludMes - h.saludMes;
+          var impA = (s.rentaCOP - h.rentaCOP) + (s.saludAnual - h.saludAnual);
+          return '<tr class="clickable-row ' + (it.isU ? 'highlight-row' : '') + '" data-pick="' + it.sal + '">' +
+            '<td><strong>' + fmtCOP(it.sal) + '</strong>' + (it.isU ? ' <span class="badge badge-navy">Tu salario</span>' : '') + '</td>' +
+            '<td class="text-center">' + (s.declara ? '<span class="badge badge-amber">Sí</span>' : '<span class="badge badge-emerald">No</span>') + '</td>' +
+            '<td class="text-right font-mono">' + fmtCOP(h.rentaCOP) + '</td>' +
+            '<td class="text-right font-mono">' + fmtCOP(s.rentaCOP) + '</td>' +
+            '<td class="text-right font-mono ' + (exS > 0 ? 'text-red' : '') + '">' + (exS > 0 ? '+' : '') + fmtCOP(exS) + '</td>' +
+            '<td class="text-right font-mono ' + (impA > 0 ? 'text-red' : '') + '"><strong>' + (impA > 0 ? '+' : '') + fmtCOP(impA) + '</strong></td></tr>';
+        }).join('');
+
+        renderMicroMacro();
+      }
+
+      /* =====================================================================
+         4. PESTAÑA 2: MI VIDA FISCAL 2027-2030
+         ===================================================================== */
+      var PROFILES = [
+        { name: 'Joven Profesional', meta: '$3,5M · Eléctrico', sal: 3500000, vinc: 'asalariado', veh: 'electrico', ext: 1200000, ent: 600000, rem: 0 },
+        { name: 'Familia Clase Media', meta: '$7,5M conjuntos · Gasolina', sal: 7500000, vinc: 'asalariado', veh: 'gasolina', ext: 1500000, ent: 800000, rem: 0 },
+        { name: 'Contratista OPS', meta: '$5,0M · Indep IBC 40%', sal: 5000000, vinc: 'independiente', veh: 'ninguno', ext: 600000, ent: 400000, rem: 0 },
+        { name: 'Medios-Altos', meta: '$8,5M · Asalariado', sal: 8500000, vinc: 'asalariado', veh: 'gasolina', ext: 2500000, ent: 1200000, rem: 0 },
+        { name: 'Hogar Remesas', meta: '$2,5M + $1,2M remesas', sal: 2500000, vinc: 'asalariado', veh: 'ninguno', ext: 400000, ent: 0, rem: 1200000 },
+        { name: 'Pequeño Comerciante', meta: '$4,5M · Independiente', sal: 4500000, vinc: 'independiente', veh: 'gasolina', ext: 1000000, ent: 300000, rem: 0 }
+      ];
+
+      function renderProfiles() {
+        document.getElementById('profilesGrid').innerHTML = PROFILES.map(function (p, i) {
+          return '<button type="button" class="profile-card ' + (state.activeProf === i ? 'active' : '') + '" data-prof="' + i + '">' +
+            '<div class="profile-name">' + p.name + '</div><div class="profile-meta">' + p.meta + '</div></button>';
+        }).join('');
+      }
+
+      function renderVida2030() {
+        var sal0 = safeNum(document.getElementById('vSalInput').value);
+        var inc27 = safeNum(document.getElementById('vInc2027').value) / 100;
+        var inc28 = safeNum(document.getElementById('vInc2830').value) / 100;
+        var ext = safeNum(document.getElementById('vExtInput').value);
+        var ent = safeNum(document.getElementById('vEntInput').value);
+        var rem = safeNum(document.getElementById('vRemInput').value);
+
+        var years = [2027, 2028, 2029, 2030];
+        function runProj(ver) {
+          var uvt = UVT_2026, sm = SMLMV_2026, sal = sal0;
+          return years.map(function (y, i) {
+            var inf = y === 2027 ? 0.056 : 0.045;
+            uvt *= (1 + inf);
+            sm *= (1 + inf);
+            sal *= (1 + (i === 0 ? inc27 : inc28));
+            var r = calcularPersona({ sal: sal, vinc: state.vVinc, ded: 0, dep: 0, cdtInt: 0, remMes: rem }, ver, uvt, sm);
+            var ivaCons = ver === 'vigente' ? 0 : (ext + ent) * 0.19;
+            var gas = (ver !== 'vigente' && state.vVeh === 'gasolina') ? (y === 2027 ? 240000 : 380000) : 0;
+            return { y: y, renta: r.rentaCOP, salud: r.saludAnual, saludMes: r.saludMes, tSal: r.tSal, cons: ivaCons + gas + r.remTax, tot: r.rentaCOP + r.saludAnual + ivaCons + gas + r.remTax, decl: r.declara };
+          });
+        }
+
+        var pVig = runProj('vigente');
+        var pSel = runProj(state.version);
+        var d27 = pSel[0].tot - pVig[0].tot;
+        var dAc = 0;
+        for (var i = 0; i < 4; i++) dAc += (pSel[i].tot - pVig[i].tot);
+
+        var k27 = document.getElementById('vKpi2027');
+        k27.textContent = (d27 > 0 ? '+' : '') + fmtCOP(d27);
+        k27.className = 'kpi-value ' + (d27 > 0 ? 'text-red' : 'text-emerald');
+
+        var kAc = document.getElementById('vKpiAcum');
+        kAc.textContent = (dAc > 0 ? '+' : '') + fmtCOP(dAc);
+        kAc.className = 'kpi-value ' + (dAc > 0 ? 'text-red' : 'text-emerald');
+
+        document.getElementById('vKpiDecl').innerHTML = pSel[0].decl ? '<span class="badge badge-amber">Declaras en 2028</span>' : '<span class="badge badge-emerald">No obligado</span>';
+        document.getElementById('vKpiSalud').textContent = fmtDec(pSel[0].tSal * 100, 1) + '%';
+        document.getElementById('vKpiSaludMes').textContent = fmtCOP(pSel[0].saludMes) + '/mes';
+
+        var alerts = [
+          'Arranque: entra salud progresiva e IVA 19% en compras <US$200 y eventos >4 UVT.',
+          'En 2028 declaras renta con nuevas reglas (720 UVT); sube IVA a eléctricos/paneles.',
+          'Consolidación: tope al gasto estatal y balance primario positivo.',
+          'Último año de sobretasas empresariales; meta deuda 64,2% PIB.'
+        ];
+        document.getElementById('vTimeline').innerHTML = pSel.map(function (r, idx) {
+          var d = r.tot - pVig[idx].tot;
+          return '<div class="year-card"><div><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:1.05rem;">' + r.y + '</strong><span class="badge ' + (d > 0 ? 'badge-red' : 'badge-emerald') + '">' + (d > 0 ? '+' : '') + fmtCOP(d) + '</span></div>' +
+            '<div style="font-size:0.75rem; margin-top:8px; display:grid; gap:4px;">' +
+            '<div style="display:flex; justify-content:space-between;"><span class="text-muted">Renta:</span><strong>' + fmtCOP(r.renta) + '</strong></div>' +
+            '<div style="display:flex; justify-content:space-between;"><span class="text-muted">Salud:</span><strong>' + fmtCOP(r.salud) + '</strong></div>' +
+            '<div style="display:flex; justify-content:space-between;"><span class="text-muted">Consumo:</span><strong>' + fmtCOP(r.cons) + '</strong></div></div></div>' +
+            '<div class="year-alert">' + alerts[idx] + '</div></div>';
+        }).join('');
+
+        document.getElementById('vChartSelLbl').textContent = VERSION_META[state.version].name;
+        var mx = 1;
+        pSel.forEach(function (r, i) { mx = Math.max(mx, r.tot, pVig[i].tot); });
+        document.getElementById('vCssChart').innerHTML = pSel.map(function (r, i) {
+          var hV = Math.max(4, Math.round((pVig[i].tot / mx) * 120));
+          var hS = Math.max(4, Math.round((r.tot / mx) * 120));
+          return '<div class="css-bar-group"><div class="css-bars-pair">' +
+            '<div class="css-bar-col vig" style="height:' + hV + 'px;"><span class="css-bar-val">' + fmtDec(pVig[i].tot / 1e6, 1) + 'M</span></div>' +
+            '<div class="css-bar-col sel" style="height:' + hS + 'px;"><span class="css-bar-val">' + fmtDec(r.tot / 1e6, 1) + 'M</span></div></div>' +
+            '<div style="font-size:0.78rem; font-weight:800;">' + r.y + '</div></div>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         5. PESTAÑA 3: MIS FACTURAS Y COMPRAS
+         ===================================================================== */
+      var F_CATS = [
+        { id: 'canasta', l: 'Canasta básica (0%)', v: 0, r: 0 },
+        { id: 'rest', l: 'Restaurantes / Bares (INC 8%)', v: 0.08, r: 0.08 },
+        { id: 'tech', l: 'Tecnología PC/Celular económico (0% → 19%)', v: 0, r: 0.19 },
+        { id: 'ext', l: 'Compras exterior <US$200 Temu/Shein (0% → 19%)', v: 0, r: 0.19 },
+        { id: 'gas', l: 'Gasolina (IVA + carbono ~24% → ~28%)', v: 0.24, r: 0.28 },
+        { id: 'serv', l: 'Energía / Servicios públicos (0%)', v: 0, r: 0 },
+        { id: 'prep', l: 'Medicina prepagada (5%)', v: 0.05, r: 0.05 },
+        { id: 'cine', l: 'Cine / Eventos >4 UVT (0% → 19%)', v: 0, r: 0.19 },
+        { id: 'airbnb', l: 'Alojamiento Airbnb/Plataforma (0% → 16%)', v: 0, r: 0.16 },
+        { id: 'beb', l: 'Bebidas azucaradas / licores / cerveza (~25% → ~32%)', v: 0.25, r: 0.32 },
+        { id: 'ropa', l: 'Ropa / Aseo / Otros gravados (19%)', v: 0.19, r: 0.19 }
+      ];
+
+      function initFacturas() {
+        document.getElementById('fCat').innerHTML = F_CATS.map(function (c) { return '<option value="' + c.id + '">' + c.l + '</option>'; }).join('');
+        document.getElementById('fFecha').value = '2026-12-04';
+        try {
+          var sv = localStorage.getItem('obs_facturas_v2');
+          if (sv) state.facturas = JSON.parse(sv);
+        } catch (e) {}
+        renderFacturas();
+      }
+
+      function renderFacturas() {
+        var tot = 0, tSel = 0, tVig = 0;
+        var body = document.getElementById('fBody');
+        if (!state.facturas.length) {
+          body.innerHTML = '<tr><td colspan="6" class="text-center text-muted" style="padding:18px;">Sin compras registradas. Sube un XML DIAN o usa "Cargar mes de ejemplo".</td></tr>';
+        } else {
+          body.innerHTML = state.facturas.map(function (f, i) {
+            var cat = F_CATS.find(function (c) { return c.id === f.cat; }) || F_CATS[10];
+            var rate = state.version === 'vigente' ? cat.v : cat.r;
+            var tx = f.monto - (f.monto / (1 + rate));
+            var txV = f.monto - (f.monto / (1 + cat.v));
+            tot += f.monto; tSel += tx; tVig += txV;
+            return '<tr><td class="font-mono">' + f.fecha + '</td><td><strong>' + f.desc + '</strong><div style="font-size:0.7rem; color:var(--text-light);">' + cat.l + '</div></td>' +
+              '<td class="text-right font-mono">' + fmtCOP(f.monto) + '</td><td class="text-right font-mono text-emerald">' + fmtCOP(f.monto - tx) + '</td>' +
+              '<td class="text-right font-mono text-red"><strong>' + fmtCOP(tx) + '</strong></td>' +
+              '<td class="text-center"><button type="button" class="btn btn-danger-soft f-del" data-i="' + i + '">X</button></td></tr>';
+          }).join('');
+        }
+        var net = tot - tSel;
+        var pTax = tot > 0 ? (tSel / tot) * 100 : 0;
+        state.lastFacturasTax = tSel;
+        document.getElementById('fKpiTot').textContent = fmtCOP(tot);
+        document.getElementById('fKpiCnt').textContent = state.facturas.length + ' compras';
+        document.getElementById('fKpiNet').textContent = fmtCOP(net);
+        document.getElementById('fKpiNetPct').textContent = fmtDec(100 - pTax, 1) + '%';
+        document.getElementById('fKpiTax').textContent = fmtCOP(tSel);
+        document.getElementById('fKpiTaxPct').textContent = fmtDec(pTax, 1) + '%';
+        var dT = tSel - tVig;
+        document.getElementById('fKpiDiff').textContent = (dT > 0 ? '+' : '') + fmtCOP(dT);
+        document.getElementById('fBarNet').style.width = (100 - pTax) + '%';
+        document.getElementById('fBarTax').style.width = pTax + '%';
+        renderMicroMacro();
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        var box = document.getElementById('fPreviewBox');
+        var img = document.getElementById('fPreviewImg');
+        var txt = document.getElementById('fPreviewTxt');
+        box.classList.add('show');
+        if (file.name.toLowerCase().endsWith('.xml')) {
+          img.style.display = 'none';
+          var rd = new FileReader();
+          rd.onload = function (ev) {
+            try {
+              var xml = new DOMParser().parseFromString(ev.target.result, 'text/xml');
+              function gt(ns) { for (var i = 0; i < ns.length; i++) { var el = xml.getElementsByTagName(ns[i])[0]; if (el && el.textContent) return el.textContent.trim(); } return ''; }
+              var em = gt(['cbc:RegistrationName', 'RegistrationName', 'cbc:Name', 'Name']) || 'Factura XML DIAN';
+              var tot = parseFloat(gt(['cbc:PayableAmount', 'PayableAmount'])) || 0;
+              var iva = parseFloat(gt(['cbc:TaxAmount', 'TaxAmount'])) || 0;
+              var fec = gt(['cbc:IssueDate', 'IssueDate']) || '2026-12-04';
+              document.getElementById('fDesc').value = em;
+              if (tot > 0) document.getElementById('fMonto').value = Math.round(tot);
+              if (fec) document.getElementById('fFecha').value = fec.substring(0, 10);
+              txt.innerHTML = '<strong>XML DIAN leído:</strong> ' + em + ' · Total: ' + fmtCOP(tot) + ' · IVA: ' + fmtCOP(iva);
+            } catch (e) { txt.textContent = 'Error leyendo XML. Ingresa los datos manualmente.'; }
+          };
+          rd.readAsText(file);
+        } else if (file.type.startsWith('image/')) {
+          var ri = new FileReader();
+          ri.onload = function (ev) { img.src = ev.target.result; img.style.display = 'block'; txt.textContent = 'Imagen cargada: ' + file.name; };
+          ri.readAsDataURL(file);
+        } else {
+          img.style.display = 'none';
+          txt.textContent = 'Archivo PDF cargado: ' + file.name;
+        }
+      }
+
+      /* =====================================================================
+         6. PESTAÑA 4: DÉFICIT FISCAL Y MACRO (SVG PURO)
+         ===================================================================== */
+      var PRIM_DATA = [
+        { y: 2024, s: -2.4, c: -2.4 }, { y: 2025, s: -3.5, c: -3.5 }, { y: 2026, s: -3.7, c: -3.3 },
+        { y: 2027, s: -4.5, c: -2.1 }, { y: 2028, s: -4.6, c: -0.3 }, { y: 2029, s: -4.5, c: 0.1 },
+        { y: 2030, s: -4.4, c: 0.3 }, { y: 2031, s: -4.3, c: 0.5 }, { y: 2032, s: -4.4, c: 0.5 },
+        { y: 2033, s: -4.4, c: 0.5 }, { y: 2034, s: -4.4, c: 0.5 }, { y: 2035, s: -4.4, c: 0.5 }
+      ];
+      var DEBT_DATA = [
+        { y: 2024, s: 59.0, c: 59.0 }, { y: 2025, s: 58.6, c: 58.6 }, { y: 2026, s: 60.0, c: 60.0 },
+        { y: 2027, s: 66.6, c: 64.4 }, { y: 2028, s: 70.5, c: 64.2 }, { y: 2029, s: 76.9, c: 63.7 },
+        { y: 2030, s: 83.6, c: 64.1 }, { y: 2031, s: 94.1, c: 64.2 }, { y: 2032, s: 102.1, c: 64.3 },
+        { y: 2033, s: 110.4, c: 64.3 }, { y: 2034, s: 119.3, c: 64.4 }, { y: 2035, s: 128.8, c: 64.5 },
+        { y: 2036, s: 138.9, c: 64.3 }, { y: 2037, s: 149.5, c: 64.2 }
+      ];
+
+      function buildSVG(wrapId, detId, data, minY, maxY, refs) {
+        var W = 540, H = 240, pL = 42, pR = 16, pT = 18, pB = 30;
+        var pW = W - pL - pR, pH = H - pT - pB;
+        function xp(i) { return pL + (i / (data.length - 1)) * pW; }
+        function yp(v) { return pT + ((maxY - v) / (maxY - minY)) * pH; }
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+        refs.forEach(function (r) {
+          var yy = yp(r.v);
+          svg += '<line x1="' + pL + '" y1="' + yy + '" x2="' + (W - pR) + '" y2="' + yy + '" stroke="' + r.col + '" stroke-dasharray="4,4" stroke-width="1.3"/>';
+          svg += '<text x="' + (pL + 4) + '" y="' + (yy - 4) + '" font-size="9" font-weight="700" fill="' + r.col + '">' + r.lbl + '</text>';
+        });
+        svg += '<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="' + data.map(function (d, i) { return xp(i) + ',' + yp(d.s); }).join(' ') + '"/>';
+        svg += '<polyline fill="none" stroke="#0d9488" stroke-width="2.8" points="' + data.map(function (d, i) { return xp(i) + ',' + yp(d.c); }).join(' ') + '"/>';
+        data.forEach(function (d, i) {
+          var x = xp(i);
+          if (i % 2 === 0 || i === data.length - 1) svg += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">' + d.y + '</text>';
+          svg += '<circle class="mpt" data-i="' + i + '" cx="' + x + '" cy="' + yp(d.s) + '" r="4" fill="#dc2626" stroke="#fff" stroke-width="1.2" style="cursor:pointer;"/>';
+          svg += '<circle class="mpt" data-i="' + i + '" cx="' + x + '" cy="' + yp(d.c) + '" r="4" fill="#0d9488" stroke="#fff" stroke-width="1.2" style="cursor:pointer;"/>';
+        });
+        svg += '</svg>';
+        var w = document.getElementById(wrapId);
+        w.innerHTML = svg;
+        function show(i) {
+          var d = data[i];
+          document.getElementById(detId).innerHTML = '<span><strong>Año ' + d.y + ':</strong></span><span class="text-red">Sin ajuste: <strong>' + d.s + '% PIB</strong></span><span class="text-emerald">Con ajuste: <strong>' + d.c + '% PIB</strong></span>';
+        }
+        show(6);
+        w.querySelectorAll('.mpt').forEach(function (el) {
+          el.addEventListener('mouseenter', function () { show(parseInt(this.getAttribute('data-i'), 10)); });
+          el.addEventListener('click', function () { show(parseInt(this.getAttribute('data-i'), 10)); });
+        });
+      }
+
+      function renderMicroMacro() {
+        var tot = state.lastPersonaTotal + (state.lastFacturasTax * 12);
+        var inter = tot * 0.286;
+        document.getElementById('microMacroTxt').innerHTML =
+          'Con tu perfil en el Simulador Personas, tu aporte anual estimado es de <strong>' + fmtCOP(state.lastPersonaTotal) + '</strong>' +
+          (state.lastFacturasTax > 0 ? ' más <strong>' + fmtCOP(state.lastFacturasTax) + '</strong> en impuestos de tus facturas registradas.' : '.') +
+          ' Hoy, el <strong>28,6%</strong> del recaudo nacional (casi 1 de cada 3 pesos, equivalente a <strong>' + fmtCOP(inter) + '</strong> de tu aporte anualizado) se destina solo a pagar intereses de la deuda pública. Estabilizar la deuda en 64,2% del PIB busca liberar recursos para salud, educación e infraestructura.';
+      }
+
+      /* =====================================================================
+         7. PESTAÑA 5: SIMULADOR EMPRESAS (EN SMLMV)
+         ===================================================================== */
+      function nominaPatronal(smCount, ver) {
+        var sal = smCount * SMLMV_2026;
+        if (ver === 'vigente') return smCount < 10 ? 0 : sal * 0.135;
+        if (ver === 'radicado') {
+          if (smCount <= 2) return 0;
+          if (smCount <= 3) return sal * 0.06; // 1% SENA + 1% ICBF + 4% salud
+          return sal * 0.135;
+        }
+        return smCount <= 3 ? 0 : (sal - 3 * SMLMV_2026) * 0.25; // 15% salud + 6% ICBF + 4% SENA
+      }
+
+      function renderEmpresas() {
+        var rlgM = safeNum(document.getElementById('eRlgInput').value);
+        var icaM = safeNum(document.getElementById('eIcaInput').value);
+        var gmfM = safeNum(document.getElementById('eGmfInput').value);
+        var empCnt = Math.max(1, parseInt(document.getElementById('eEmpCount').value, 10) || 1);
+        var salSm = Math.max(1, safeNum(document.getElementById('eSalSm').value));
+        var rlgCOP = rlgM * 1e6, rlgUVT = rlgCOP / UVT_2026;
+
+        document.getElementById('eRlgEquiv').textContent = 'Equivale a ' + fmtDec(rlgUVT, 0) + ' UVT (Umbral sobretasa general: 38.000 UVT = $1.990M)';
+        document.getElementById('eNominaEquiv').innerHTML = '<span>Nómina: <strong>' + empCnt + ' empleados</strong> a <strong>' + fmtDec(salSm, 1) + ' SMLMV</strong></span><span>' + fmtCOP(salSm * SMLMV_2026) + '/emp</span>';
+
+        function calcE(ver) {
+          var base = ver === 'radicado' ? 0.33 : 0.35;
+          var sob = 0;
+          if (ver === 'vigente' || ver === 'radicado') {
+            if (state.eSec === 'financiero' && rlgUVT >= 120000) sob = 0.05;
+          } else {
+            if ((state.eSec === 'financiero' && rlgUVT >= 120000) || (state.eSec !== 'financiero' && rlgUVT >= 38000)) sob = 0.05;
+          }
+          var desc = (ver === 'ponencia' || ver === 'debate1') ? (icaM * 0.5 + gmfM * 0.5) * 1e6 : 0;
+          return { tarifa: (base + sob) * 100, sob: sob, desc: desc, neto: Math.max(0, rlgCOP * (base + sob) - desc) };
+        }
+        var eH = calcE('vigente'), eS = calcE(state.version);
+        document.getElementById('eKpiTarifa').textContent = fmtDec(eS.tarifa, 0) + '%';
+        document.getElementById('eKpiTarifaSub').textContent = eS.sob > 0 ? 'Incluye +5 pts sobretasa' : 'Sin sobretasa';
+        document.getElementById('eKpiNeto').textContent = fmtCOP(eS.neto);
+        document.getElementById('eKpiDesc').textContent = 'Desc. 50% ICA/GMF: -' + fmtCOP(eS.desc);
+
+        var nomMes = nominaPatronal(salSm, state.version) * empCnt;
+        document.getElementById('eKpiNomMes').textContent = fmtCOP(nomMes);
+        document.getElementById('eKpiNomAnual').textContent = 'Anual (' + empCnt + ' emp): ' + fmtCOP(nomMes * 12);
+
+        var dE = eS.neto - eH.neto;
+        var elD = document.getElementById('eKpiDiff');
+        elD.textContent = (dE > 0 ? '+' : '') + fmtCOP(dE);
+        elD.className = 'kpi-value ' + (dE > 0 ? 'text-red' : dE < 0 ? 'text-emerald' : '');
+
+        var fSM = [1.5, 2.5, 3, 4, 6, 8, 10];
+        document.getElementById('eNomBody').innerHTML = fSM.map(function (s) {
+          return '<tr class="' + (Math.abs(s - salSm) < 0.01 ? 'highlight-row' : '') + '"><td><strong>' + s + ' SMLMV</strong></td>' +
+            '<td class="text-right font-mono">' + fmtCOP(s * SMLMV_2026) + '</td>' +
+            '<td class="text-right font-mono">' + fmtCOP(nominaPatronal(s, 'vigente')) + '</td>' +
+            '<td class="text-right font-mono">' + fmtCOP(nominaPatronal(s, 'radicado')) + '</td>' +
+            '<td class="text-right font-mono text-emerald"><strong>' + fmtCOP(nominaPatronal(s, 'debate1')) + '</strong></td></tr>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         8. PESTAÑAS 6, 7 Y 8: COMPARADOR, LABORATORIO Y GLOSARIO
+         ===================================================================== */
+      var C_CATS = ['Todos', 'Canasta', 'Renta/Salud', 'Tecnología', 'Movilidad', 'Energía/Ambiente', 'Empresas', 'Estado', 'Territorios'];
+      var C_DATA = [
+        { t: 'Canasta familiar y agroinsumos', c: 'Canasta', v: 'Excluidos/exentos de IVA.', r: 'Gravaba básicos y agroinsumos.', p: 'Eliminado IVA; piloto IVA Cero.', d: 'SALVADO: sin IVA a canasta ni agroinsumos.' },
+        { t: 'Renta personas (piso 720 UVT)', c: 'Renta/Salud', v: 'Desde 1.090 UVT ($57,1M). Declara 1.400 UVT.', r: 'Tramo 9% desde 720 UVT ($37,7M).', p: 'Tramo 9% + tope declarar 1.040 UVT ($54,5M).', d: 'APROBADO: 9% desde 720 UVT y declaración 1.040 UVT.' },
+        { t: 'Aportes progresivos a salud (4%–9%)', c: 'Renta/Salud', v: '4% plano dependientes; 12,5% indep.', r: '4% a 8% (5,5% desde >2 SM).', p: 'Suaviza 2–4 SM (4,5% y 5%); tope 9%.', d: 'APROBADO: escala 4% a 9% dependientes.' },
+        { t: 'CDT y componente inflacionario', c: 'Renta/Salud', v: '55,43% de intereses exento.', r: 'Eliminaba exención (100% gravado).', p: 'Mantenía eliminación.', d: 'SALVADO (4 dic): vuelve 55,43% exento.' },
+        { t: 'Remesas del exterior (3%)', c: 'Renta/Salud', v: 'Exentas.', r: 'Proponía gravarlas.', p: 'Tarifa 3% sobre valor bruto.', d: 'PENDIENTE de verificación en plenarias.' },
+        { t: 'Celulares (<22 UVT) y PCs (<50 UVT)', c: 'Tecnología', v: 'Excluidos de IVA.', r: 'Pasaban a IVA 19%.', p: 'IVA 19% desde promulgación.', d: 'APROBADO IVA 19% (alerta brecha digital).' },
+        { t: 'Compras <US$200 (Temu/Shein)', c: 'Tecnología', v: 'Exentas de IVA.', r: 'Eliminaba exención.', p: 'IVA 19% inmediato.', d: 'APROBADO IVA 19%.' },
+        { t: 'Alojamiento plataformas (INCAT 16%)', c: 'Tecnología', v: 'Sin impuesto para <3.500 UVT.', r: 'Creaba gravamen digital.', p: 'INCAT 16% sobre hospedaje.', d: 'APROBADO INCAT 16%.' },
+        { t: 'Vehículos eléctricos particulares', c: 'Movilidad', v: 'IVA 5% + deducción 50% renta.', r: 'Sin cambios drásticos.', p: 'Elimina deducción 50% y sube IVA a 19%.', d: 'APROBADO retiro a particulares (protege carga).' },
+        { t: 'SOAT motos <=200 cc', c: 'Movilidad', v: 'Descuento del 50% vigente.', r: 'Eliminaba descuento.', p: 'Mantiene desmonte gradual.', d: 'APROBADO con debate por estratos 1–3.' },
+        { t: 'Carbono y paneles solares', c: 'Energía/Ambiente', v: 'Paneles excluidos; carbono gradual.', r: 'Alza carbono y plásticos.', p: 'Paneles 5% en 2027 (5% fijo en ZNI).', d: 'APROBADO esquema gradual.' },
+        { t: 'Renta empresas y sobretasa 40%', c: 'Empresas', v: '35% general; 40% bancos.', r: 'Bajaba a 33% (2027) y 31% (2028).', p: '35% + 5 pts (40%) >=38.000 UVT.', d: 'APROBADO 40% grandes empresas (2027–2030).' },
+        { t: 'Descuento 50% ICA y 4x1000', c: 'Empresas', v: 'Sin descuento tributario del 50%.', r: 'No incluido.', p: 'Descuento 50% ICA y 50% GMF.', d: 'APROBADO alivio empresarial.' },
+        { t: 'Parafiscales patronales (Art. 114-1)', c: 'Empresas', v: 'Exonerado <10 SMLMV.', r: 'Exonerado <=2 SM; parcial 2–3 SM.', p: 'Exonerado <=3 SM; 25% sobre exceso >3 SM.', d: 'APROBADA regla marginal sobre 3 SMLMV.' },
+        { t: 'Facultades extraordinarias (Art. 7)', c: 'Estado', v: 'Sin facultades vigentes.', r: '6 meses para recortar 50% OPS / 20% nómina.', p: 'Mantiene facultades y recortes.', d: 'APROBADO con fuerte debate constitucional.' },
+        { t: 'FONPET y salvaguardas regionales', c: 'Territorios', v: 'Reglas actuales.', r: 'Sin salvaguardas específicas.', p: 'San Andrés, Guaviare y La Guajira.', d: 'APROBADO con disputa por desahorro FONPET.' }
+      ];
+
+      function renderComparador() {
+        document.getElementById('cPills').innerHTML = C_CATS.map(function (c) {
+          return '<button type="button" class="pill-btn c-cat-btn ' + (state.compCat === c ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>';
+        }).join('');
+        var q = state.compSearch.toLowerCase();
+        var list = C_DATA.filter(function (x) {
+          return (state.compCat === 'Todos' || x.c === state.compCat) && (!q || (x.t + x.v + x.r + x.p + x.d).toLowerCase().indexOf(q) !== -1);
+        });
+        document.getElementById('cList').innerHTML = list.map(function (x, i) {
+          return '<div class="comp-card"><div class="comp-head"><strong>' + (i + 1) + '. ' + x.t + '</strong><span class="badge badge-navy">' + x.c + '</span></div>' +
+            '<div class="comp-cols"><div class="comp-col"><div class="comp-col-title">Vigente</div>' + x.v + '</div>' +
+            '<div class="comp-col"><div class="comp-col-title">Radicado 29 Oct</div>' + x.r + '</div>' +
+            '<div class="comp-col"><div class="comp-col-title">Ponencia 2 Dic</div>' + x.p + '</div>' +
+            '<div class="comp-col" style="background:var(--emerald-light);"><div class="comp-col-title text-emerald">1er Debate 4 Dic</div><strong>' + x.d + '</strong></div></div></div>';
+        }).join('') || '<div class="card">No se encontraron temas.</div>';
+      }
+
+      var LAB_DATA = {
+        politica: [
+          { tag: 'Prop. 754 · Sentencia C-481/2019', t: 'Vicios de publicidad y déficit deliberativo', d: 'Ponencia de 586 páginas y 152 artículos enviada por correo a las 4:11 p. m. del 2 dic sin publicación previa en Gaceta, reviviendo el precedente que tumbó la Ley de Financiamiento.' },
+          { tag: 'Art. 7 · Separación de poderes', t: 'Facultades extraordinarias al Ejecutivo', d: 'Otorga 6 meses para fusionar entidades y recortar 50% OPS y 20% nómina; sindicatos y oposición alertan un "cheque en blanco".' },
+          { tag: 'Audiencias Públicas · 97 actores', t: 'Presión gremial y coaliciones', d: 'SAC, Acopi, Fedecajas, Oxfam, CUT y Fecode disputaron el ajuste; una coalición cruzada logró salvar los CDT y la canasta.' }
+        ],
+        sociocultural: [
+          { tag: 'Prop. 967 · Cifras DANE', t: 'Brecha digital rural y urbana', d: 'Solo el 37,2% de hogares tiene computador (11% en zona rural) y el 97% se conecta por celular; gravar equipos económicos al 19% afecta educación y teletrabajo.' },
+          { tag: 'Art. 20 · Economía popular', t: 'SOAT en motos <=200 cc', d: 'El 95,1% pertenece a estratos 1–3 y casi la mitad son herramienta diaria de trabajo; eliminar el descuento eleva el riesgo de evasión.' },
+          { tag: 'Prop. 572 · Patrimonio cultural', t: 'Bebidas artesanales tradicionales', d: 'Protección a viche, chirrinchi, tapetusa y sabajón frente a alzas diseñadas para licores industriales.' },
+          { tag: 'Props. 968 y 970 · Bienestar animal', t: 'Veterinarias y seres sintientes', d: 'Exclusión de IVA a servicios veterinarios y debate para no incluir mascotas en el patrimonio bruto.' }
+        ],
+        territorial: [
+          { tag: 'Props. 551–578 · Autonomía fiscal', t: 'FONPET y desahorro regional', d: 'Gobernaciones y alcaldías exigieron reconocimiento de deudas de la Nación con el FONPET para financiar planes de desarrollo locales.' },
+          { tag: 'Art. 310 CP · Regiones', t: 'Salvaguardas San Andrés, Guaviare y La Guajira', d: 'Protección explícita al régimen especial insular y reincorporación de Guaviare y La Guajira en exclusiones de IVA.' },
+          { tag: 'Prop. 585 y Props. 590–594', t: 'ZESE Tolima y crisis eléctrica Caribe', d: 'Propuesta de ZESE para reconstrucción del Tolima tras el terremoto de 2026 y paquete de normalización tarifaria eléctrica en el Caribe y ZNI.' }
+        ]
+      };
+
+      function renderLab() {
+        document.getElementById('labGrid').innerHTML = (LAB_DATA[state.labTab] || []).map(function (c, i) {
+          return '<div class="acc-card"><button type="button" class="acc-trigger"><div><span class="badge badge-emerald" style="margin-bottom:5px;">' + c.tag + '</span><div style="font-weight:800; font-size:0.9rem; color:var(--navy);">' + c.t + '</div></div><span style="font-size:0.76rem; color:var(--text-light);">' + (i === 0 ? '▲' : '▼') + '</span></button><div class="acc-body ' + (i === 0 ? 'open' : '') + '">' + c.d + '</div></div>';
+        }).join('');
+      }
+
+      var GLOSS = [
+        { t: 'UVT ($52.374 en 2026)', d: 'Unidad de Valor Tributario fijada anualmente por la DIAN para expresar impuestos sin depender de la inflación.', e: '720 UVT = $37.709.280; 1.040 UVT = $54.468.960.' },
+        { t: 'SMLMV ($1.750.905 en 2026)', d: 'Salario Mínimo Legal Mensual Vigente en Colombia.', e: '2 SMLMV = $3.501.810; 3 SMLMV = $5.252.715.' },
+        { t: 'Tarifa Marginal', d: 'Porcentaje que se aplica solo al excedente dentro de cada tramo, nunca a todo tu salario.', e: 'Si tu RLG es $38,7M, solo pagas 9% sobre $1.000.000 ($90.000).' },
+        { t: 'Renta Líquida Gravable (RLG)', d: 'Base final sobre la que pagas renta tras restar salud, pensión, 25% exento y deducciones.', e: 'De $60M brutos, tras restar $20M de ley, tu RLG es $40M.' },
+        { t: 'IBC (Ingreso Base de Cotización)', d: 'Base mensual para liquidar salud y pensión.', e: 'Un independiente que factura $5M cotiza sobre el 40%: $2.000.000.' },
+        { t: 'Componente Inflacionario', d: 'Parte de los intereses de un CDT (55,43%) que solo compensa inflación y queda exenta de renta.', e: 'De $1.000.000 de intereses, $554.300 no pagan impuesto (salvado en 1er debate).' },
+        { t: 'Sobretasa Corporativa', d: '5 puntos adicionales (35% → 40%) entre 2027 y 2030 para grandes empresas.', e: 'Aplica a empresas con RLG >= 38.000 UVT ($1.990 millones).' },
+        { t: 'Regla Fiscal', d: 'Límite legal de endeudamiento del Gobierno (techo 71% PIB, ancla 55% PIB).', e: 'Sin ajuste la deuda subiría a 83,6% en 2030; con ajuste se estabiliza en 64,2%.' },
+        { t: 'FONPET', d: 'Fondo Nacional de Pensiones de las Entidades Territoriales donde ahorran departamentos y municipios.', e: 'Sus excedentes desahorrados financian planes de desarrollo regionales.' },
+        { t: 'Vigencias Futuras', d: 'Autorización para comprometer presupuesto de años venideros en obras de infraestructura.', e: 'Permite financiar vías, metros o hospitales durante varios gobiernos.' }
+      ];
+
+      function renderGlosario() {
+        var q = state.glossSearch.toLowerCase();
+        var list = GLOSS.filter(function (g) { return !q || (g.t + g.d + g.e).toLowerCase().indexOf(q) !== -1; });
+        document.getElementById('glossGrid').innerHTML = list.map(function (g) {
+          return '<div class="card"><div style="font-weight:800; color:var(--navy); margin-bottom:5px;">' + g.t + '</div><div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">' + g.d + '</div><div style="background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:0.78rem;"><strong>Ejemplo 2026:</strong> ' + g.e + '</div></div>';
+        }).join('');
+      }
+
+      /* =====================================================================
+         9. EVENTOS GLOBALES
+         ===================================================================== */
+      function updateAll() {
+        document.getElementById('versionBannerText').textContent = VERSION_META[state.version].banner;
+        renderPersonas();
+        renderVida2030();
+        renderFacturas();
+        renderEmpresas();
+      }
+
+      document.querySelectorAll('.version-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.version = this.getAttribute('data-version');
+          document.querySelectorAll('.version-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.tab = this.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          document.getElementById('tab-' + state.tab).classList.add('active');
+        });
+      });
+
+      // Guía + Conversor
+      document.getElementById('guideToggleBtn').addEventListener('click', function () {
+        var open = document.getElementById('guideContent').classList.toggle('open');
+        document.getElementById('guideArrow').textContent = open ? '▲' : '▼';
+      });
+      document.getElementById('convUvtInput').addEventListener('input', function () {
+        document.getElementById('convCopInput').value = this.value === '' ? '' : Math.round(safeNum(this.value) * UVT_2026);
+      });
+      document.getElementById('convCopInput').addEventListener('input', function () {
+        document.getElementById('convUvtInput').value = this.value === '' ? '' : (safeNum(this.value) / UVT_2026).toFixed(2);
+      });
+      document.querySelectorAll('.conv-preset').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var u = parseInt(this.getAttribute('data-uvt'), 10);
+          document.getElementById('convUvtInput').value = u;
+          document.getElementById('convCopInput').value = Math.round(u * UVT_2026);
+        });
+      });
+
+      // Personas (Hoy)
+      function setSal(v) {
+        var n = Math.round(safeNum(v));
+        document.getElementById('pSalarioInput').value = n;
+        document.getElementById('pSalarioSlider').value = Math.min(25000000, Math.max(SMLMV_2026, n));
+        document.querySelectorAll('.salary-preset').forEach(function (b) { b.classList.toggle('active', parseInt(b.getAttribute('data-sal'), 10) === n); });
+        renderPersonas();
+      }
+      document.getElementById('pSalarioInput').addEventListener('input', function () {
+        document.getElementById('pSalarioSlider').value = Math.min(25000000, Math.max(SMLMV_2026, safeNum(this.value)));
+        renderPersonas();
+      });
+      document.getElementById('pSalarioSlider').addEventListener('input', function () { setSal(this.value); });
+      document.querySelectorAll('.salary-preset').forEach(function (b) { b.addEventListener('click', function () { setSal(this.getAttribute('data-sal')); }); });
+      document.getElementById('pResumenBody').addEventListener('click', function (e) {
+        var tr = e.target.closest('tr[data-pick]');
+        if (tr) setSal(tr.getAttribute('data-pick'));
+      });
+      document.querySelectorAll('.p-vinc-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.pVinc = this.getAttribute('data-vinc');
+          document.querySelectorAll('.p-vinc-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderPersonas();
+        });
+      });
+      document.querySelectorAll('.p-dep-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.pDep = parseInt(this.getAttribute('data-dep'), 10) || 0;
+          document.querySelectorAll('.p-dep-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderPersonas();
+        });
+      });
+      ['pDedInput', 'pCdtInput', 'pRemInput'].forEach(function (id) { document.getElementById(id).addEventListener('input', renderPersonas); });
+
+      // Vida 2027-2030
+      document.getElementById('profilesGrid').addEventListener('click', function (e) {
+        var c = e.target.closest('.profile-card');
+        if (!c) return;
+        var idx = parseInt(c.getAttribute('data-prof'), 10);
+        var p = PROFILES[idx];
+        state.activeProf = idx; state.vVinc = p.vinc; state.vVeh = p.veh;
+        document.getElementById('vSalInput').value = p.sal;
+        document.getElementById('vExtInput').value = p.ext;
+        document.getElementById('vEntInput').value = p.ent;
+        document.getElementById('vRemInput').value = p.rem;
+        document.querySelectorAll('.v-vinc-btn').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-vinc') === p.vinc); });
+        document.querySelectorAll('.v-veh-btn').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-veh') === p.veh); });
+        renderProfiles(); renderVida2030();
+      });
+      ['vSalInput', 'vInc2027', 'vInc2830', 'vExtInput', 'vEntInput', 'vRemInput'].forEach(function (id) { document.getElementById(id).addEventListener('input', renderVida2030); });
+      document.querySelectorAll('.v-vinc-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.vVinc = this.getAttribute('data-vinc');
+          document.querySelectorAll('.v-vinc-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderVida2030();
+        });
+      });
+      document.querySelectorAll('.v-veh-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.vVeh = this.getAttribute('data-veh');
+          document.querySelectorAll('.v-veh-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderVida2030();
+        });
+      });
+      document.getElementById('printPdfBtn').addEventListener('click', function () { window.print(); });
+
+      // Facturas
+      var dz = document.getElementById('fDropzone'), fi = document.getElementById('fFileInput');
+      dz.addEventListener('click', function () { fi.click(); });
+      dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', function () { dz.classList.remove('dragover'); });
+      dz.addEventListener('drop', function (e) { e.preventDefault(); dz.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+      fi.addEventListener('change', function () { if (this.files[0]) handleFile(this.files[0]); });
+      document.getElementById('fForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var d = document.getElementById('fDesc').value.trim(), f = document.getElementById('fFecha').value, m = safeNum(document.getElementById('fMonto').value), c = document.getElementById('fCat').value;
+        if (!d || m <= 0) return;
+        state.facturas.unshift({ desc: d, fecha: f, monto: m, cat: c });
+        try { localStorage.setItem('obs_facturas_v2', JSON.stringify(state.facturas)); } catch (err) {}
+        document.getElementById('fDesc').value = ''; document.getElementById('fMonto').value = '';
+        document.getElementById('fPreviewBox').classList.remove('show');
+        renderFacturas();
+      });
+      document.getElementById('fBody').addEventListener('click', function (e) {
+        var b = e.target.closest('.f-del');
+        if (b) { state.facturas.splice(parseInt(b.getAttribute('data-i'), 10), 1); try { localStorage.setItem('obs_facturas_v2', JSON.stringify(state.facturas)); } catch (err) {} renderFacturas(); }
+      });
+      document.getElementById('fSampleBtn').addEventListener('click', function () {
+        state.facturas = [
+          { desc: 'Supermercado (Canasta Básica)', fecha: '2026-12-01', monto: 260000, cat: 'canasta' },
+          { desc: 'Pedido Temu (<US$200)', fecha: '2026-12-02', monto: 220000, cat: 'ext' },
+          { desc: 'Gasolina Corriente', fecha: '2026-12-02', monto: 150000, cat: 'gas' },
+          { desc: 'Almuerzo Restaurante', fecha: '2026-12-03', monto: 90000, cat: 'rest' },
+          { desc: 'Boleta Concierto', fecha: '2026-12-03', monto: 300000, cat: 'cine' },
+          { desc: 'Aseo y Ropa', fecha: '2026-12-04', monto: 340000, cat: 'ropa' }
+        ];
+        try { localStorage.setItem('obs_facturas_v2', JSON.stringify(state.facturas)); } catch (err) {}
+        renderFacturas();
+      });
+      document.getElementById('fClearBtn').addEventListener('click', function () {
+        state.facturas = [];
+        try { localStorage.setItem('obs_facturas_v2', '[]'); } catch (err) {}
+        renderFacturas();
+      });
+      document.getElementById('fCsvBtn').addEventListener('click', function () {
+        if (!state.facturas.length) return;
+        var rows = ['Fecha,Descripcion,Categoria,Monto_COP'].concat(state.facturas.map(function (f) { return [f.fecha, '"' + f.desc.replace(/"/g, '""') + '"', f.cat, f.monto].join(','); }));
+        var url = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+        var a = document.createElement('a'); a.href = url; a.download = 'mis_facturas_2026.csv'; a.click(); URL.revokeObjectURL(url);
+      });
+
+      // Empresas
+      ['eRlgInput', 'eIcaInput', 'eGmfInput', 'eEmpCount', 'eSalSm'].forEach(function (id) { document.getElementById(id).addEventListener('input', renderEmpresas); });
+      document.querySelectorAll('.e-sec-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.eSec = this.getAttribute('data-sec');
+          document.querySelectorAll('.e-sec-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderEmpresas();
+        });
+      });
+
+      // Comparador, Lab, Glosario, Tooltips
+      document.getElementById('cSearch').addEventListener('input', function () { state.compSearch = this.value; renderComparador(); });
+      document.getElementById('cPills').addEventListener('click', function (e) { var b = e.target.closest('.c-cat-btn'); if (b) { state.compCat = b.getAttribute('data-cat'); renderComparador(); } });
+      document.querySelectorAll('.subtab-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.labTab = this.getAttribute('data-lab');
+          document.querySelectorAll('.subtab-btn').forEach(function (x) { x.classList.remove('active'); });
+          this.classList.add('active');
+          renderLab();
+        });
+      });
+      document.getElementById('labGrid').addEventListener('click', function (e) {
+        var t = e.target.closest('.acc-trigger');
+        if (t) { var o = t.nextElementSibling.classList.toggle('open'); t.lastElementChild.textContent = o ? '▲' : '▼'; }
+      });
+      document.getElementById('gSearch').addEventListener('input', function () { state.glossSearch = this.value; renderGlosario(); });
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.tip-btn');
+        document.querySelectorAll('.tip-wrap.open').forEach(function (w) { if (!btn || !w.contains(btn)) w.classList.remove('open'); });
+        if (btn) btn.parentElement.classList.toggle('open');
+      });
+
+      // Radar Diario (data/radar_diario.json)
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeExternalUrl(url) {
+        var u = String(url || '').trim();
+        return /^https?:\/\//i.test(u) ? u : '#';
+      }
+
+      function formatRadarNumber(val, decimals) {
+        var n = Number(val);
+        if (!isFinite(n)) return '—';
+        return n.toLocaleString('es-CO', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function renderRadarNews() {
+        var grid = document.getElementById('rNewsGrid');
+        var countEl = document.getElementById('rNewsCount');
+        var pillsEl = document.getElementById('rCatPills');
+        if (!state.radarData) return;
+
+        var items = Array.isArray(state.radarData.pulso_prensa) ? state.radarData.pulso_prensa : [];
+        var cats = ['Todas'];
+        items.forEach(function (n) {
+          if (n.categoria && cats.indexOf(n.categoria) === -1) cats.push(n.categoria);
+        });
+
+        pillsEl.innerHTML = cats.map(function (c) {
+          var active = state.radarCat === c ? ' active' : '';
+          return '<button type="button" class="pill-btn r-cat-btn' + active + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+
+        var q = (state.radarSearch || '').trim().toLowerCase();
+        var filtered = items.filter(function (n) {
+          var matchCat = state.radarCat === 'Todas' || n.categoria === state.radarCat;
+          var matchQ = !q || (n.titular || '').toLowerCase().indexOf(q) !== -1 || (n.medio || '').toLowerCase().indexOf(q) !== -1;
+          return matchCat && matchQ;
+        });
+
+        countEl.textContent = filtered.length + ' de ' + items.length + ' titulares';
+        if (!filtered.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1; font-size:0.84rem; color:var(--text-muted); padding:10px 0;">No hay titulares que coincidan con el filtro seleccionado.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (n) {
+          var imp = n.impacto_bolsillo || 'Informativo';
+          var impCls = imp === 'Alto' ? 'badge-red' : (imp === 'Medio' ? 'badge-amber' : 'badge-navy');
+          var href = safeExternalUrl(n.url);
+          return (
+            '<article class="radar-news-card">' +
+              '<div>' +
+                '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">' +
+                  '<span class="badge badge-emerald">' + escapeHtml(n.categoria || 'Economía') + '</span>' +
+                  '<span class="badge ' + impCls + '">Impacto: ' + escapeHtml(imp) + '</span>' +
+                '</div>' +
+                '<a class="radar-news-title" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(n.titular || 'Sin titular') + '</a>' +
+              '</div>' +
+              '<div class="radar-news-meta">' +
+                '<strong>' + escapeHtml(n.medio || 'Fuente') + '</strong>' +
+                '<span>' + escapeHtml(n.fecha || '') + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderRadar(data) {
+        state.radarData = data;
+        document.getElementById('radarErrorBox').style.display = 'none';
+
+        var upd = data.ultima_actualizacion || '';
+        var updFmt = upd;
+        if (upd) {
+          var d = new Date(upd);
+          if (!isNaN(d.getTime())) {
+            updFmt = d.toLocaleString('es-CO', { dateStyle: 'long', timeStyle: 'short' });
+          }
+        }
+        document.getElementById('radarUpdatedTxt').textContent = 'Última actualización: ' + (updFmt || 'Sin fecha');
+
+        var macro = data.indicadores_macro || {};
+        var trm = macro.trm || {};
+        var ipc = macro.inflacion_anual_ipc || {};
+        var banrep = macro.tasa_banrep || {};
+
+        if (trm.valor) {
+          var trmTxt = '$' + formatRadarNumber(trm.valor, 2);
+          document.getElementById('rTrmVal').textContent = trmTxt;
+          var varStr = trm.variacion_dia || '0.00%';
+          var trmVarEl = document.getElementById('rTrmVar');
+          trmVarEl.textContent = varStr;
+          trmVarEl.className = 'badge ' + (String(varStr).indexOf('-') === 0 ? 'badge-emerald' : 'badge-amber');
+          document.getElementById('rTrmSub').textContent = 'Vigencia ' + (trm.vigencia || '—') + ' · ' + (trm.fuente || 'Datos Abiertos');
+
+          var headerTrmWrap = document.getElementById('headerTrmWrap');
+          var headerTrmVal = document.getElementById('headerTrmVal');
+          if (headerTrmWrap && headerTrmVal) {
+            headerTrmVal.textContent = trmTxt + ' (' + varStr + ')';
+            headerTrmWrap.style.display = 'inline';
+          }
+        }
+
+        document.getElementById('rIpcVal').textContent = ipc.valor != null ? formatRadarNumber(ipc.valor, 2) + '%' : '—';
+        document.getElementById('rIpcSub').textContent = (ipc.periodo || 'DANE') + ' · Meta BanRep: ' + (ipc.meta_banrep != null ? formatRadarNumber(ipc.meta_banrep, 1) + '%' : '3,0%');
+
+        document.getElementById('rBanrepVal').textContent = banrep.valor != null ? formatRadarNumber(banrep.valor, 2) + '%' : '—';
+        document.getElementById('rBanrepSub').textContent = 'Próxima reunión: ' + (banrep.proxima_reunion || '—');
+
+        document.getElementById('rUvtVal').textContent = macro.uvt_vigente ? '$' + formatRadarNumber(macro.uvt_vigente, 0) : '—';
+        document.getElementById('rSmlmvSub').textContent = 'UVT · SMLMV: ' + (macro.smlmv_vigente ? '$' + formatRadarNumber(macro.smlmv_vigente, 0) : '—');
+
+        var leg = data.estado_legislativo || {};
+        document.getElementById('rEtapaActual').textContent = leg.etapa_actual || '—';
+        document.getElementById('rProximoHito').textContent = leg.proximo_hito || '—';
+        var alertas = Array.isArray(leg.alertas_verificacion) ? leg.alertas_verificacion : [];
+        document.getElementById('rAlertasList').innerHTML = alertas.map(function (a) {
+          return '<li class="radar-alert-item"><strong>Alerta de verificación:</strong> ' + escapeHtml(a) + '</li>';
+        }).join('');
+
+        renderRadarNews();
+      }
+
+      function loadRadar() {
+        var errBox = document.getElementById('radarErrorBox');
+        var updEl = document.getElementById('radarUpdatedTxt');
+        updEl.textContent = 'Cargando datos de data/radar_diario.json...';
+        fetch('data/radar_diario.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function (data) { renderRadar(data); })
+          .catch(function (err) {
+            updEl.textContent = 'No se pudo cargar data/radar_diario.json';
+            errBox.style.display = 'block';
+            errBox.innerHTML =
+              '<strong>No se pudieron leer los datos del Radar Diario (' + escapeHtml(err.message) + ').</strong><br />' +
+              'Si abriste <code>index.html</code> directamente desde el archivo local (<code>file://</code>), el navegador bloquea la lectura de JSON por seguridad. ' +
+              'Ábrelo con un servidor local (<code>python3 -m http.server 8000</code> y entra a <code>http://localhost:8000</code>) o desde GitHub Pages.';
+          });
+      }
+
+      document.getElementById('rCatPills').addEventListener('click', function (e) {
+        var b = e.target.closest('.r-cat-btn');
+        if (b) { state.radarCat = b.getAttribute('data-cat'); renderRadarNews(); }
+      });
+      document.getElementById('rSearch').addEventListener('input', function () {
+        state.radarSearch = this.value;
+        renderRadarNews();
+      });
+      document.getElementById('radarReloadBtn').addEventListener('click', loadRadar);
+
+      // Inicialización
+      renderProfiles();
+      initFacturas();
+      buildSVG('svgPrimWrap', 'macroPrimDetail', PRIM_DATA, -5.2, 1.2, [{ v: 0, lbl: 'Equilibrio 0%', col: '#0f2942' }]);
+      buildSVG('svgDebtWrap', 'macroDebtDetail', DEBT_DATA, 50, 155, [{ v: 71, lbl: 'Límite Regla Fiscal (71%)', col: '#d97706' }, { v: 55, lbl: 'Ancla (55%)', col: '#0d9488' }]);
+      renderComparador();
+      renderLab();
+      renderGlosario();
+      updateAll();
+      loadRadar();
+    });
+  </script>
+</body>
+</html>
