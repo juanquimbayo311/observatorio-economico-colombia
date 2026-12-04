@@ -476,6 +476,137 @@ body {
 .advice-item.warn { border-left-color: var(--amber); background: var(--amber-light); }
 .advice-item.danger { border-left-color: var(--red); background: var(--red-light); }
 
+/* Barra viva y pasos guiados de Mi Presupuesto (experiencia tipo app móvil) */
+.budget-live-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-md);
+}
+.bls-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bls-lbl {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  letter-spacing: 0.02em;
+}
+.bls-val {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bls-val.text-emerald { color: #5eead4; }
+.bls-val.text-red { color: #fca5a5; }
+
+.budget-mobile-steps {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 5px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.bm-step-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 9px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.bm-step-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 41, 66, 0.25);
+}
+
+.budget-optional-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  margin-bottom: 14px;
+}
+.budget-optional-box summary {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.budget-optional-box summary::after {
+  content: "+";
+  font-weight: 900;
+  color: var(--emerald-dark);
+}
+.budget-optional-box[open] summary::after { content: "−"; }
+
+.budget-cta-btn {
+  display: none;
+  width: 100%;
+  margin-top: 14px;
+  border: none;
+  background: var(--emerald);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  padding: 13px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+  transition: background 0.15s ease;
+}
+.budget-cta-btn:hover { background: var(--emerald-dark); }
+.budget-step-footer {
+  display: none;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 1080px) {
+  .budget-live-strip {
+    position: sticky;
+    top: 6px;
+    z-index: 60;
+  }
+  .budget-mobile-steps { display: grid; }
+  .budget-cta-btn { display: block; }
+  .budget-step-footer { display: flex; }
+
+  /* Mostrar solo el paso activo en móvil/tablet para evitar scroll infinito */
+  #tab-presupuesto[data-bstep="datos"] .budget-pane-diagnostico,
+  #tab-presupuesto[data-bstep="datos"] .budget-pane-historico { display: none; }
+  #tab-presupuesto[data-bstep="diagnostico"] .budget-pane-datos,
+  #tab-presupuesto[data-bstep="diagnostico"] .budget-pane-historico { display: none; }
+  #tab-presupuesto[data-bstep="historico"] .budget-pane-datos,
+  #tab-presupuesto[data-bstep="historico"] .budget-pane-diagnostico { display: none; }
+  #tab-presupuesto[data-bstep="historico"] .budget-pane-historico { margin-top: 0; }
+}
+
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
   outline: 2px solid var(--emerald);
   outline-offset: 2px;

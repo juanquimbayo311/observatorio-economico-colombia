@@ -1007,6 +1007,22 @@ document.addEventListener('DOMContentLoaded', function () {
       return '<li class="advice-item ' + a.cls + '">' + a.txt + '</li>';
     }).join('');
 
+    // Actualizar barra viva superior de Mi Presupuesto (siempre visible en móvil)
+    var bStripLibre = document.getElementById('bStripLibre');
+    if (bStripLibre) {
+      bStripLibre.textContent = fmtCOP(libreSel);
+      bStripLibre.className = 'bls-val ' + (libreSel < 0 ? 'text-red' : 'text-emerald');
+    }
+    var bStripImpacto = document.getElementById('bStripImpacto');
+    if (bStripImpacto) {
+      bStripImpacto.textContent = (impactoMes > 0 ? '+' : '') + fmtCOP(impactoMes) + '/m';
+      bStripImpacto.className = 'bls-val ' + (impactoMes < -500 ? 'text-red' : 'text-emerald');
+    }
+    var bStripTax = document.getElementById('bStripTax');
+    if (bStripTax) {
+      bStripTax.textContent = fmtCOP(taxTotalMes);
+    }
+
     // Guardar snapshot actual para el botón "Guardar mes"
     lastBudgetSnapshot = {
       neto: Math.round(netoSelMes),
@@ -1096,6 +1112,24 @@ document.addEventListener('DOMContentLoaded', function () {
   if (mobileSheetClose) {
     mobileSheetClose.addEventListener('click', function () { setMobileSheetOpen(false); });
   }
+
+  // Pasos guiados de Mi Presupuesto en móvil (1. Mis Datos -> 2. Diagnóstico -> 3. Histórico)
+  function setBudgetStep(step) {
+    var sec = document.getElementById('tab-presupuesto');
+    if (!sec) return;
+    sec.setAttribute('data-bstep', step);
+    document.querySelectorAll('.bm-step-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-bstep') === step);
+    });
+    if (window.innerWidth <= 1080) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  document.querySelectorAll('.bm-step-btn, .bm-next-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setBudgetStep(this.getAttribute('data-bstep'));
+    });
+  });
 
   // Eventos de Mi Presupuesto (Alzas y Bajas)
   document.querySelectorAll('.b-preset').forEach(function (b) {

@@ -91,10 +91,33 @@
     <!-- ===================================================================== -->
     <!-- PESTAÑA PRINCIPAL: MI PRESUPUESTO MENSUAL (ALZAS Y BAJAS)             -->
     <!-- ===================================================================== -->
-    <section id="tab-presupuesto" class="tab-panel active">
+    <section id="tab-presupuesto" class="tab-panel active" data-bstep="datos">
+      <!-- Barra viva siempre visible en móvil mientras editas tus números -->
+      <div class="budget-live-strip no-print" aria-live="polite">
+        <div class="bls-item">
+          <span class="bls-lbl">Te queda libre</span>
+          <strong id="bStripLibre" class="bls-val text-emerald">$0</strong>
+        </div>
+        <div class="bls-item">
+          <span class="bls-lbl">Impacto reforma</span>
+          <strong id="bStripImpacto" class="bls-val">$0/mes</strong>
+        </div>
+        <div class="bls-item">
+          <span class="bls-lbl">Impuestos/mes</span>
+          <strong id="bStripTax" class="bls-val">$0</strong>
+        </div>
+      </div>
+
+      <!-- Selector guiado en 3 pasos para celular/tablet -->
+      <div class="budget-mobile-steps no-print" role="tablist" aria-label="Pasos de Mi Presupuesto">
+        <button type="button" class="bm-step-btn active" data-bstep="datos">1. Mis Datos</button>
+        <button type="button" class="bm-step-btn" data-bstep="diagnostico">2. Diagnóstico</button>
+        <button type="button" class="bm-step-btn" data-bstep="historico">3. Histórico</button>
+      </div>
+
       <div class="grid-2col">
         <!-- Panel Izquierdo: 2 pasos simples -->
-        <div class="card">
+        <div class="card budget-pane budget-pane-datos">
           <div class="card-header">
             <div class="card-title"><span class="budget-step-badge">1</span> Tu Ingreso Mensual</div>
             <span class="badge badge-emerald">En Pesos (COP)</span>
@@ -126,22 +149,25 @@
             </div>
           </div>
 
-          <div class="grid-2-equal" style="gap:10px; margin-bottom:14px;">
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="bRemInput">Remesas que recibes / mes</label>
-              <div class="input-wrap">
-                <span class="input-prefix">$</span>
-                <input id="bRemInput" type="number" min="0" step="50000" value="0" class="input-field with-prefix" />
+          <details class="budget-optional-box">
+            <summary>¿Recibes remesas o tienes CDT? (Opcional)</summary>
+            <div class="grid-2-equal" style="gap:10px; margin-top:10px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="bRemInput">Remesas que recibes / mes</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="bRemInput" type="number" min="0" step="50000" value="0" class="input-field with-prefix" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="bCdtInput">Intereses CDT / año</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="bCdtInput" type="number" min="0" step="100000" value="0" class="input-field with-prefix" />
+                </div>
               </div>
             </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="bCdtInput">Intereses CDT / año</label>
-              <div class="input-wrap">
-                <span class="input-prefix">$</span>
-                <input id="bCdtInput" type="number" min="0" step="100000" value="0" class="input-field with-prefix" />
-              </div>
-            </div>
-          </div>
+          </details>
 
           <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
 
@@ -235,10 +261,14 @@
               </div>
             </div>
           </div>
+
+          <button type="button" class="budget-cta-btn bm-next-btn no-print" data-bstep="diagnostico">
+            Ver mi diagnóstico, impuestos y plan de acción →
+          </button>
         </div>
 
         <!-- Panel Derecho: Resultado claro de alzas, bajas y saldo libre -->
-        <div>
+        <div class="budget-pane budget-pane-diagnostico">
           <div id="bVerdictBox" class="budget-verdict">
             <div class="budget-verdict-top">
               <div>
@@ -326,11 +356,16 @@
             <div id="bHealthMetrics" class="helper-bar" style="margin-top:0;"></div>
             <ul id="bAdviceList" class="advice-list"></ul>
           </div>
+
+          <div class="budget-step-footer no-print">
+            <button type="button" class="pill-btn bm-next-btn" data-bstep="datos">← Ajustar mis datos</button>
+            <button type="button" class="budget-cta-btn bm-next-btn" data-bstep="historico" style="margin-top:0; flex:1;">Ver / Guardar en mi Histórico →</button>
+          </div>
         </div>
       </div>
 
       <!-- Histórico Mes a Mes del Presupuesto -->
-      <div class="card section-space">
+      <div class="card section-space budget-pane budget-pane-historico">
         <div class="card-header">
           <div>
             <div class="card-title">Histórico Mes a Mes de tu Presupuesto (Seguimiento de Subidas)</div>
