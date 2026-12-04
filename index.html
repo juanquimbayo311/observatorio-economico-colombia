@@ -357,6 +357,73 @@
             <ul id="bAdviceList" class="advice-list"></ul>
           </div>
 
+          <!-- Simulador de Salida de Deudas (Acelerador a Capital + Compra de Cartera) -->
+          <div class="card section-space">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Simulador de Salida de Deudas (Abono a Capital)</div>
+                <div id="dMacroRef" style="font-size:0.74rem; color:var(--text-light);">Referencia BanRep vigente: 12,25% E.A.</div>
+              </div>
+              <span id="dSaveBadge" class="badge badge-emerald">Ahorro en intereses</span>
+            </div>
+
+            <div class="quick-pills" style="margin-top:0; margin-bottom:12px;">
+              <button type="button" class="pill-btn d-preset active" data-dpreset="tc">Tarjeta ($4M · 26%)</button>
+              <button type="button" class="pill-btn d-preset" data-dpreset="consumo">Consumo ($12M · 21%)</button>
+              <button type="button" class="pill-btn d-preset" data-dpreset="vehiculo">Libre Inv. ($25M · 18%)</button>
+              <button type="button" id="dUseLibreBtn" class="pill-btn">Usar 50% de mi saldo libre</button>
+            </div>
+
+            <div class="grid-2-equal" style="gap:10px; margin-bottom:10px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="dSaldoInput">Saldo actual de la deuda</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="dSaldoInput" type="number" min="0" step="100000" value="4000000" class="input-field with-prefix d-input" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="dTasaInput">Tasa de interés (% E.A.)</label>
+                <div class="input-wrap">
+                  <input id="dTasaInput" type="number" min="0" max="80" step="0.5" value="26" class="input-field d-input" />
+                  <span class="input-suffix">% E.A.</span>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="dCuotaInput">Cuota mensual actual</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="dCuotaInput" type="number" min="0" step="20000" value="220000" class="input-field with-prefix d-input" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="dExtraInput">Abono extra mensual a capital</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">$</span>
+                  <input id="dExtraInput" type="number" min="0" step="20000" value="100000" class="input-field with-prefix d-input" />
+                </div>
+              </div>
+            </div>
+
+            <div id="dWarnBox" class="radar-error-box" style="display:none; margin-top:8px; margin-bottom:10px;"></div>
+
+            <div class="kpi-grid-2" style="margin-top:10px; margin-bottom:10px;">
+              <div class="kpi-card accent-emerald" style="padding:11px 12px;">
+                <div class="kpi-label"><span>Tiempo para salir</span><span id="dMesesAhorro" class="badge badge-emerald">—</span></div>
+                <div id="dMesesVal" class="kpi-value" style="font-size:1.2rem;">—</div>
+                <div id="dMesesSub" class="kpi-sub">Sin abono extra: —</div>
+              </div>
+              <div class="kpi-card accent-amber" style="padding:11px 12px;">
+                <div class="kpi-label"><span>Ahorro en intereses</span><span class="badge badge-amber">A tu favor</span></div>
+                <div id="dIntAhorro" class="kpi-value text-emerald" style="font-size:1.2rem;">$0</div>
+                <div id="dIntSub" class="kpi-sub">Intereses totales: $0</div>
+              </div>
+            </div>
+
+            <div class="bar-chart" id="dBarsWrap" style="margin-bottom:10px;"></div>
+            <div id="dCarteraTip" style="font-size:0.78rem; color:var(--navy); background:var(--blue-light); border:1px solid var(--blue-border); border-radius:8px; padding:9px 11px; line-height:1.45;"></div>
+          </div>
+
           <div class="budget-step-footer no-print">
             <button type="button" class="pill-btn bm-next-btn" data-bstep="datos">← Ajustar mis datos</button>
             <button type="button" class="budget-cta-btn bm-next-btn" data-bstep="historico" style="margin-top:0; flex:1;">Ver / Guardar en mi Histórico →</button>

@@ -1030,6 +1030,116 @@ document.addEventListener('DOMContentLoaded', function () {
       impuestos: Math.round(taxTotalMes),
       libre: Math.round(libreSel)
     };
+    renderDebtSimulator();
+  }
+
+  // Simulador de Salida de Deudas (tasa efectiva mensual exacta + compra de cartera)
+  var DEBT_PRESETS = {
+    tc: { saldo: 4000000, tasa: 26, cuota: 220000, extra: 100000 },
+    consumo: { saldo: 12000000, tasa: 21, cuota: 480000, extra: 150000 },
+    vehiculo: { saldo: 25000000, tasa: 18, cuota: 820000, extra: 250000 }
+  };
+
+  function simulateLoan(saldo, eaPct, cuotaMensual) {
+    if (saldo <= 0) return { ok: true, meses: 0, intereses: 0, minInt: 0 };
+    var tem = Math.pow(1 + (eaPct / 100), 1 / 12) - 1;
+    var primerInt = saldo * tem;
+    if (cuotaMensual <= primerInt + 1) {
+      return { ok: false, meses: Infinity, intereses: Infinity, minInt: primerInt };
+    }
+    var rem = saldo;
+    var meses = 0;
+    var totInt = 0;
+    while (rem > 1 && meses < 600) {
+      var intMes = rem * tem;
+      var pago = Math.min(cuotaMensual, rem + intMes);
+      var abono = pago - intMes;
+      rem -= abono;
+      totInt += intMes;
+      meses++;
+    }
+    return { ok: true, meses: meses, intereses: totInt, minInt: primerInt };
+  }
+
+  function renderDebtSimulator() {
+    var saldoEl = document.getElementById('dSaldoInput');
+    if (!saldoEl) return;
+    var saldo = safeNum(saldoEl.value);
+    var tasa = Math.min(80, safeNum(document.getElementById('dTasaInput').value));
+    var cuota = safeNum(document.getElementById('dCuotaInput').value);
+    var extra = safeNum(document.getElementById('dExtraInput').value);
+
+    var rMacro = (state.radarData && state.radarData.indicadores_macro) ? state.radarData.indicadores_macro : {};
+    var tpmVal = (rMacro.tasa_banrep && rMacro.tasa_banrep.valor) ? rMacro.tasa_banrep.valor : 12.25;
+    var macroRefEl = document.getElementById('dMacroRef');
+    if (macroRefEl) {
+      macroRefEl.textContent = 'Referencia BanRep vigente: ' + fmtDec(tpmVal, 2) + '% E.A. · Tasa efectiva mensual de tu deuda: ' + fmtDec((Math.pow(1 + tasa / 100, 1 / 12) - 1) * 100, 2) + '%';
+    }
+
+    var base = simulateLoan(saldo, tasa, cuota);
+    var accel = simulateLoan(saldo, tasa, cuota + extra);
+
+    var warnBox = document.getElementById('dWarnBox');
+    var mesesVal = document.getElementById('dMesesVal');
+    var mesesSub = document.getElementById('dMesesSub');
+    var mesesAhorro = document.getElementById('dMesesAhorro');
+    var intAhorro = document.getElementById('dIntAhorro');
+    var intSub = document.getElementById('dIntSub');
+    var saveBadge = document.getElementById('dSaveBadge');
+    var barsWrap = document.getElementById('dBarsWrap');
+    var carteraTip = document.getElementById('dCarteraTip');
+
+    if (!accel.ok) {
+      warnBox.style.display = 'block';
+      warnBox.innerHTML = '<strong>Alerta: cuota insuficiente.</strong> Solo los intereses del primer mes son <strong>' + fmtCOP(accel.minInt) + '</strong>. Con tu pago actual (' + fmtCOP(cuota + extra) + '), la deuda nunca baja y crece cada mes. Debes subir la cuota por encima de ' + fmtCOP(accel.minInt + 20000) + '.';
+      mesesVal.textContent = 'No baja';
+      mesesSub.textContent = 'Interés mensual: ' + fmtCOP(accel.minInt);
+      mesesAhorro.textContent = 'Riesgo alto';
+      mesesAhorro.className = 'badge badge-red';
+      intAhorro.textContent = '$0';
+      intSub.textContent = 'Aumenta la cuota para simular';
+      barsWrap.innerHTML = '';
+      carteraTip.textContent = 'Prioridad inmediata: renegocia tasa o consolida la deuda para que tu cuota mensual supere los intereses.';
+      return;
+    }
+
+    warnBox.style.display = 'none';
+    var anosAcc = accel.meses >= 12 ? (' (' + fmtDec(accel.meses / 12, 1) + ' años)') : '';
+    mesesVal.textContent = accel.meses + ' meses' + anosAcc;
+
+    if (!base.ok) {
+      mesesSub.textContent = 'Sin abono extra tu deuda crecía cada mes';
+      mesesAhorro.textContent = '¡Sales de deuda!';
+      mesesAhorro.className = 'badge badge-emerald';
+      intAhorro.textContent = 'Enorme';
+      intSub.textContent = 'Intereses con abono extra: ' + fmtCOP(accel.intereses);
+      saveBadge.textContent = 'Plan viable';
+      barsWrap.innerHTML = '';
+    } else {
+      var diffMeses = Math.max(0, base.meses - accel.meses);
+      var diffInt = Math.max(0, base.intereses - accel.intereses);
+      mesesSub.textContent = 'Sin abono extra: ' + base.meses + ' meses';
+      mesesAhorro.textContent = diffMeses > 0 ? ('-' + diffMeses + ' meses') : 'Igual plazo';
+      mesesAhorro.className = 'badge ' + (diffMeses > 0 ? 'badge-emerald' : 'badge-navy');
+      intAhorro.textContent = fmtCOP(diffInt);
+      intSub.textContent = 'Pagas ' + fmtCOP(accel.intereses) + ' en intereses (vs. ' + fmtCOP(base.intereses) + ')';
+      saveBadge.textContent = diffInt > 0 ? ('Ahorras ' + fmtCOP(diffInt)) : 'Agrega un abono extra';
+
+      var mxInt = Math.max(base.intereses, accel.intereses, 1);
+      barsWrap.innerHTML =
+        '<div><div class="bar-row-head"><span>Intereses pagando solo tu cuota actual</span><strong>' + fmtCOP(base.intereses) + '</strong></div><div class="bar-track"><div class="bar-fill amber" style="width:' + Math.round((base.intereses / mxInt) * 100) + '%"></div></div></div>' +
+        '<div><div class="bar-row-head"><span>Intereses con abono extra de ' + fmtCOP(extra) + '/mes</span><strong class="text-emerald">' + fmtCOP(accel.intereses) + '</strong></div><div class="bar-track"><div class="bar-fill emerald" style="width:' + Math.round((accel.intereses / mxInt) * 100) + '%"></div></div></div>';
+    }
+
+    // Simulación de Compra de Cartera si la tasa está cara frente a BanRep
+    if (tasa > tpmVal + 5 && saldo > 0) {
+      var tasaNueva = Math.max(tpmVal + 3, tasa - 5);
+      var simCart = simulateLoan(saldo, tasaNueva, cuota + extra);
+      var ahorroCart = (simCart.ok && accel.ok) ? Math.max(0, accel.intereses - simCart.intereses) : 0;
+      carteraTip.innerHTML = '<strong>Oportunidad de Compra de Cartera:</strong> tu tasa (' + fmtDec(tasa, 1) + '% E.A.) está ' + fmtDec(tasa - tpmVal, 1) + ' puntos por encima de la tasa BanRep (' + fmtDec(tpmVal, 2) + '%). Si negocias bajarla a <strong>' + fmtDec(tasaNueva, 1) + '% E.A.</strong>, te ahorrarías <strong>' + fmtCOP(ahorroCart) + ' adicionales</strong> en intereses.';
+    } else {
+      carteraTip.innerHTML = '<strong>Buena tasa relativa:</strong> tu tasa (' + fmtDec(tasa, 1) + '% E.A.) está cerca de la referencia del Banco de la República (' + fmtDec(tpmVal, 2) + '%). Tu mejor palanca ahora es mantener abonos constantes a capital.';
+    }
   }
 
   function updateAll() {
@@ -1162,6 +1272,32 @@ document.addEventListener('DOMContentLoaded', function () {
   ['bRemInput', 'bCdtInput', 'bGastoDeudas', 'bGastoVivienda', 'bGastoMercado', 'bGastoGas', 'bGastoExt', 'bGastoOcio', 'bGastoOtros'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', renderPresupuesto);
   });
+
+  // Eventos del Simulador de Salida de Deudas
+  document.querySelectorAll('.d-input').forEach(function (el) {
+    el.addEventListener('input', renderDebtSimulator);
+  });
+  document.querySelectorAll('.d-preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = DEBT_PRESETS[this.getAttribute('data-dpreset')];
+      if (!p) return;
+      document.querySelectorAll('.d-preset').forEach(function (x) { x.classList.remove('active'); });
+      this.classList.add('active');
+      document.getElementById('dSaldoInput').value = p.saldo;
+      document.getElementById('dTasaInput').value = p.tasa;
+      document.getElementById('dCuotaInput').value = p.cuota;
+      document.getElementById('dExtraInput').value = p.extra;
+      renderDebtSimulator();
+    });
+  });
+  var dUseLibreBtn = document.getElementById('dUseLibreBtn');
+  if (dUseLibreBtn) {
+    dUseLibreBtn.addEventListener('click', function () {
+      var libre = lastBudgetSnapshot ? Math.max(0, lastBudgetSnapshot.libre) : 0;
+      document.getElementById('dExtraInput').value = Math.round((libre * 0.5) / 10000) * 10000;
+      renderDebtSimulator();
+    });
+  }
 
   // Eventos del Histórico Mes a Mes
   var bHistSaveBtn = document.getElementById('bHistSaveBtn');
