@@ -226,6 +226,12 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
+    .kpi-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
     .kpi-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -241,9 +247,95 @@
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
       box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-card.accent-emerald { border-top-color: var(--emerald); }
+    .kpi-card.accent-navy { border-top-color: var(--navy); }
+    .kpi-card.accent-amber { border-top-color: var(--amber); }
+    .kpi-card.accent-blue { border-top-color: var(--blue); }
+
+    /* Chips de cifras clave en el encabezado */
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: #e2e8f0;
+    }
+    .meta-chip strong { color: #ffffff; font-weight: 800; }
+    .meta-chip.live strong { color: #5eead4; }
+
+    /* Punto pulsante en pestaña Radar en vivo */
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55);
+      animation: livePulse 2s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+    }
+
+    /* Barra de inicio rápido (UX guiada) */
+    .quick-start-bar {
+      background: linear-gradient(135deg, #ffffff 0%, var(--emerald-light) 100%);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .quick-start-bar.hidden { display: none; }
+    .quick-start-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .qs-btn {
+      border: 1px solid var(--emerald-border);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .qs-btn:hover { background: var(--emerald); color: #ffffff; border-color: var(--emerald); }
+    .qs-dismiss {
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .qs-dismiss:hover { background: rgba(15, 41, 66, 0.08); color: var(--navy); }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 2px;
     }
     .kpi-label {
       font-size: 0.72rem;
@@ -762,6 +854,7 @@
     @media (max-width: 1080px) {
       .profiles-grid { grid-template-columns: repeat(3, 1fr); }
       .grid-2col, .guide-content.open { grid-template-columns: 1fr; }
+      .kpi-grid-5 { grid-template-columns: repeat(3, 1fr); }
       .kpi-grid-4, .timeline-grid, .comp-cols { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -920,7 +1013,7 @@
 
     @media (max-width: 680px) {
       .profiles-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-      .kpi-grid-4, .kpi-grid-2 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-grid-5, .kpi-grid-4, .kpi-grid-2 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .kpi-card { padding: 11px 12px; }
       .kpi-value { font-size: 1.12rem; }
       .kpi-label { font-size: 0.66rem; }
@@ -944,7 +1037,7 @@
     }
 
     @media (max-width: 380px) {
-      .kpi-grid-4, .kpi-grid-2, .profiles-grid, .sheet-grid { grid-template-columns: 1fr; }
+      .kpi-grid-5, .kpi-grid-4, .kpi-grid-2, .profiles-grid, .sheet-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -972,20 +1065,18 @@
           <span>Observatorio Ciudadano: Ley de Rescate Económico</span>
         </div>
         <div class="brand-sub">
-          <span>PL 477/2026C · 328/2026S</span>
-          <span>|</span>
-          <span>UVT 2026: <strong style="color:#fff;">$52.374</strong></span>
-          <span>|</span>
-          <span>SMLMV 2026: <strong style="color:#fff;">$1.750.905</strong></span>
-          <span id="headerTrmWrap" style="display:none;">| TRM hoy: <strong id="headerTrmVal" style="color:#5eead4;"></strong></span>
+          <span class="meta-chip">PL 477/2026C · 328/2026S</span>
+          <span class="meta-chip">Salario Mínimo: <strong id="headerSmlmvVal">$1.750.905</strong></span>
+          <span class="meta-chip">UVT 2026: <strong>$52.374</strong></span>
+          <span id="headerTrmWrap" class="meta-chip live" style="display:none;">TRM hoy: <strong id="headerTrmVal"></strong></span>
         </div>
       </div>
 
       <div class="version-bar" role="group" aria-label="Selector de versión legislativa">
-        <button type="button" class="version-btn" data-version="vigente">Norma Vigente (Ley 2277)</button>
-        <button type="button" class="version-btn" data-version="radicado">Radicado (29 Oct)</button>
-        <button type="button" class="version-btn" data-version="ponencia">Ponencia (2 Dic)</button>
-        <button type="button" class="version-btn active" data-version="debate1">Aprobado 1er Debate (4 Dic)</button>
+        <button type="button" class="version-btn" data-version="vigente">Vigente (Ley 2277)</button>
+        <button type="button" class="version-btn" data-version="radicado">Radicado</button>
+        <button type="button" class="version-btn" data-version="ponencia">Ponencia</button>
+        <button type="button" class="version-btn active" data-version="debate1">1er Debate (Actual)</button>
       </div>
     </div>
 
@@ -998,15 +1089,15 @@
 
     <nav class="tabs-nav" aria-label="Navegación de 9 módulos">
       <div class="tabs-inner">
-        <button type="button" class="tab-btn active" data-tab="personas">1. Simulador Personas (Hoy)</button>
-        <button type="button" class="tab-btn" data-tab="vida2030">2. Mi Vida Fiscal 2027–2030</button>
-        <button type="button" class="tab-btn" data-tab="facturas">3. Mis Facturas y Compras</button>
-        <button type="button" class="tab-btn" data-tab="macro">4. Déficit Fiscal y Macro 2024–2037</button>
-        <button type="button" class="tab-btn" data-tab="empresas">5. Simulador Empresas (SMLMV)</button>
-        <button type="button" class="tab-btn" data-tab="comparador">6. Comparador Legislativo</button>
-        <button type="button" class="tab-btn" data-tab="laboratorio">7. Laboratorio Sociopolítico</button>
-        <button type="button" class="tab-btn" data-tab="glosario">8. Glosario Ciudadano</button>
-        <button type="button" class="tab-btn" data-tab="radar">9. Radar Diario (En vivo)</button>
+        <button type="button" class="tab-btn active" data-tab="personas">Personas</button>
+        <button type="button" class="tab-btn" data-tab="vida2030">2027–2030</button>
+        <button type="button" class="tab-btn" data-tab="facturas">Facturas</button>
+        <button type="button" class="tab-btn" data-tab="macro">Macro y Deuda</button>
+        <button type="button" class="tab-btn" data-tab="empresas">Empresas</button>
+        <button type="button" class="tab-btn" data-tab="comparador">Comparador</button>
+        <button type="button" class="tab-btn" data-tab="laboratorio">Laboratorio</button>
+        <button type="button" class="tab-btn" data-tab="glosario">Glosario</button>
+        <button type="button" class="tab-btn" data-tab="radar"><span class="live-dot" aria-hidden="true"></span>Radar en vivo</button>
       </div>
     </nav>
   </header>
@@ -1015,6 +1106,18 @@
     <div class="print-header">
       <h2>Diagnóstico Fiscal Personal · Observatorio Ciudadano</h2>
       <p style="font-size:0.84rem;">Ley de Rescate Económico (PL 477/2026C - 328/2026S) · Proyección 2027–2030</p>
+    </div>
+
+    <div id="quickStartBar" class="quick-start-bar no-print">
+      <div style="font-size:0.82rem; color:var(--navy);">
+        <strong>¿Qué quieres consultar hoy?</strong> <span style="color:var(--text-muted);">Elige un acceso rápido:</span>
+      </div>
+      <div class="quick-start-actions">
+        <button type="button" class="qs-btn" data-jump="personas">Calcular mi renta</button>
+        <button type="button" class="qs-btn" data-jump="vida2030">Mi bolsillo 2027–2030</button>
+        <button type="button" class="qs-btn" data-jump="radar">TRM, Salario Mínimo y prensa hoy</button>
+        <button type="button" id="qsDismissBtn" class="qs-dismiss" aria-label="Ocultar barra de accesos rápidos" title="Ocultar">×</button>
+      </div>
     </div>
 
     <!-- ===================================================================== -->
@@ -1712,26 +1815,31 @@
 
       <div id="radarErrorBox" class="radar-error-box" style="display:none;"></div>
 
-      <div class="kpi-grid-4">
-        <div class="kpi-card">
-          <div class="kpi-label"><span>TRM Oficial (COP/USD)</span><span id="rTrmVar" class="badge badge-emerald">—</span></div>
+      <div class="kpi-grid-5">
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-label"><span>TRM Oficial</span><span id="rTrmVar" class="badge badge-emerald">—</span></div>
           <div id="rTrmVal" class="kpi-value">—</div>
           <div id="rTrmSub" class="kpi-sub">Superfinanciera / Datos Abiertos</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Inflación Anual (IPC)</span><span class="badge badge-amber">DANE</span></div>
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label"><span>Salario Mínimo</span><span class="badge badge-navy">SMLMV 2026</span></div>
+          <div id="rSmlmvVal" class="kpi-value">$1.750.905</div>
+          <div id="rSmlmvSub" class="kpi-sub">Mensual vigente en Colombia</div>
+        </div>
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-label"><span>UVT Vigente</span><span class="badge badge-emerald">DIAN 2026</span></div>
+          <div id="rUvtVal" class="kpi-value">$52.374</div>
+          <div id="rUvtSub" class="kpi-sub">Unidad de Valor Tributario</div>
+        </div>
+        <div class="kpi-card accent-amber">
+          <div class="kpi-label"><span>Inflación (IPC)</span><span class="badge badge-amber">DANE</span></div>
           <div id="rIpcVal" class="kpi-value">—</div>
           <div id="rIpcSub" class="kpi-sub">Meta BanRep: 3,0%</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Tasa BanRep</span><span class="badge badge-navy">Política Monetaria</span></div>
+        <div class="kpi-card accent-navy">
+          <div class="kpi-label"><span>Tasa BanRep</span><span class="badge badge-navy">Monetaria</span></div>
           <div id="rBanrepVal" class="kpi-value">—</div>
           <div id="rBanrepSub" class="kpi-sub">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Parámetros Fiscales</span><span class="badge badge-emerald">Vigentes</span></div>
-          <div id="rUvtVal" class="kpi-value">—</div>
-          <div id="rSmlmvSub" class="kpi-sub">—</div>
         </div>
       </div>
 
@@ -2572,6 +2680,26 @@
         mobileSheetClose.addEventListener('click', function () { setMobileSheetOpen(false); });
       }
 
+      // Barra de inicio rápido (accesos directos UX)
+      var quickStartBar = document.getElementById('quickStartBar');
+      try {
+        if (quickStartBar && localStorage.getItem('obs_qs_hidden') === '1') {
+          quickStartBar.classList.add('hidden');
+        }
+      } catch (e) {}
+      document.querySelectorAll('.qs-btn[data-jump]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selectTab(this.getAttribute('data-jump'));
+        });
+      });
+      var qsDismissBtn = document.getElementById('qsDismissBtn');
+      if (qsDismissBtn && quickStartBar) {
+        qsDismissBtn.addEventListener('click', function () {
+          quickStartBar.classList.add('hidden');
+          try { localStorage.setItem('obs_qs_hidden', '1'); } catch (e) {}
+        });
+      }
+
       // Guía + Conversor
       document.getElementById('guideToggleBtn').addEventListener('click', function () {
         var open = document.getElementById('guideContent').classList.toggle('open');
@@ -2857,8 +2985,13 @@
         document.getElementById('rBanrepVal').textContent = banrep.valor != null ? formatRadarNumber(banrep.valor, 2) + '%' : '—';
         document.getElementById('rBanrepSub').textContent = 'Próxima reunión: ' + (banrep.proxima_reunion || '—');
 
-        document.getElementById('rUvtVal').textContent = macro.uvt_vigente ? '$' + formatRadarNumber(macro.uvt_vigente, 0) : '—';
-        document.getElementById('rSmlmvSub').textContent = 'UVT · SMLMV: ' + (macro.smlmv_vigente ? '$' + formatRadarNumber(macro.smlmv_vigente, 0) : '—');
+        document.getElementById('rUvtVal').textContent = macro.uvt_vigente ? '$' + formatRadarNumber(macro.uvt_vigente, 0) : '$52.374';
+        var smlmvFormatted = macro.smlmv_vigente ? '$' + formatRadarNumber(macro.smlmv_vigente, 0) : '$1.750.905';
+        var rSmlmvValEl = document.getElementById('rSmlmvVal');
+        if (rSmlmvValEl) rSmlmvValEl.textContent = smlmvFormatted;
+        var headerSmlmvEl = document.getElementById('headerSmlmvVal');
+        if (headerSmlmvEl) headerSmlmvEl.textContent = smlmvFormatted;
+        document.getElementById('rSmlmvSub').textContent = 'Mensual vigente · ' + (macro.smlmv_vigente && macro.uvt_vigente ? (macro.smlmv_vigente / macro.uvt_vigente).toFixed(1) + ' UVT' : 'Colombia 2026');
 
         var leg = data.estado_legislativo || {};
         document.getElementById('rEtapaActual').textContent = leg.etapa_actual || '—';
