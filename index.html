@@ -451,6 +451,42 @@
     }
     .budget-diff-list li:last-child { border-bottom: none; padding-bottom: 0; }
 
+    .budget-tax-hint {
+      font-size: 0.67rem;
+      color: var(--text-light);
+      margin-top: 1px;
+    }
+    .health-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .health-score-pill.good { background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .health-score-pill.warn { background: var(--amber-light); color: #92400e; border: 1px solid var(--amber-border); }
+    .health-score-pill.bad { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+    .advice-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .advice-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.79rem;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+    .advice-item.warn { border-left-color: var(--amber); background: var(--amber-light); }
+    .advice-item.danger { border-left-color: var(--red); background: var(--red-light); }
+
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--emerald);
       outline-offset: 2px;
@@ -1286,15 +1322,28 @@
           <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
 
           <div class="card-header" style="border-bottom:none; padding-bottom:4px; margin-bottom:10px;">
-            <div class="card-title"><span class="budget-step-badge">2</span> Tus Gastos del Mes</div>
-            <span class="badge badge-navy">Alzas y bajas en vivo</span>
+            <div class="card-title"><span class="budget-step-badge">2</span> Tus Gastos y Deudas del Mes</div>
+            <span class="badge badge-navy">Impuestos incluidos</span>
           </div>
 
           <div class="budget-expense-list">
             <div class="budget-expense-row">
               <div class="budget-expense-info">
+                <label class="budget-expense-name" for="bGastoDeudas">Cuotas de deudas (tarjetas, créditos, hipoteca)</label>
+                <span id="bTagDeudas" class="budget-tag ok">Nivel saludable</span>
+                <span id="bTaxDeudas" class="budget-tax-hint">4x1000 estimado en pagos: $0/mes</span>
+              </div>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="bGastoDeudas" type="number" min="0" step="50000" value="450000" class="input-field with-prefix b-gasto-input" />
+              </div>
+            </div>
+
+            <div class="budget-expense-row">
+              <div class="budget-expense-info">
                 <label class="budget-expense-name" for="bGastoVivienda">Arriendo / Vivienda y servicios</label>
                 <span id="bTagVivienda" class="budget-tag ok">Sin alza adicional</span>
+                <span id="bTaxVivienda" class="budget-tax-hint">Impuestos indirectos est.: $0/mes</span>
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
@@ -1306,6 +1355,7 @@
               <div class="budget-expense-info">
                 <label class="budget-expense-name" for="bGastoMercado">Mercado y canasta básica</label>
                 <span id="bTagMercado" class="budget-tag ok">Salvada · Sin IVA nuevo</span>
+                <span id="bTaxMercado" class="budget-tax-hint">IVA implícito productos gravados (~4%): $0/mes</span>
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
@@ -1317,6 +1367,7 @@
               <div class="budget-expense-info">
                 <label class="budget-expense-name" for="bGastoGas">Gasolina y transporte</label>
                 <span id="bTagGas" class="budget-tag warn">Sube en reforma</span>
+                <span id="bTaxGas" class="budget-tax-hint">Impuestos en combustible (~25%): $0/mes</span>
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
@@ -1328,6 +1379,7 @@
               <div class="budget-expense-info">
                 <label class="budget-expense-name" for="bGastoExt">Compras exterior &lt;US$200 (Temu/Amazon)</label>
                 <span id="bTagExt" class="budget-tag up">Sube +19% IVA</span>
+                <span id="bTaxExt" class="budget-tax-hint">IVA al Estado: $0/mes</span>
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
@@ -1337,8 +1389,9 @@
 
             <div class="budget-expense-row">
               <div class="budget-expense-info">
-                <label class="budget-expense-name" for="bGastoOcio">Eventos, conciertos y ocio (&gt;4 UVT)</label>
+                <label class="budget-expense-name" for="bGastoOcio">Eventos, restaurantes y ocio</label>
                 <span id="bTagOcio" class="budget-tag up">Sube +19% IVA</span>
+                <span id="bTaxOcio" class="budget-tax-hint">IVA / Impoconsumo al Estado: $0/mes</span>
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
@@ -1348,8 +1401,9 @@
 
             <div class="budget-expense-row">
               <div class="budget-expense-info">
-                <label class="budget-expense-name" for="bGastoOtros">Otros gastos (ropa, salud, educación)</label>
+                <label class="budget-expense-name" for="bGastoOtros">Otros gastos (ropa, aseo, tecnología)</label>
                 <span id="bTagOtros" class="budget-tag ok">Sin cambio directo</span>
+                <span id="bTaxOtros" class="budget-tax-hint">IVA incluido (~16%): $0/mes</span>
               </div>
               <div class="input-wrap">
                 <span class="input-prefix">$</span>
@@ -1417,6 +1471,71 @@
               <ul id="bAliviosList" class="budget-diff-list"></ul>
             </div>
           </div>
+
+          <!-- Transparencia Tributaria: Directos vs Indirectos -->
+          <div class="card section-space">
+            <div class="card-header">
+              <div class="card-title">Tu Aporte Diario y Mensual al Estado (Impuestos Directos vs. Indirectos)</div>
+              <span id="bTaxDaysBadge" class="badge badge-amber">0 días de trabajo/mes</span>
+            </div>
+            <div class="kpi-grid-2" style="margin-bottom:10px;">
+              <div style="background:var(--bg); border:1px solid var(--border); border-radius:9px; padding:10px 12px;">
+                <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-light);">Impuestos Directos / mes</div>
+                <div id="bTaxDirectosVal" style="font-size:1.18rem; font-weight:800; color:var(--navy); margin-top:3px;">$0</div>
+                <div style="font-size:0.71rem; color:var(--text-muted);">Renta mensualizada + Remesas</div>
+              </div>
+              <div style="background:var(--amber-light); border:1px solid var(--amber-border); border-radius:9px; padding:10px 12px;">
+                <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:#92400e;">Impuestos Indirectos / mes</div>
+                <div id="bTaxIndirectosVal" style="font-size:1.18rem; font-weight:800; color:#92400e; margin-top:3px;">$0</div>
+                <div style="font-size:0.71rem; color:#92400e;">IVA compras/canasta + gasolina + 4x1000</div>
+              </div>
+            </div>
+            <div id="bTaxSummaryLine" style="font-size:0.79rem; color:var(--navy); background:var(--emerald-light); border:1px solid var(--emerald-border); border-radius:8px; padding:9px 11px; line-height:1.45;"></div>
+          </div>
+
+          <!-- Diagnóstico de Salud Financiera y Acciones Macro + Políticas -->
+          <div class="card section-space">
+            <div class="card-header">
+              <div class="card-title">Salud Financiera y Plan de Acción (Contexto Macro + Reforma)</div>
+              <span id="bHealthPill" class="health-score-pill good">Puntaje: 80/100</span>
+            </div>
+            <div id="bHealthMetrics" class="helper-bar" style="margin-top:0;"></div>
+            <ul id="bAdviceList" class="advice-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Histórico Mes a Mes del Presupuesto -->
+      <div class="card section-space">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Histórico Mes a Mes de tu Presupuesto (Seguimiento de Subidas)</div>
+            <div style="font-size:0.76rem; color:var(--text-light);">Guarda tu presupuesto cada mes para ver cómo suben o bajan tus gastos, deudas e impuestos en tu propio dispositivo.</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <input id="bHistMonth" type="month" value="2026-12" class="input-field" style="width:auto; min-height:36px; padding:5px 9px; font-size:0.8rem;" aria-label="Mes a guardar" />
+            <button type="button" id="bHistSaveBtn" class="pill-btn active">Guardar mes</button>
+            <button type="button" id="bHistSampleBtn" class="pill-btn">Ejemplo 4 meses</button>
+            <button type="button" id="bHistCsvBtn" class="pill-btn">Exportar CSV</button>
+            <button type="button" id="bHistClearBtn" class="pill-btn">Limpiar</button>
+          </div>
+        </div>
+        <div id="bHistTrendAlert" style="display:none; margin-bottom:10px; padding:9px 12px; border-radius:8px; font-size:0.79rem;"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th class="text-right">Ingreso Neto</th>
+                <th class="text-right">Gastos + Deudas</th>
+                <th class="text-right">Impuestos al Estado</th>
+                <th class="text-right">Saldo Libre</th>
+                <th class="text-right">Cambio vs. Mes Anterior</th>
+                <th class="text-center">Quitar</th>
+              </tr>
+            </thead>
+            <tbody id="bHistBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -2996,11 +3115,22 @@
          9. EVENTOS GLOBALES Y PRESUPUESTO MENSUAL INTUITIVO
          ===================================================================== */
       var BUDGET_PRESETS = {
-        minimo: { sal: 1750905, vinc: 'asalariado', rem: 0, cdt: 0, viv: 650000, mer: 450000, gas: 120000, ext: 50000, ocio: 50000, otros: 200000 },
-        profesional: { sal: 4000000, vinc: 'asalariado', rem: 0, cdt: 0, viv: 1200000, mer: 750000, gas: 250000, ext: 150000, ocio: 150000, otros: 400000 },
-        media: { sal: 7000000, vinc: 'asalariado', rem: 0, cdt: 1200000, viv: 2000000, mer: 1100000, gas: 400000, ext: 250000, ocio: 300000, otros: 800000 },
-        indep: { sal: 10000000, vinc: 'independiente', rem: 300000, cdt: 2000000, viv: 2600000, mer: 1300000, gas: 500000, ext: 300000, ocio: 400000, otros: 1100000 }
+        minimo: { sal: 1750905, vinc: 'asalariado', rem: 0, cdt: 0, deudas: 150000, viv: 600000, mer: 450000, gas: 120000, ext: 40000, ocio: 40000, otros: 150000 },
+        profesional: { sal: 4000000, vinc: 'asalariado', rem: 0, cdt: 0, deudas: 450000, viv: 1200000, mer: 750000, gas: 250000, ext: 150000, ocio: 150000, otros: 400000 },
+        media: { sal: 7000000, vinc: 'asalariado', rem: 0, cdt: 1200000, deudas: 1100000, viv: 1900000, mer: 1100000, gas: 400000, ext: 250000, ocio: 300000, otros: 700000 },
+        indep: { sal: 10000000, vinc: 'independiente', rem: 300000, cdt: 2000000, deudas: 1600000, viv: 2400000, mer: 1300000, gas: 500000, ext: 300000, ocio: 400000, otros: 1000000 }
       };
+
+      var budgetHistory = [];
+      try {
+        var rawHist = localStorage.getItem('obs_presupuesto_hist_v1');
+        if (rawHist) budgetHistory = JSON.parse(rawHist) || [];
+      } catch (e) { budgetHistory = []; }
+      var lastBudgetSnapshot = null;
+
+      function saveBudgetHistory() {
+        try { localStorage.setItem('obs_presupuesto_hist_v1', JSON.stringify(budgetHistory)); } catch (e) {}
+      }
 
       function getBudgetValues() {
         return {
@@ -3008,6 +3138,7 @@
           vinc: state.bVinc,
           rem: safeNum(document.getElementById('bRemInput').value),
           cdt: safeNum(document.getElementById('bCdtInput').value),
+          deudas: safeNum(document.getElementById('bGastoDeudas').value),
           viv: safeNum(document.getElementById('bGastoVivienda').value),
           mer: safeNum(document.getElementById('bGastoMercado').value),
           gas: safeNum(document.getElementById('bGastoGas').value),
@@ -3030,12 +3161,67 @@
         });
         document.getElementById('bRemInput').value = Math.round(safeNum(v.rem));
         document.getElementById('bCdtInput').value = Math.round(safeNum(v.cdt));
+        document.getElementById('bGastoDeudas').value = Math.round(safeNum(v.deudas));
         document.getElementById('bGastoVivienda').value = Math.round(safeNum(v.viv));
         document.getElementById('bGastoMercado').value = Math.round(safeNum(v.mer));
         document.getElementById('bGastoGas').value = Math.round(safeNum(v.gas));
         document.getElementById('bGastoExt').value = Math.round(safeNum(v.ext));
         document.getElementById('bGastoOcio').value = Math.round(safeNum(v.ocio));
         document.getElementById('bGastoOtros').value = Math.round(safeNum(v.otros));
+      }
+
+      function renderBudgetHistory() {
+        var body = document.getElementById('bHistBody');
+        var alertEl = document.getElementById('bHistTrendAlert');
+        if (!body) return;
+        budgetHistory.sort(function (a, b) { return String(a.mes).localeCompare(String(b.mes)); });
+
+        if (!budgetHistory.length) {
+          if (alertEl) alertEl.style.display = 'none';
+          body.innerHTML = '<tr><td colspan="7" class="text-center text-muted" style="padding:14px;">Aún no has guardado meses. Elige un mes arriba y haz clic en <strong>Guardar mes</strong> (o prueba <strong>Ejemplo 4 meses</strong>) para seguir cómo evolucionan tus gastos e impuestos.</td></tr>';
+          return;
+        }
+
+        if (alertEl && budgetHistory.length >= 2) {
+          var prev = budgetHistory[budgetHistory.length - 2];
+          var curr = budgetHistory[budgetHistory.length - 1];
+          var dGasto = curr.gastos - prev.gastos;
+          var dTax = curr.impuestos - prev.impuestos;
+          alertEl.style.display = 'block';
+          if (dGasto > 5000 || dTax > 3000) {
+            alertEl.style.background = 'var(--amber-light)';
+            alertEl.style.border = '1px solid var(--amber-border)';
+            alertEl.style.color = '#92400e';
+            alertEl.innerHTML = '<strong>Tendencia detectada (' + prev.mes + ' → ' + curr.mes + '):</strong> tus gastos y deudas cambiaron <strong>' + (dGasto >= 0 ? '+' : '') + fmtCOP(dGasto) + '</strong> y tus impuestos al Estado <strong>' + (dTax >= 0 ? '+' : '') + fmtCOP(dTax) + '</strong>. Revisa el plan de acción arriba para compensar esta subida.';
+          } else {
+            alertEl.style.background = 'var(--emerald-light)';
+            alertEl.style.border = '1px solid var(--emerald-border)';
+            alertEl.style.color = 'var(--emerald-dark)';
+            alertEl.innerHTML = '<strong>Buena tendencia (' + prev.mes + ' → ' + curr.mes + '):</strong> lograste controlar tus gastos (' + (dGasto >= 0 ? '+' : '') + fmtCOP(dGasto) + ') y mantener estable tu presupuesto mensual.';
+          }
+        } else if (alertEl) {
+          alertEl.style.display = 'none';
+        }
+
+        body.innerHTML = budgetHistory.map(function (row, idx) {
+          var prev = idx > 0 ? budgetHistory[idx - 1] : null;
+          var diffHtml = '<span class="text-muted">Mes base</span>';
+          if (prev) {
+            var dG = row.gastos - prev.gastos;
+            var cls = dG > 1000 ? 'text-red' : (dG < -1000 ? 'text-emerald' : 'text-muted');
+            var arrow = dG > 1000 ? '↑ ' : (dG < -1000 ? '↓ ' : '= ');
+            diffHtml = '<strong class="' + cls + '">' + arrow + (dG > 0 ? '+' : '') + fmtCOP(dG) + '</strong><div style="font-size:0.67rem; color:var(--text-light);">en gastos/deudas</div>';
+          }
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(row.mes) + '</strong></td>' +
+            '<td class="text-right font-mono">' + fmtCOP(row.neto) + '</td>' +
+            '<td class="text-right font-mono">' + fmtCOP(row.gastos) + '</td>' +
+            '<td class="text-right font-mono">' + fmtCOP(row.impuestos) + '</td>' +
+            '<td class="text-right font-mono ' + (row.libre < 0 ? 'text-red' : 'text-emerald') + '"><strong>' + fmtCOP(row.libre) + '</strong></td>' +
+            '<td class="text-right font-mono">' + diffHtml + '</td>' +
+            '<td class="text-center"><button type="button" class="pill-btn b-hist-del" data-i="' + idx + '" style="padding:3px 8px;">×</button></td>' +
+          '</tr>';
+        }).join('');
       }
 
       function renderPresupuesto() {
@@ -3085,9 +3271,54 @@
         tagOcio.className = isReforma ? 'budget-tag up' : 'budget-tag ok';
         tagOcio.textContent = isReforma ? 'Sube +19% IVA (>4 UVT)' : 'Tarifa actual';
 
-        var gastosBase = v.viv + v.mer + v.gas + v.ext + v.ocio + v.otros;
+        var gastosBase = v.deudas + v.viv + v.mer + v.gas + v.ext + v.ocio + v.otros;
         var alzaConsumoMes = alzaMer + alzaGas + alzaExt + alzaOcio;
         var gastosSel = gastosBase + alzaConsumoMes;
+
+        // Transparencia tributaria por rubro (Impuestos Indirectos diarios al Estado)
+        var taxDeudas = v.deudas * 0.004; // 4x1000 estimado en movimientos bancarios
+        var taxViv = v.viv * 0.015;       // Contribución / impuestos menores en servicios
+        var taxMer = (v.mer * 0.04) + alzaMer; // ~4% IVA promedio en cesta mixta (alimentos procesados/aseo)
+        var taxGas = (v.gas * 0.25) + alzaGas; // Impuesto nacional + sobretasa + IVA en combustibles
+        var taxExt = isReforma ? (v.ext * 0.19) : 0;
+        var taxOcio = (v.ocio * 0.08) + alzaOcio; // Impoconsumo 8% restaurantes + IVA reforma eventos
+        var taxOtros = v.otros * (0.16 / 1.16);   // IVA incluido promedio (~16%)
+        var taxGmf = (gastosBase - v.deudas) * 0.004;
+
+        document.getElementById('bTaxDeudas').textContent = '4x1000 est. en pagos: ' + fmtCOP(taxDeudas) + '/mes';
+        document.getElementById('bTaxVivienda').textContent = 'Impuestos indirectos est.: ' + fmtCOP(taxViv) + '/mes';
+        document.getElementById('bTaxMercado').textContent = 'IVA implícito canasta mixta: ' + fmtCOP(taxMer) + '/mes';
+        document.getElementById('bTaxGas').textContent = 'Impuestos en combustible: ' + fmtCOP(taxGas) + '/mes';
+        document.getElementById('bTaxExt').textContent = 'IVA al Estado: ' + fmtCOP(taxExt) + '/mes';
+        document.getElementById('bTaxOcio').textContent = 'IVA / Impoconsumo al Estado: ' + fmtCOP(taxOcio) + '/mes';
+        document.getElementById('bTaxOtros').textContent = 'IVA incluido estimado: ' + fmtCOP(taxOtros) + '/mes';
+
+        // Nivel de endeudamiento sobre ingreso neto
+        var deudaPct = netoSelMes > 0 ? (v.deudas / netoSelMes) * 100 : 0;
+        var tagDeudas = document.getElementById('bTagDeudas');
+        if (deudaPct > 35) {
+          tagDeudas.className = 'budget-tag up'; tagDeudas.textContent = fmtDec(deudaPct, 0) + '% de tu neto · Alto riesgo';
+        } else if (deudaPct > 25) {
+          tagDeudas.className = 'budget-tag warn'; tagDeudas.textContent = fmtDec(deudaPct, 0) + '% de tu neto · Precaución';
+        } else {
+          tagDeudas.className = 'budget-tag ok'; tagDeudas.textContent = fmtDec(deudaPct, 0) + '% de tu neto · Saludable';
+        }
+
+        // Totales de aporte al Estado: Directos vs Indirectos
+        var taxDirectosMes = (rSel.rentaCOP / 12) + (rSel.remTax / 12);
+        var taxIndirectosMes = taxDeudas + taxViv + taxMer + taxGas + taxExt + taxOcio + taxOtros + taxGmf;
+        var taxTotalMes = taxDirectosMes + taxIndirectosMes;
+        var segSocialMes = rSel.saludMes + (rSel.pensAnual / 12);
+        var ingTotalMes = Math.max(1, v.sal + v.rem + (v.cdt / 12));
+        var taxPctIng = (taxTotalMes / ingTotalMes) * 100;
+        var diasImpuestos = (taxTotalMes / ingTotalMes) * 30;
+
+        document.getElementById('bTaxDirectosVal').textContent = fmtCOP(taxDirectosMes);
+        document.getElementById('bTaxIndirectosVal').textContent = fmtCOP(taxIndirectosMes);
+        document.getElementById('bTaxDaysBadge').textContent = fmtDec(diasImpuestos, 1) + ' días de trabajo/mes';
+        document.getElementById('bTaxSummaryLine').innerHTML =
+          'En total aportas <strong>' + fmtCOP(taxTotalMes) + '/mes</strong> (<strong>' + fmtCOP(taxTotalMes * 12) + '/año</strong>, equivalente al <strong>' + fmtDec(taxPctIng, 1) + '%</strong> de tus ingresos) en impuestos directos e indirectos. ' +
+          '<span class="text-muted">Adicionalmente aportas ' + fmtCOP(segSocialMes) + '/mes en seguridad social obligatoria (salud y pensión).</span>';
 
         var libreVig = netoVigMes - gastosBase;
         var libreSel = netoSelMes - gastosSel;
@@ -3168,6 +3399,68 @@
         document.getElementById('bAliviosList').innerHTML = alivios.map(function (txt) {
           return '<li><span>' + txt + '</span><strong class="text-emerald">✓</strong></li>';
         }).join('');
+
+        // Diagnóstico de Salud Financiera y Plan de Acción (Macro + Político en vivo)
+        var ahorroPct = netoSelMes > 0 ? (libreSel / netoSelMes) * 100 : 0;
+        var score = 100;
+        if (libreSel < 0) score -= 45;
+        else if (ahorroPct < 10) score -= 22;
+        else if (ahorroPct < 20) score -= 10;
+        if (deudaPct > 40) score -= 35;
+        else if (deudaPct > 30) score -= 20;
+        else if (deudaPct > 20) score -= 8;
+        if (taxPctIng > 22) score -= 10;
+        score = Math.max(5, Math.min(100, Math.round(score)));
+
+        var hPill = document.getElementById('bHealthPill');
+        hPill.className = 'health-score-pill ' + (score >= 75 ? 'good' : (score >= 50 ? 'warn' : 'bad'));
+        hPill.textContent = 'Puntaje: ' + score + '/100 · ' + (score >= 75 ? 'Saludable' : (score >= 50 ? 'En vigilancia' : 'Zona de riesgo'));
+
+        document.getElementById('bHealthMetrics').innerHTML =
+          '<span>Ahorro: <strong>' + fmtDec(ahorroPct, 1) + '%</strong> (meta ≥20%)</span>' +
+          '<span>Deudas: <strong>' + fmtDec(deudaPct, 1) + '%</strong> (sano ≤30%)</span>' +
+          '<span>Impuestos: <strong>' + fmtDec(taxPctIng, 1) + '%</strong> de tu ingreso</span>';
+
+        // Leer indicadores macro reales del Radar Diario para contextualizar los consejos
+        var rMacro = (state.radarData && state.radarData.indicadores_macro) ? state.radarData.indicadores_macro : {};
+        var rSdmx = (state.radarData && state.radarData.indicadores_banrep_sdmx) ? state.radarData.indicadores_banrep_sdmx : {};
+        var tpmVal = (rMacro.tasa_banrep && rMacro.tasa_banrep.valor) ? rMacro.tasa_banrep.valor : 12.25;
+        var ipcVal = (rMacro.inflacion_anual_ipc && rMacro.inflacion_anual_ipc.valor) ? rMacro.inflacion_anual_ipc.valor : 6.24;
+        var dtfVal = (rSdmx.dtf && rSdmx.dtf.valor) ? rSdmx.dtf.valor : 10.7;
+        var trmVal = (rMacro.trm && rMacro.trm.valor) ? rMacro.trm.valor : 3517;
+
+        var advices = [];
+        if (libreSel < 0) {
+          advices.push({ cls: 'danger', txt: '<strong>Frena el déficit de ' + fmtCOP(Math.abs(libreSel)) + '/mes:</strong> hoy gastas más de lo que te entra neto. Recorta primero rubros no esenciales (compras exterior, ocio) o refinancia cuotas antes de usar tarjetas con tasa BanRep en ' + fmtDec(tpmVal, 2) + '%.' });
+        }
+        if (deudaPct > 30) {
+          advices.push({ cls: 'danger', txt: '<strong>Prioridad 1 — Bajar deudas (' + fmtDec(deudaPct, 0) + '% de tu neto):</strong> con la tasa de política monetaria del BanRep en <strong>' + fmtDec(tpmVal, 2) + '%</strong>, el crédito de consumo y las tarjetas son muy costosos. Evita diferir compras diarias a cuotas, usa el método avalancha (abona extra a la deuda de mayor tasa) y cotiza compra de cartera.' });
+        } else if (v.deudas > 0) {
+          advices.push({ cls: 'warn', txt: '<strong>Controla tus deudas (' + fmtDec(deudaPct, 0) + '% de tu neto):</strong> están en rango manejable, pero mientras la tasa BanRep siga en ' + fmtDec(tpmVal, 2) + '% conviene no adquirir nuevos créditos de consumo y abonar a capital si recibes prima.' });
+        }
+        if (isReforma && v.ext > 0) {
+          advices.push({ cls: 'warn', txt: '<strong>Optimiza compras en el exterior (TRM ' + fmtCOP(trmVal) + ' + IVA 19%):</strong> en este escenario pagarías ' + fmtCOP(alzaExt * 12) + '/año adicionales en IVA por pedidos &lt;US$200. Evalúa reemplazar parte por proveedores locales o reducir compras impulsivas.' });
+        }
+        if (libreSel > 150000) {
+          advices.push({ cls: '', txt: '<strong>Protege tu ahorro (' + fmtCOP(libreSel) + '/mes) contra la inflación (' + fmtDec(ipcVal, 2) + '%):</strong> no dejes ese excedente quieto en cuenta de ahorros al 0%. Con la DTF en <strong>' + fmtDec(dtfVal, 2) + '% E.A.</strong> y el beneficio del <strong>55,43% exento de CDT salvado en 1er Debate</strong>, un CDT o cuenta remunerada te genera rendimiento real positivo.' });
+        } else if (libreSel >= 0) {
+          advices.push({ cls: 'warn', txt: '<strong>Crea un colchón de emergencia:</strong> tu margen libre (' + fmtCOP(libreSel) + '/mes) es estrecho frente a una inflación de ' + fmtDec(ipcVal, 2) + '%. Intenta liberar al menos el 10% (' + fmtCOP(netoSelMes * 0.10) + '/mes) reduciendo gastos gravados.' });
+        }
+        if (rSel.declara && rSel.rentaCOP > 0) {
+          advices.push({ cls: '', txt: '<strong>Planeación tributaria (Declaración):</strong> reserva ' + fmtCOP(rSel.rentaCOP / 12) + '/mes para tu impuesto de renta anual y pide siempre factura electrónica en medicina prepagada o intereses de vivienda para aprovechar tus deducciones de ley.' });
+        }
+
+        document.getElementById('bAdviceList').innerHTML = advices.map(function (a) {
+          return '<li class="advice-item ' + a.cls + '">' + a.txt + '</li>';
+        }).join('');
+
+        // Guardar snapshot actual para el botón "Guardar mes"
+        lastBudgetSnapshot = {
+          neto: Math.round(netoSelMes),
+          gastos: Math.round(gastosSel),
+          impuestos: Math.round(taxTotalMes),
+          libre: Math.round(libreSel)
+        };
       }
 
       function updateAll() {
@@ -3279,9 +3572,70 @@
           renderPresupuesto();
         });
       });
-      ['bRemInput', 'bCdtInput', 'bGastoVivienda', 'bGastoMercado', 'bGastoGas', 'bGastoExt', 'bGastoOcio', 'bGastoOtros'].forEach(function (id) {
+      ['bRemInput', 'bCdtInput', 'bGastoDeudas', 'bGastoVivienda', 'bGastoMercado', 'bGastoGas', 'bGastoExt', 'bGastoOcio', 'bGastoOtros'].forEach(function (id) {
         document.getElementById(id).addEventListener('input', renderPresupuesto);
       });
+
+      // Eventos del Histórico Mes a Mes
+      var bHistSaveBtn = document.getElementById('bHistSaveBtn');
+      if (bHistSaveBtn) {
+        bHistSaveBtn.addEventListener('click', function () {
+          if (!lastBudgetSnapshot) renderPresupuesto();
+          var mes = (document.getElementById('bHistMonth').value || '2026-12').trim();
+          var entry = Object.assign({ mes: mes }, lastBudgetSnapshot);
+          var idx = budgetHistory.findIndex(function (x) { return x.mes === mes; });
+          if (idx >= 0) budgetHistory[idx] = entry;
+          else budgetHistory.push(entry);
+          saveBudgetHistory();
+          renderBudgetHistory();
+          bHistSaveBtn.textContent = '¡Guardado!';
+          setTimeout(function () { bHistSaveBtn.textContent = 'Guardar mes'; }, 1600);
+        });
+      }
+      var bHistSampleBtn = document.getElementById('bHistSampleBtn');
+      if (bHistSampleBtn) {
+        bHistSampleBtn.addEventListener('click', function () {
+          budgetHistory = [
+            { mes: '2026-09', neto: 3680000, gastos: 3150000, impuestos: 295000, libre: 530000 },
+            { mes: '2026-10', neto: 3680000, gastos: 3260000, impuestos: 318000, libre: 420000 },
+            { mes: '2026-11', neto: 3680000, gastos: 3340000, impuestos: 342000, libre: 340000 },
+            { mes: '2026-12', neto: lastBudgetSnapshot ? lastBudgetSnapshot.neto : 3620000, gastos: lastBudgetSnapshot ? lastBudgetSnapshot.gastos : 3419500, impuestos: lastBudgetSnapshot ? lastBudgetSnapshot.impuestos : 405000, libre: lastBudgetSnapshot ? lastBudgetSnapshot.libre : 200500 }
+          ];
+          saveBudgetHistory();
+          renderBudgetHistory();
+        });
+      }
+      var bHistClearBtn = document.getElementById('bHistClearBtn');
+      if (bHistClearBtn) {
+        bHistClearBtn.addEventListener('click', function () {
+          budgetHistory = [];
+          saveBudgetHistory();
+          renderBudgetHistory();
+        });
+      }
+      var bHistCsvBtn = document.getElementById('bHistCsvBtn');
+      if (bHistCsvBtn) {
+        bHistCsvBtn.addEventListener('click', function () {
+          if (!budgetHistory.length) return;
+          var rows = ['Mes,Ingreso_Neto_COP,Gastos_y_Deudas_COP,Impuestos_Estado_COP,Saldo_Libre_COP'].concat(
+            budgetHistory.map(function (r) { return [r.mes, r.neto, r.gastos, r.impuestos, r.libre].join(','); })
+          );
+          var url = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+          var a = document.createElement('a'); a.href = url; a.download = 'historico_presupuesto_colombia.csv'; a.click(); URL.revokeObjectURL(url);
+        });
+      }
+      var bHistBody = document.getElementById('bHistBody');
+      if (bHistBody) {
+        bHistBody.addEventListener('click', function (e) {
+          var btn = e.target.closest('.b-hist-del');
+          if (btn) {
+            budgetHistory.splice(parseInt(btn.getAttribute('data-i'), 10), 1);
+            saveBudgetHistory();
+            renderBudgetHistory();
+          }
+        });
+      }
+      renderBudgetHistory();
 
       document.getElementById('bGoRentaBtn').addEventListener('click', function () {
         var sal = safeNum(document.getElementById('bIngresoInput').value);
@@ -3718,6 +4072,7 @@
 
         renderRadarOficiales();
         renderRadarNews();
+        renderPresupuesto();
       }
 
       function loadRadar() {
