@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-09T21:25:31-05:00",
+  "ultima_actualizacion": "2026-12-11T00:18:41-05:00",
   "estado_legislativo": {
     "etapa_actual": "Aprobado en 1er Debate (Comisiones Conjuntas - 4 dic 2026)",
     "proximo_hito": "Plenarias de Senado y Cámara (antes del 22 dic 2026)",
@@ -9,17 +9,17 @@
       "Verificar texto definitivo compilado en Gaceta del Congreso (~132 de 152 artículos aprobados)"
     ],
     "ultimo_registro_congreso": {
-      "titular": "INFORME DE PONENCIA POSITIVA PARA PRIMER DEBATE EN LAS COMISIONES ECONÓMCAS CONJUNTAS DE LA CÁMARA DE REPRESENTANTES Y EL SENA - Cámara de representantes",
-      "fecha": "Thu, 03 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUUxjc1FBR2FKWTBtbVdrMnV5N29MRU1WdFg2cmN6RXIxc3NoMm55TmVrSEFSNVpEWjh5TVQ1eXIyX2lLR05OaFVQdmh2WFh5QS1IMmRwQlBPV3d5aGs2ckZYZGpFQnR3eGpFRm91QkhBQy0zSDAzNHFtQUJkRnFlbmFGaFpKYm03Y0ZBcTNUMDBWbWJtYVllRG05OENxSWZTM1NSbVozc3kydVFDY2prdEp5M2VJR01tMlo3MC12TmJEMjd5am1hQ08wdEVFUQ?oc=5",
+      "titular": "La próxima, semana definitiva para la ley de Rescate Económico - Cámara de representantes",
+      "fecha": "Fri, 04 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOclNINGVlMFlUdXd5dTZPeHdFVTB2a3RELWUzanFlUlZUSHJmYTVpc2VrRHBRWEFVMDNub1hMc3l6WWxrNExLbllhMmF4dXhYaUlpTEdhVzhsVkR5SzlURkVKcE5UX2gxa1Q3MEdSZXhGR3QzSXhEZnlleTl4eXpTdU81eWdNNWk2bS1XbkNOSjhrUQ?oc=5",
       "fuente": "Congreso de la República (senado.gov.co / camara.gov.co)"
     }
   },
   "indicadores_macro": {
     "trm": {
-      "valor": 3486.37,
-      "variacion_dia": "-0.12%",
-      "vigencia": "2026-12-10",
+      "valor": 3530.93,
+      "variacion_dia": "+1.28%",
+      "vigencia": "2026-12-11",
       "fuente": "Superfinanciera / Datos Abiertos Colombia"
     },
     "inflacion_anual_ipc": {
@@ -30,8 +30,8 @@
     },
     "tasa_banrep": {
       "valor": 12.25,
-      "fecha": "2026-12-09",
-      "proxima_reunion": "Vigencia 2026-12-09 · BanRep SDMX",
+      "fecha": "2026-12-11",
+      "proxima_reunion": "Vigencia 2026-12-11 · BanRep SDMX",
       "fuente": "Banco de la República (API SDMX)"
     },
     "uvt_vigente": 52374,
@@ -39,76 +39,84 @@
   },
   "pulso_prensa": [
     {
-      "fecha": "Wed, 09 Dec 2026",
+      "fecha": "Thu, 10 Dec 2026",
       "medio": "Bloomberg Línea",
-      "titular": "Reforma tributaria sin el alza del ACPM: el ajuste que lograría Colombia a 2030, según Banco de Bogotá - Bloomberg Línea",
+      "titular": "Reforma tributaria en Colombia: quiénes son los ponentes y cuándo es el segundo debate - Bloomberg Línea",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNRURyaGpOSk1mMEhkUVVIR2kxdkxJVFo2cU1jQ1lfNWxXekhWN2ZPNkxUYTVrdjUyekZYMWlmYk1fT0JhOFZPZnBPUVhFc2wtSHpjRW9sc04xQkxudlNaQ2FGVkpOYmFqMXZYNmtPVlV4ZHJaRThJb1JqYmpuRy05dGJkUWNzVURNeHdTUHV2Uk1mc1l1RnJZY1JzYkdtNFgtNXV2NktKeU00WU56bkdlM2NMbjNuRnV6MG1DUFMzNHdma095dVVVRDBwaERuTlpGUHo3SkNCWnEzcFZ0aTZYYXRzQ2F0elJndTkw0gH_AUFVX3lxTE9OUTBxc2xFNFFWUXZoSjM4VVNwSXhHbV9kU3hNZTZjYkxjUE9SNk01QWJvYWhjcGZXaXZZZzQ4N1I0UUdhN0lBQTd1d0ViaVF4NVF0Nnh5NTB1TlBBXzNCV2laSmNPVE9RbFpubnlTVlVCMC1HSVV6SGxhWmxnQnhMRHBKSU9ITlFrUjlCTVEzT3N0bGF5TEMwWFh1ZENodzY0ZXpfWnNYQlBxMkxSTUNuMXAzTUR5eHQwd3JucnplQjgwYUtqdlhMQy1RYWZQU3hLcnZsamRxOHQ1bUNtaUNRU3pCZ3h1VGJZZ2twQnExNkdYNjZuVU1yd2pOckl5TQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQTXIyTWxuVjBPSU44aUFLTnlRYlpNNU1rdC1YSUpJTmFlTVAta3VxbWNlcVNBZGVqbnhyamNnTkVkRERjOHNLY2RkNWJDTzlBM1RIRFhjM1lPM3ZKV0stQWVDSE04cDJlaTg2ZDVYT2N6VEpCS2ItZGdxMzlORkQ1UVVodDhBYXVleDRVRFk5WFhDQU5ZdkxGVm5RYWpzVVBCMGhVRVM2ZkkxQTV5UmQ3VWw4THBYdFF0ajhrMUVKdUNyMkNVMVlQZHhGOUYyMEozUlU2akdpb2FrclJldHNaancwV1NWYTktVHZB0gHrAUFVX3lxTFBNcjJNbG5WME9JTjhpQUtOeVFiWk01TWt0LVhJSklOYWVNUC1rdXFtY2VxU0FkZWpueHJqY2dORWRERGM4c0tjZGQ1YkNPOUEzVEhEWGMzWU8zdkpXSy1BZUNITThwMmVpODZkNVhPY3pUSkJLYi1kZ3EzOU5GRDVRVWh0OEFhdWV4NFVEWTlYWENBTll2TEZWblFhanNVUEIwaFVFUzZmSTFBNXlSZDdVbDhMcFh0UXRqOGsxRUp1Q3IyQ1UxWVBkeEY5RjIwSjNSVTZqR2lvYWtyUmV0c1pqdzBXU1ZhOS1UdkE?oc=5"
     },
     {
-      "fecha": "Wed, 09 Dec 2026",
+      "fecha": "Thu, 10 Dec 2026",
       "medio": "EL PAÍS",
-      "titular": "De la Espriella reversa el desmonte de los subsidios al diésel y al Soat en su reforma tributaria - EL PAÍS",
+      "titular": "De la Espriella elige la popularidad sobre la ortodoxia fiscal en su reforma tributaria - EL PAÍS",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNRWRITFgxTzE5LVJCVXpibzl0cWMzOEREVG9PUFBjMkdSQk5TRjEzMFllV1lMT0hFMU5xSV9HY21YVVAzOGI2VzdydGVtUzZkLV9ZQVFuYVpVS0xZZlhIMno1a2s0THVmaWgwZUZxQ1p6SWJud3dFbHJLcXdvYmtxRUpoRW5kZFl3aEZ6amhLSzl0NFRZR1RzZzV4WFB2Vjc2NzI4eWstbHJsbUFfdGhHN1ZXN1kxV3NhREhNVlg0ZUFic095VjU4dEdoSHItaVFsMXRjeHdGMlhMUkx6eEh2OUxJY9IB9wFBVV95cUxQRWptb2FuMTZTZERsZFVVdmlJY21SZGdSUmk5Y3h6aDlxNnk4Q3FRd1o0Qmp0UnoydTlUeXktSlRQQUpYR29jT25CZFRkZUMwX1lFblVTTUl1dkFiTG9oVHZYQlZiLWNWYkZtLXBHT3lvVUswckd5YkV1NUs0aVZCZ25rMXhMQ1BURkNKeVFKSmdySEE1M1E0VTZUaG1YN3NWdTJLaTVtYUFKZ01Yd1drbnc3ZWRWLWZ4Vy01a1BLWGZTV1ZsVDF4NVo0cjk5ci1EN2VISldhVnRYR083cmtfc3VzVDRyNzlDc0hINTJOWC11R3VMSzdN?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPWjlBZk5JaHpUY29KeHVfaWxVZ2JkSnV0cXBSWjF2N01rRWZtM2RLdFdUYzlxanpMVU9zT2lQdGFEbjN0U0Q4SU54ZGZpcTlUR0xfMm4xZk05ZENJeUF0UUxBTUc3RWVHMlVlN0hTVFFNTVlybF8tVVRqeWxUak41V21EVW5jdHZfQk0wbmxOUDl3R0Naa0MtdS1GOGladG45TjF4eEpxLUR4aDJLeWtfOWtWOWE1OFNNYk1HV05FVnhyajlJNUMzZGlsbWRZUi1icnUtVVR30gHqAUFVX3lxTE5zaFBHQXpGWlR0MEkyYldhVmRpYW1MMEtjdWg1RFdJYk5WckFDaDBOZHRjMWJBRC0xQkZWeE5ic1BtVS1wdHZpc0UxZFk5amtaemRHaWxVYm1qdEJlaWdPVkloNlllOEIxWF9HRnNSaEVqcHk4Um82ZEpnUGpuWlBKSi1LU3JLN2FKWHgwZWFUR0VnUnNmZWo0Y0lSdFVLSVgySkdLekdnVlBIeUQ2MGd4b2xJeko1bXh1YkJCM2E3QkpDQmpCd04wdnJldkxOcEtiSGxDTHg3OHBvY1RSRmJGMV9ReGNwQmFfZw?oc=5"
     },
     {
-      "fecha": "Wed, 09 Dec 2026",
-      "medio": "Portafolio.co",
-      "titular": "Anif advierte que la Ley de Rescate Económico perdería $23,8 billones de ajuste fiscal hacia 2030 en Colombia - Portafolio.co",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQUkxpN01YOTRROGVueUVSLWlESF9IUTFFNFFyQ3p0b3lvc3huSk9jM0Vkcjd4amwtUEFQeWhFd1hYV3ZPdDJpcXR2YnFiUjlhWk9OLXkxdTRkY1Back55M3B6ZnMtdjJKR0RjUUNndENIczNOclNrZ29ZUU5nZDVIZG5zS1lZQlk0MWVTdFBESTV5VmJUdl9ETmZ3VGlXNXJxc0JGdjd2cVd5Y1Z0cnNPbDl5YnpNT1ZwV2RkdEhySVJVc3JTbTZSVlhNZHl2VEsxSVBmRWN2aE51SjlHX1F2X1NVMUfSAeoBQVVfeXFMTm00U2drT3BTQnE4T3JTaWhTVVVtTWdBR2xJR3JIRlYyV3ZXZjZSbl9UNnI1cWdkbVRYZ0tOcTJmNTRvaFR1dkNjUXpDNWxRVW5CT1ZwXy10WjB6b0U2STgxVmgzOXNvb3FTMTR4OWkxemRIQjYyb1RfbmpHUG8xMVhRYmJtZzFKYjQzZWtvd0MtN1pfdzZ6Y3lHbWd5YnMwUmdxZm5PRFlrNENTTThfSU5FdHlQaTZib281cG54WjZsdVZBTWVIUEs3ZDVLQzhKTGJyclNSZFN1Unl6alNzUU9uX3dFRG1EdzdB?oc=5"
-    },
-    {
-      "fecha": "Wed, 09 Dec 2026",
+      "fecha": "Thu, 10 Dec 2026",
       "medio": "El Tiempo",
-      "titular": "La reforma tributaria pierde cerca de un tercio de su efecto fiscal luego del primer debate, calcula el Carf - El Tiempo",
+      "titular": "Ministerio de Hacienda revisa con partidos el articulado de la Ley de Rescate Económico antes de su segundo debate - El Tiempo",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQWWV0T1ZGbFRkZ0pMLW1XVjVscWEyWFVDcEVBdDdDaHJxZTZSZFVxcjBYaVBDQzVtcUZHVERfWklvLWNLMW0ydmUzRVNHMVQ5RDExLUtkeDFJOXdiNmFJUTRvbWNHTVAtRnU0Q2FNZmhHY3FVNUdQN2hHNExQUXhqbXk1bEU3NzdzdmZrb283ZFpnUFRMVXNTSGN6N3VBN3czTEI4RVJTRkpsMi1JcHA5a1ZMbXBjQlZ6Tk1tblI1ZDh2Z05Qal9yZ2YtZWhNTzNqV18yYTRKaGpPOTN3aW5pTTNIQXI0dHJjVUkzdWZRd9IB9AFBVV95cUxOM1VET3FwZDVkVWxZUHEtUy1JX3NlUzVVNXdXZ0tpdEdIbjdXajlUbmVjMXhLZHJqcjhVR1NTZDlvR0dqTW9KcFhKbEF0N25hMlMtbEFQVmE2QUVYMlotcGhWcHVlT2ZqSDNka1U3TzdRVnRjQ0hfeVZZY1BwMFo4X2ZEMDVmZjJpXzdDMlRKLUtEQUJBcl9halYzOFBNV1hpdmo1LUpCaHBOMFIwQnNpVTl1ZjBvczZTMFFNWXhoTEdmS1EyQkhpWXRkREhQbjMyZnllamhnUXF6RDdZX2xIbUxfNEpPSXJDbW9vQ2VCTTltRVVp?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQLVd3YVJkXzdxVGh0alNRNTFZVGxMbTVJaEgyWHFCRnM4UnI0Y3dXbXRmb0thWW0wY0MyMFVRbThQYjEwamkzNGFqTGRnWEVnWkhfY1RCWG16aWdTaEJ4RF96QkVGVC1kZjg5eWIwWmMyZUZfYjUxeXM4bllfMV9zdFZSeVFjQ2tkbGd4WUFHd1BEbXNlbEpJWm9ZV0xSZXB3T3NDMUVSY3BXTXU5alZXZ0Vra3FqN3JnamI1QkJFM3c4MGhEWGNLaDJIMHVVVF82YmN4SWJuWTl2VkxjNkE2TjR3RjZUcXJMdE13RNIB8gFBVV95cUxQSTRHWG1oUHpJZlJ0LVprcGlGamZ4dzhaSHpzd1loT1VFeXJaajNiR1RzWDNPa21JSFpJNUdTbjRwa1VsLXJDQW1hbE5YWldZMmpOa0J2VWJwS3J3a18yNlAwWlFmRUs2ME9hazR5dWtKM1UxajA4M3A3RkE1X2xNWkduM2dVOGUxLVNtcEZDb0hkbFo0blJRRTZ3SVk4eGJhRkwxUkFTS3lyZ0M4N0xwaXdTNW85dUJGSmJXLU1RVEZSUU9XaFJoSjR4Yk9JRThueGlxQl9TcVdFVVowbG1RQVdJQUUtWHRDRlVGaFpIdHY2QQ?oc=5"
     },
     {
-      "fecha": "Wed, 09 Dec 2026",
-      "medio": "NTN24",
-      "titular": "\"La Ley de Rescate Económico la tendrán que pagar los más ricos del país\": Abelardo de la Espriella tras anunciar que \"no va\" desmonte a subsidios al SOAT y al diésel - NTN24",
+      "fecha": "Thu, 10 Dec 2026",
+      "medio": "Revista Raya",
+      "titular": "Ley de Rescate: gabelas para mega-inversionistas, más impuestos para los trabajadores - Revista Raya",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOdXg5dmtDemQxbzBaMFZreF9CQTltdW9HaFkxcF93Q2syM0FMcGtpQmkzV0laRWtFRGhBSEJVbkZ5TXR0dmV1aGoxRGhjdkNvXzJRWkdzY2xPZ09YamVGODNsYXlUNGo2Um1UQjNSWS1waGdEdVpLb0l4V3FiRlBsNm1Bekc0TlBIcGZmc2hBbDhmd09fR3dWbVRGcGMzRTZ5c3VpM1QwbUc5UDBOb0xXYWZrdDQ1VnU2akhiMWJ4R29kalpuODlGSk13cDFnbWx6aUczaGFrbHZlQmt2UlMyOHhyWFlHVmkyUWQzY2N2OXpWcGltd1MyV2psWkFiQ1NzZW5Zc0Z0WFE0QXBJa2VjMDVENVJtay1CX21KZ0h0LUJ6T01feFVBTm5TUHViZWt6ckEyRtIBtAJBVV95cUxOYU5ETG9IR2xMbHUycl94bWptc2V4VXVkejBsb2lGSDVYRFJQaDE4N1Fpd09yb1NFUGI4VnR0UFQ0UVY1TDhoRGNhcnZ5MHNaVHhjNmFCZS1lQi00NE5NUUtyNmJDYUdPZVdRT3hBbHU3STRza2NRMUtBWW1vdHRkSURPSlFpMWQ5Nkp4UUlSM2p4aWQ4djVBcXJzWUR5TENyTVI2NVVnUExmaEU1ajZVSlRGSVViemM2dlh1a1hZM21GaEtFQzNUSUNkTlphb01xakVSaUp5cDhPNkdMd28wcXI1SlRpeTBiM09nbmhXX0U4bTAxNzJJWHNmSmhLT2UwMHA4cXJKZFVlaWJPQnlLRlBqRXYwS3lBYXVXbVJ6YnpmYnlkcEdfT1lzSjd2Y2wwdjBzeA?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNNEtyR2g1Q0p0MjI0VFR2aHRSdUpXTVAtTEN0bW0wejliZEgyRUlfT0l3ZUdSdEZzcWZpRkZRdzJmVEdpMmN6ZGR2R3ZONDRPYzNkZ2V1SW16eFdWWGpiajZMSGphekcxUkl6ZWgtQ0p3Mlh1ZmdoN2k4aEljcGpyVDNJd3FjbjIyY3dBMzc5VmFvRTZOUDZzT0pLR0dTUm1oT1ljelFLUU9UVzY1Szk4TmV3?oc=5"
     },
     {
       "fecha": "Wed, 09 Dec 2026",
-      "medio": "Infobae",
-      "titular": "Tras reversazo del Gobierno al alza del diésel y cambios en el Soat, el Pacto Histórico exigió modificar la reforma tributaria: esto propuso - Infobae",
+      "medio": "Yahoo",
+      "titular": "Comité fiscal de Colombia ve insuficiente ajuste en proyecto de ley de rescate del Gobierno - Yahoo",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQVWVTUUVyNkVSbmFtZ3dPMU1mbnkya0o3SVVXMkJUbE13djJYdE9fT2F5NTZ2Z282WWZ5ZlNkOHZLNHVxRG9DS0l2VDFMSkltcDFlQzNqWnhtdmVxV3pFVVRNdm9VQmlzZ0ZxM05FSHZIUnV2X3pEUUNpQ1luQ01PNmd0TzRhTkpPWkhabG4xTkRrZ0xxY1I1VGx6eFZfVFNxT2R6VldBQ050YWhpeWVlU0NubzNWTFA5ZzFWS0otajBDY0Q0VEtidjdfNkRmbXJCRTVqcFFtOG9ZZkFpdFIwbDN6QjZVMGFFSzNJOHluWkVMaG5uZ0xyZnFUY3RXVm50Ylo3eDJXeUxBaC1UNlRvStIBqwJBVV95cUxNS1JnakNiRTRLTWsxTDQwMkV0RWxPcVJYLWxaUzZtUlNjTkNnVmNGQjBDakU0V0xEZ3o0VnA0ZGk1Rl9SV19XdFBwdk1vSklhSldILWNrUjEzNk1aS21uYi02ZUd5RUl0VEZyWUdtRG9SWWs0aFFrX2QzQkVJZkJuZ0lOcGl5ZS1ISkZjV1BTY3pYMEI4dHhGR0QycmZuc2YwWm9ObkRwSlhHNUE3cENlcVFqazc0dExhU2o0ZVh3V0Y2djRYU0lqZG1RS3F5Rl9MREI4dERHeEU3ZXVrcmZ5eDlVMmx2QnZnYkQtdHNZcXdPRkwzYWpUNXg4RXhjYnhUMDhCZkpBeW1kTUV3ZUE1bjdjNUlUWnVXR0NHTVB5THZ2bl92cThiMXJlWQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX01pYnhKeHVGaEtLN3JfTVVWQ1NKZHRVcWZ3ZGJ0MkNvbEZST2tTak4zeTA1bGV1b25sX3l3ZXYtTWtxTGVyczZGV2hTRDNnNjJ1bUFZWFJkWFZBMkhLMzJBNkpWeDNfWEVCUExYSHhqQ01CZ3BITWFKMXlmMDdGOV9Jb3RJQmFnNFRERThhVVdvMV9wb3NQaXI4ZXI?oc=5"
     },
     {
-      "fecha": "Wed, 09 Dec 2026",
-      "medio": "Valora Analitik",
-      "titular": "Citi proyecta bajonazo del dólar en Colombia a $3.200 en 2027 - Valora Analitik",
-      "categoria": "Macro y BanRep",
-      "impacto_bolsillo": "Medio",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLVZRdW9FNmQwRmZrcGpZbDZJZ0JhYTZpOGhTUnlNbFZOUU41aDRNamszTkFvVlI4Q0dxdFkwczJtcnp5cm96Vl80Y2hlbFI2aEJBMWw4WWNBNVJ3bW0wZnVoTGtXMENmdTVxcTRMOE9OMW5Rb1BUWUdiQ3VHT1lHUWZScGNlb0Z2RGV4NdIBkgFBVV95cUxPMHZFaHBRd1RjU1ZJd1o3cUEyR0RmVEw3ZWNKN2EyVnZMTWk5amtXb0NnYm00cWhJZXU2cE44TWZreGNKdGVCai0xRGFpYi0zU0w0RnZ1czR5V1lOTE8tbEV5RzBDSWN6QUF5SHRxSVEwQ0pCQlVud3pJLWJHdkN4dW9xOW9naE8yMFpVUDg1XzZHZw?oc=5"
-    },
-    {
-      "fecha": "Wed, 09 Dec 2026",
-      "medio": "CAMBIO Colombia",
-      "titular": "“El desmonte de los subsidios al diésel y al SOAT no va”: De la Espriella descarta dos artículos de su Ley de Rescate - CAMBIO Colombia",
+      "fecha": "Thu, 10 Dec 2026",
+      "medio": "DiarioBitcoin",
+      "titular": "Reforma tributaria en Colombia: se caen medidas contra el diésel y el SOAT, pero el 5% a los criptoactivos sigue en pie - DiarioBitcoin",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOZXBMS0xNZDk3Q0RXa0lkcFJCWlpoQ0VWWXhJT3gzYUhjLTFzMDkzU05Rb1ZTbkdTQ2hzTmtXZF96RFkwV0hWZ1Byc0JkRzhtMVQ5QmdiSExBcDhRb1J1ckw3ODUxSFV3Zy1BS1pQUWszS2pvNUowbkNQX2NoZTRxdExWc1U0dUxDRXZUb1ZQMFJuZURJcW1kQng5RVpFczRWZW5tVGVEWWdqb3ZVa3NFTW02Tmlja3lsTEt2dHlWZU5sZ3hzbGVjclY0VldaVXk5UU9RcXpxN1V3bE41RWxuRUpqMkNrOEdXN2RFOTdKd0lPQVh1MVQ4?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQWXk2VWxJdG1NYlJmZldEMmUxNThtNGotZjRmZXpJVEhzYUh3djUzN0F6Z0xYLVpYQlZ1aUxxWDN3R18zZnhRd3E0eklJY0dLOG1qUGRKd3kwZGVWdUhEQzUxam5YWWVRX2tHTWphQ2kwbjJZcURqT2R1QlBQRHg1Ym1qcTRGRU5GV2tjcVBUOVl6enJIeDRXRE1jYUdwSmx3b1R3Q29UT3A1Tl8yRVZEZ3J6NkltNU82REdWY0ZNRGVpVkxZaGZ6UWdKUy1YVUlFUll4M3owZlk4clhvZlhMa1JNNld4SzBfNFE3Tw?oc=5"
     },
     {
-      "fecha": "Wed, 09 Dec 2026",
+      "fecha": "Thu, 10 Dec 2026",
+      "medio": "ElOriente.com",
+      "titular": "Ley de Rescate en Colombia perdería hasta $42 billones en ajuste - ElOriente.com",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVV93bFgxWWdqa1NVMERrNGZMZ3JOb3VIOEczSHBLWHZPNWtLdVRCOVRIVnlBaWt3dDVOUk84UUFtMHZ5VzZnSWktQU5XRXplWVR2ampMM0dXYnlGLTlOOTlEWTZPeENYRW1vWGs0cXVfbjhzNXZsR29JRUNhaUlhYmZFMHI3bS1rajFNSTRmS0ctTUQyNDZOTUtrbnRtcDFOc0lSRHIzUQ?oc=5"
+    },
+    {
+      "fecha": "Thu, 10 Dec 2026",
       "medio": "Revista Semana",
-      "titular": "Esta es la ciudad donde más subió el costo de vida en Colombia, según el último informe de inflación - Revista Semana",
+      "titular": "“Nunca en la historia de Colombia se había contemplado un ajuste de ese tamaño”: José Manuel Restrepo sobre la Ley de Rescate - Revista Semana",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQd1hZbXRGYjVxNzk5T2pHTlUtd01QR0FvejEtUkFmdEp4bFZhMjA3RFFyNWt3SGE5V0VvSDVtSVZmSkhNYnQ1UHU3eEdlSVhVSzdOMS1nX3diczVadHlsYWd0bjZMNG90SFl4OEJjU3Q1OGcza1AtV0VyWDRaQ29zc0dsX09XMmdBX2NBTXNDUXF6dDFhbXppZUFYRkpMY0dNWjRFWFZodnNjbXJ3WVlrYnZ6MVFFWHpJUkZ2Q1I5NENsYXI3U3FwR2VFby02cEpNSEZLcXlFUkNwRjdxb21BS2Jybmk2R3lMalFZMEdOMDVaVU5tUXZ3cmZybi1WVFVIMFBGcFNseXU5R2d4SWNHT3BWY9IBmAJBVV95cUxPakZDVE1YOTZISjZJZ0JoUGxOOGNISVk1aUp5SFVWRDFvQ3o1OGhTaDNISW9CYjUyZk5IZS1TamlqS3dVSFpNV1VxMnFnbmx5SmxmSkNJeGtSOFBnNGFwS0FKNDh1YXFBeEMyU0NCcDlXRXdpNTB3ZGJiRmF2aUR2WktVTmdjMDg4MGZ5UUxQb1lfcGtuVFZhQVBiblZ0X2RYLUdHejF4U1BvNHVuWXprNHNKUDl1cmhUUnd6STJZWHd1cTc5LXBVOFBJWExfV2dTclpndnhjcWlBT2lPek85OGFTY3VSOGNtTGVhSU5CT0NtcnRPTXlwcFRKRElGSlMxRGMyNmdEakM5UEloeWdjaXB1OVRDenR3?oc=5"
+    },
+    {
+      "fecha": "Wed, 09 Dec 2026",
+      "medio": "Instituto Nacional de Contadores Públicos de Colombia",
+      "titular": "La inflación anual en Colombia se ubicó en 6,62 % en noviembre de 2026 - Instituto Nacional de Contadores Públicos de Colombia",
       "categoria": "Bolsillo y Clase Media",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQOWNTMWptLS1ydk81TXBDVHY5bjBLR3lKelNOZXNublp5UHNFUXM2OFoxLUdZMlFPVGNxVTRmaEpnR0VZbkY0LWthakJ1aklES0prYzE5N3M1TlBvWW8yX0lhRUNzSEEzQ0lPSGE2alhHR3hBbHNtMnhNSVRtV2R0dDdlNjhhNUVHdGZzZl9NVUt2ZDVZeE9CVnVqMmVQTDMtWlNwWlBKc2FoTlphQjFqTUFkR0JTTzFyQnNvcjVUNm9wTGZ5Y3ZEUVpJSWJ4UVRiMy1vWTRxYVZaOWVsNUQxWUk3TXVEOHZ4ZFhjeGNPc2pxaUJ00gH6AUFVX3lxTE1SMXRTWHdEUFNxRWo3UmJ0UmU2bVlkaDJ1SzQyaVNNdWFIVk9EWm0ybE5JNXphNlVGbS10MjNOdGh2TTkwV0VqYklhc2ZycExXLTJOLTdNVENnZnM5enUyTmw1a0p2bzc5WWhPU3pWZlQ1OVUxby1uYWdmSzdwN2J6WVM0cS1tTVV1dHBoZjVlaTduM2tGNFhxU1ZvQnotTmpvMEx4YjVpak9HeFg0VUlxbHl3WE56TDBibjE0U1ZrSU90LVpUQjVpQVRPaEp5Y2lCTzlmZmlQY2hrUUdMQ2dXeFFBaXZDZG1MMlVqVmxxUGFVOTk2Q2l1YUE?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPWnFxSlgwLTEwNXg0ZUdzZ25UZFYxSmhNd1NWZWV0SHJtTGNwUERHMmsxZktNZlZsR2JFN2V2eDJCZmdDT0FENWpOUWMtb1dwSmszX1RUcExJWXR4aGpLT0VKUXJvWWdQRHhWQWxNUkd4ZHozSlloTFBfQnA2bVlPSGd3Ym9TYjRlY2pMYV9WODlhcDBNZXRYNGtETDh1dWx1Wlc1dTN6MWFCSjQxc01UOXdsaGhwSW5JNHhYamhWRkhkclRTWTc5Z1pwOXVCRWQtc2lPQ1M4Y2JhNW1XamU2bldZdkFYMU16WlRqZVJCRnc?oc=5"
+    },
+    {
+      "fecha": "Thu, 10 Dec 2026",
+      "medio": "Caracol Radio",
+      "titular": "¿Cuánto subirá el IPC en diciembre de 2026? Estas son las proyecciones del DANE para cierre del año - Caracol Radio",
+      "categoria": "Bolsillo y Clase Media",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNXBBNTFWdFhPUUtrRUdudjV5dFlGUmN6eU5CTFRqX2Y1WkptVFI0RUxTQkFkNkpwcXd1YXl5cVpXOGo5SzVWbmNnd1JRbXowNVRxZzdFVU9LTGZqVHU1cThXWUozMDNKdC1qb3VDeWxXN2QtYmRFaGZWb3NqYTB3OEJYWWNEUVRzRnNXYlpka0thZTJaQ1B5bThNV3JaNzlBMmxva0dhenBoRnlWX2dkdE1KaGFYcVZMMW9JT3hKckU5OHE2ZHhuZWl2UWLSAeABQVVfeXFMUDNoOENNWDZNYTNUZk9WbG1teXQ1WDVlSWpYZUlRQWRoU2hmQVNYdGtfTGdVaXNrRi1nMTN4d1Vlc1dNSzN1VWM2bjNwN21rTE9tSGQ3bmFiU1M1THNjdVR1T0ZneExCdVQ3US13Ml8tRWFlTGI4SFVGR3lhZVlzX3c1SS13dGlPa01mVU1CRTVHU1ZvOFhmRmc2VFZBSEhNM2RWMUVsd3BvOFBuUXV2Z0JCN3VuM0lURkZkRmI4SHpFVUtrbHVjMm1UeVFsVjdYdzFtQWcwX0l4Y3l5Qk81UFk?oc=5"
     },
     {
       "fecha": "Sun, 06 Dec 2026",
@@ -119,20 +127,12 @@
       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxObWpOcElYa1R0TEc2dmVrMXV6MTBoRFJMUjhnLUM3dXVtaGFjUWx3anFNXzZfbTNGTGJhSExyQjloNkVZNklSRXR1eTBrZm5QTHlNQjIxQlBkb29fVTdiT2VidjJ1RzBSOWRZMGhDQW1qeDhGS2JkbTFVd3RKLWZ2cEtQb3F5SGVLek16a25WS28xbTVaOGdOWXlFNDJpRUhOcV9wcHRuWU1KMnBqRG9odDk3cnJhNUtLUjA5cFYxS015YjRrbTJ2ZmdqRWFFN0E1NG03Yk5WNkRVc1BMTEHSAeMBQVVfeXFMTmJkVTdUWHFkTk9CNzFPQTJ6U2FDN3RtZXNMWV9RT2RaUnVMZ0xrZmhXT1hPZkZ5ZWxJZkE2T0RGeHBEYlBBSUlINGpRcm1JeUMwdlc5Q2RxMGw0UktyNllKa01WSGR2WXZDNm9nQUtFaHNIZlBGUFJfSXM3NkJac0xkMEdnZnMwLXJMaEVKM0U4RXVUR0lrQ3RJUmdKR1RjOWROZkJoTWtxaEUwVDkwdV9HQ0ZhZEt2UEFRUmFhTE9TTi1DUTNMVmFySk5zc2EwdmdGT2pUS3hGUHh4M2xfbExUWHc?oc=5"
     },
     {
-      "fecha": "Wed, 09 Dec 2026",
-      "medio": "América Económica",
-      "titular": "La inflación de Colombia sube al 6,62% interanual en noviembre - América Económica",
+      "fecha": "Thu, 10 Dec 2026",
+      "medio": "Facebook",
+      "titular": "Cali registra la inflación más alta del país en alimentos y bebidas no alcohólicas. Así lo reveló el más reciente informe de Cali Cómo Vamos, que advierte sobre el incremento en los precios de productos básicos y servicios públicos. ////// La inflación anual de la capital del Valle se ubicó por encima del promedio nacional. - Facebook",
       "categoria": "Bolsillo y Clase Media",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU0l1TjFaN3F0Nkx5bS1CMEVsZXRXaGxuQzVVWnBNNFI2X092WllSeU14TUlRS0ZET1lKVkdTNlBQeVMtNHV6Z2tXYkNFWFN6V0h2RlB3MTNuUmJKdzZubDlpVjNGZlFUakJ1TnplZFBqQzN0V2NTR1NjMFgwSjZXZHYzX2VGVkFJMXl4ampWNDBvbFJoRENfTFRSdnB2aHAtYXRLTWJ5T1ZybUxmOEhMeNIBtgFBVV95cUxQU0pVelliZkJZTXZ4VXd0NzhHTl8zTmdGaDlJV2RXTWszdG9IS2xqUmxEWlBmLWhBQkxOWVM1ODg0ZFY2cE01a0VWbjQtakxsR2VTajRKa2dtUkNtWG1ORXVzeHZ3Q3ZabmJKSjh3bEUwUlJ1cmVTWWgyZC1GMG5Ba2xSLXNHejFCU2xDMGhfeUgwYnE4RE91MkJCQTZ6Ny00aVFZNmd1MXJCRUJ1OGN0ZUVoZTlIQQ?oc=5"
-    },
-    {
-      "fecha": "Mon, 07 Dec 2026",
-      "medio": "El Tiempo",
-      "titular": "Inflación en Colombia llegó a 6,62 % en noviembre, la más alta del año, y marca el piso del salario mínimo de 2027 - El Tiempo",
-      "categoria": "Bolsillo y Clase Media",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOMGRuNWMyUkZBWndxbG1vVHBUQVNjR1p6YTJrWndxUFptMlVJUmFtLWxVbzJyWGVmZ0xpUEE0WXd6YU9sWkVpZHFNUkEtZTBZM1pZNC15d05KdTlnS1lpdHZDbUJhT21kajhIeVB0V1hNYlZVUlpYcXotNXdRNFJVUVJjd25yOV9WNi1LYkF5QkJ4ajNNZWF1cTBhZHVLZVZVeERjUF9lSkFaVld3eWpwb2tsOFVxb096R1ZHUVl4SFFsNVpKU0M1RnpyeWlzOXJOQmdWWXI3dlVXZVlPbUZSNnVzbDUtMk5vVW9tQWpmTdIB9AFBVV95cUxNMW9NcE9kWEZUNFNwNTF3T0p3WTFCaUctTUhrcmJvQkJTeWx5a3dYTmpFTTBJbnIxb3I2OUp2cW5adkJVQzNPUHg5WHdVdkVNcl9xWGxScHRKV2hnb2pTdm1QMW1QSjd6OERBYWhaTzlMX2JwZVdqWDU5QVAtMEN6OVpxRkdzbV9tbWhxQTVxNk5TVm15TkhRWVJjVmZBbTk3Sm4tbjdMUWw1LVozOExmRmZJMVgyaFBwRlBDaEZXUmFKcjc1ekdodWU1ZTk5UHpybVE2dWxJZWxiNXh3YXVnS3ZUaXNSTVlidjZiUGxYbGF3eXpl?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQdXhYREZ4WlY2eWx0cDRVM0hPcDNTMHpMRnUyZ01YOG5oaGpIWGpFeTdjdU5pU2RYc29Oc1lIQ09SQlNhTXU0QThvel9uS2s5OTBPQnBuMmNzVUpGb3NnYU9oVFB2d1lGZklRRWJFNWJidldUZUlNaXNYNGNib0xhVVRGbFpYbzFKNHp3VGY4cklsYVNHMS0wQ1I0UjdzWUtyU3BBSWJUWlp6Tk1IT04yTlgzMHFCYjU1cnRiVlZsZmNGcmdwaTNsUVE1WENmdVpBbjUyQkJPZVdYUWstYm04VExhNFAxbUlZV2VxRVBoQVNGUnhlTGpJcXV1N2I0NzQ?oc=5"
     }
   ],
   "fuentes_verificadas": {
@@ -149,10 +149,6 @@
     "Banco Mundial": "OK"
   },
   "historico_trm_30d": [
-    {
-      "fecha": "2026-10-23",
-      "valor": 3185.01
-    },
     {
       "fecha": "2026-10-24",
       "valor": 3158.43
@@ -268,6 +264,10 @@
     {
       "fecha": "2026-12-10",
       "valor": 3486.37
+    },
+    {
+      "fecha": "2026-12-11",
+      "valor": 3530.93
     }
   ],
   "indicadores_multilaterales": {
@@ -332,9 +332,9 @@
     {
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
-      "fecha": "Thu, 03 Dec 2026",
-      "titular": "INFORME DE PONENCIA POSITIVA PARA PRIMER DEBATE EN LAS COMISIONES ECONÓMCAS CONJUNTAS DE LA CÁMARA DE REPRESENTANTES Y EL SENA - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUUxjc1FBR2FKWTBtbVdrMnV5N29MRU1WdFg2cmN6RXIxc3NoMm55TmVrSEFSNVpEWjh5TVQ1eXIyX2lLR05OaFVQdmh2WFh5QS1IMmRwQlBPV3d5aGs2ckZYZGpFQnR3eGpFRm91QkhBQy0zSDAzNHFtQUJkRnFlbmFGaFpKYm03Y0ZBcTNUMDBWbWJtYVllRG05OENxSWZTM1NSbVozc3kydVFDY2prdEp5M2VJR01tMlo3MC12TmJEMjd5am1hQ08wdEVFUQ?oc=5"
+      "fecha": "Fri, 04 Dec 2026",
+      "titular": "La próxima, semana definitiva para la ley de Rescate Económico - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOclNINGVlMFlUdXd5dTZPeHdFVTB2a3RELWUzanFlUlZUSHJmYTVpc2VrRHBRWEFVMDNub1hMc3l6WWxrNExLbllhMmF4dXhYaUlpTEdhVzhsVkR5SzlURkVKcE5UX2gxa1Q3MEdSZXhGR3QzSXhEZnlleTl4eXpTdU81eWdNNWk2bS1XbkNOSjhrUQ?oc=5"
     },
     {
       "entidad": "Congreso de la República",
@@ -353,16 +353,9 @@
     {
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
-      "fecha": "Fri, 04 Dec 2026",
-      "titular": "La próxima, semana definitiva para la ley de Rescate Económico - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOclNINGVlMFlUdXd5dTZPeHdFVTB2a3RELWUzanFlUlZUSHJmYTVpc2VrRHBRWEFVMDNub1hMc3l6WWxrNExLbllhMmF4dXhYaUlpTEdhVzhsVkR5SzlURkVKcE5UX2gxa1Q3MEdSZXhGR3QzSXhEZnlleTl4eXpTdU81eWdNNWk2bS1XbkNOSjhrUQ?oc=5"
-    },
-    {
-      "entidad": "DANE",
-      "area": "Inflación y Empleo",
-      "fecha": "Wed, 06 Feb 2019",
-      "titular": "IPC información técnica - DANE",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWUlDOWlnV3pOangyNC1yZHZuNm0zLXBBMFlvSXVXbzVUWlVMNk9PU1BSc2lwYXRiNC13bWExSTRlLUJUa0d1ck5aSUJKS3pwd0RBbXUzMzNfb24zd2gxRzlfTnZKbVR5dVlqeU02VWt1dXNBSWJobzBwczlkaHU4QWRjNW9DTGZsYVJod3dXU2lvc3c1bzRuYXYta0MyUmlMVFNsS0Jya2V1cGUxVi00cldiVVdoV0pPVjVSRkotS1RMM1FnbXdhT0VfSFg?oc=5"
+      "fecha": "Wed, 02 Dec 2026",
+      "titular": "Ponencia de ley de rescate fiscal se radicaría el miércoles - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPRVByeXZYYnVvUmhJT0RQSEpDeFhMVWtKYW1sVk5PMnh5WEZScFRGcG9kay1CajFpM1JMdDkxcVhkbWtpUTlRV2hLU2pkT1RFR21zUUdYZjBURzBfSUlFSTVuWkRTdk42d3JGM2NTWTVMel9QX1hzd2tiWGhZYVY0ZDN0V21lT2Y4SzV6ZHFwNA?oc=5"
     },
     {
       "entidad": "DANE",
@@ -374,16 +367,23 @@
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Sun, 15 Nov 2020",
-      "titular": "Producto Interno Bruto (PIB) Información técnica - DANE",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUE5lMnVZQXdreW9zWkRJYnJkeXdhSkVyeEpBUk9WZFdTMTZDSFg5b2FBdElCUDNtSWdOZ2kxODdLTGhPSHlDOW1SSnp2cVhJYm4weXI0dVI4T1dOZXdxZFNsM0U0TTNFazFDcXAzN2FsX2tWTDZrOUZfX09PMHJfZVNIa24tejNlZDQ1c1VvYWdPM0dWbFNSX0RjTHc5YkVnZ0w4eVV4d1BXUXFnenFzdDZENVNaWDZ6ZzI4bk1jTDZ3LVRubXY5akdB?oc=5"
+      "fecha": "Wed, 14 Dec 2016",
+      "titular": "Trámites y servicios - DANE",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBrckZGdFBuRDRBc0dseXRqalA2d2FOeXFPb2FEZnMwNWVsVW1fT1ZBLWFFTHU0VHRVMEEzUjUtVFRtMjEyMzFWRXdadHkwdU5GYTFsVzl5SUdoNVBlSFNLLTBCdHlOQnhKS1JJ?oc=5"
     },
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Mon, 30 Nov 2026",
-      "titular": "Perspectivas del mercado laboral desde el Registro Estadístico de Relaciones Laborales - DANE",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE95SjF0YldlUFJNQ0YxcDhoYVhkTHhTVlZETVZwcXRSblVld196Q1hGZkVRQVhBNEgyLU1vbGhOR3JRZ25CaGs5Sjk2Vng0ZmZNRlJpMHpuTWQzcHVHcUxTelVpVFpTd283OHRuMldBTDJmMTFnc3BURmdB?oc=5"
+      "fecha": "Fri, 03 Dec 2021",
+      "titular": "Catálogo Central de Datos - DANE",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9UY2xpZWd6OUJpeU9kbkNxMWdQMW0xZkhHeWZnSkMwVTYzaHhHQnJyT1duWS1BeUVFMjdlUFNfSEw4M09vOVE?oc=5"
+    },
+    {
+      "entidad": "DANE",
+      "area": "Inflación y Empleo",
+      "fecha": "Sun, 15 Nov 2020",
+      "titular": "Producto Interno Bruto (PIB) Información técnica - DANE",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUE5lMnVZQXdreW9zWkRJYnJkeXdhSkVyeEpBUk9WZFdTMTZDSFg5b2FBdElCUDNtSWdOZ2kxODdLTGhPSHlDOW1SSnp2cVhJYm4weXI0dVI4T1dOZXdxZFNsM0U0TTNFazFDcXAzN2FsX2tWTDZrOUZfX09PMHJfZVNIa24tejNlZDQ1c1VvYWdPM0dWbFNSX0RjTHc5YkVnZ0w4eVV4d1BXUXFnenFzdDZENVNaWDZ6ZzI4bk1jTDZ3LVRubXY5akdB?oc=5"
     },
     {
       "entidad": "DIAN",
@@ -395,13 +395,6 @@
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
-      "fecha": "Mon, 07 Dec 2026",
-      "titular": "Portal DIAN Inicio - DIAN",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE44ckVLTDJzU21FSkxpVkxtQ2dybUhPb3JqemlBZG9lb0ZNbUkxQjNaQXFhOU8wLVowbHQzSGFKT1ZMY1NJYndDZXpnUjdqTFlhNnRycUtR?oc=5"
-    },
-    {
-      "entidad": "DIAN",
-      "area": "Tributario y Recaudo",
       "fecha": "Wed, 30 Sep 2026",
       "titular": "¿Cómo solicitar la devolución del IVA de un vehículo híbrido o eléctrico? - DIAN",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSEh1TUtvaXd0QWlkbG9yZWg5M09OT0lCWVZhOXVCdWlxS2d1UUV4d1ZqRFh4NXNINkVWVWhvckdhTDVSaHdwOVlXRm1xVjZVOU1rWEt4SEM1QmZ0WmxNTjV0bFlfT1JhSmVycTRUVVJXQzVCQWhhbkNEWFZNd0FYNUFKYU9kM1MzNy1EUDZsYTdhSDM4YXNQVnVWa20?oc=5"
@@ -409,9 +402,16 @@
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
-      "fecha": "Sun, 15 Nov 2020",
-      "titular": "Páginas - RUT - DIAN",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcU9OMDlTTm8ycGVtRDluZFhzcmM1R1dVS0N1bXpoNFU3NUtDZFRPZ2g0V3lMeXJpQWszM3JwTk5zcWJXZG1KbVpJWFNFOUNSUHY5c2t3TkhhTXE2Q2hYZTZORER5NGI4b00xd2ExTFgxeW5IT1NXcUZwbG9EN0cyQTdDLW54dV9Vd0llUTZKT2YxNHZNV3c?oc=5"
+      "fecha": "Sat, 14 Nov 2020",
+      "titular": "​​​Devoluciones o Compensaciones​ - DIAN",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQTdrUVBtX0lZcXBZQmpjd3hpWmtodDZoMHFDb29YdlBkMm9OTjlaSGU2WHl2QTZPWkpIS2ZQdG56RVA5UFZ6WUxoVTU2Q2gtSHNUQ3JmbVVrbHljTFpCcS0zQm95OXBjNWZlM3BYMjUyUndWemdMTXlkYm5Na3R0NnJjeUt4dXVuZTl1U0UxZ3NMNlBGWHVxT2NJT2FDbDJudU9fUno1dFR4NlQ3ak1qRExZVkN3QQ?oc=5"
+    },
+    {
+      "entidad": "DIAN",
+      "area": "Tributario y Recaudo",
+      "fecha": "Sun, 17 Mar 2024",
+      "titular": "DECRETO 1625 DE 2016 - DIAN",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOejVLbkplU1dvU0tVVjg2YlpYZ2RDUmRsVUEyQWFQYWx0Ul9FWUZtMTJNRGN5ZU1iSnoxWmNQWl9scl9NejlhZWt5TU8wNUw4UEx3N1RCTHJiNEFlRXh5dlB6OTdRMEZYR1lVb2tBWnhXdmpPOGM1V1VPMlVmOE9NRw?oc=5"
     },
     {
       "entidad": "DNP",
@@ -437,9 +437,9 @@
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Fri, 06 Nov 2026",
-      "titular": "Transparencia y acceso a la información pública - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ocGtzS2lxdmJ0c3owRklISE9vWkhMb2ZxdXllcHlKLVNqV2dSUnJGUXZEZHdhLURRR1liM3IzTkpxTVZBT3ZibXZ1MHgxWllUWW04NUxCdlU0QVFnaWIwZ3ZSd0hLbGZpNy1ZbHhPN0pqcUU?oc=5"
+      "fecha": "Tue, 09 Dec 2025",
+      "titular": "SICODIS - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB2dVJrSUZ4WW5acXYzZGJHZkVIdUZaQUlySzBpNDcyQjVIa0QzQk54cS1ndUo2SnhmdXRpNVA5RDdkaE1KbW55N3FBWnl0SFNNWnhaOWVNNGNwckdKWDJuSw?oc=5"
     },
     {
       "entidad": "BID",
@@ -465,9 +465,9 @@
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
-      "fecha": "Mon, 07 Dec 2026",
-      "titular": "Programa tentativo - Visita a Colombia Objetivo • Conocer las buenas prácticas de operaciones y desarrollo de mercados domés - IDB | Inter American Development Bank",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAzcTA3MVcxRHVSOUNxTFhDV1JGN2RIQUZvM0h3WS1QbHAxRmFaTGxjcnI4c0E0UGFKMU90S2o3ejJFSncyYU56Uk0zVHM4R2VlM2lSeWtJMnJSLVU1?oc=5"
+      "fecha": "Tue, 08 Dec 2026",
+      "titular": "IDB | - IDB | Inter American Development Bank",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DTEJPUFRnOTNpVGlSVEZhN1NhX29xUTltYWtjU0o1LTEwVXBIaGdleXphY01IdWdyaktWSDhBbzkzYWw0RFJKU0hOZU1VbFQyZlZzNmw3TGI4MWl5UG9MVQ?oc=5"
     },
     {
       "entidad": "Banco Mundial",
@@ -504,15 +504,15 @@
       "valor": 12.25,
       "cambio": 0.0,
       "unidad": "%",
-      "fecha": "2026-12-09",
+      "fecha": "2026-12-11",
       "fuente": "Banco de la República (API SDMX)"
     },
     "uvr": {
       "nombre": "Unidad de Valor Real (UVR)",
-      "valor": 421.8952,
+      "valor": 421.9514,
       "cambio": 0.0281,
       "unidad": "COP",
-      "fecha": "2026-12-09",
+      "fecha": "2026-12-11",
       "fuente": "Banco de la República (API SDMX)"
     },
     "dtf": {
@@ -520,15 +520,15 @@
       "valor": 10.76,
       "cambio": 0.0,
       "unidad": "%",
-      "fecha": "2026-12-09",
+      "fecha": "2026-12-11",
       "fuente": "Banco de la República (API SDMX)"
     },
     "tib": {
       "nombre": "Tasa Interbancaria (TIB)",
-      "valor": 12.26,
-      "cambio": 0.02,
+      "valor": 12.27,
+      "cambio": 0.03,
       "unidad": "%",
-      "fecha": "2026-12-04",
+      "fecha": "2026-12-09",
       "fuente": "Banco de la República (API SDMX)"
     },
     "colcap": {
@@ -542,7 +542,7 @@
   },
   "datos_croma": {
     "conectado": true,
-    "ultima_verificacion": "2026-12-09T21:26:09-05:00",
+    "ultima_verificacion": "2026-12-11T00:19:18-05:00",
     "ipc_oficial": {
       "valor": 6.62,
       "periodo": "2026-11",
