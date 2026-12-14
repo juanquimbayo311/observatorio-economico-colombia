@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-12T22:57:05-05:00",
+  "ultima_actualizacion": "2026-12-13T22:16:27-05:00",
   "estado_legislativo": {
     "etapa_actual": "Aprobado en 1er Debate (Comisiones Conjuntas - 4 dic 2026)",
     "proximo_hito": "Plenarias de Senado y Cámara (antes del 22 dic 2026)",
@@ -9,9 +9,9 @@
       "Verificar texto definitivo compilado en Gaceta del Congreso (~132 de 152 artículos aprobados)"
     ],
     "ultimo_registro_congreso": {
-      "titular": "Untitled - Senado de Colombia",
-      "fecha": "Fri, 11 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPbHRjWWhwWVY3ZUJVa0VTSGhpWGs1cnlLN0ZudW1KUXkzbDFtSEJBTi0td3JWdFJaU0tQaVVhcnQ4U1ozSXQyNFJqcmhvZm9rbndkelVMY3ZPdVZxWERmVlF3Zk9QVHlhRzhjeXB6S1J6WUtzUW5TUFo5VFBLZC16S1Rib0hfVmFlako5S05oVTFDVm54Vzh2b1RZZHl0cEtvc1Z5WjNUNzRoeXNwc2dGbXhPa0piWlVoWnJqM2Yxd2VnNm0zZ1MzU2xFc283bnlwM3phRVBxLWZwVzN1?oc=5",
+      "titular": "Untitled - Ámbito Jurídico",
+      "fecha": "Sat, 12 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOLVZ4R3BzQzZSeEhUNUFtUE1fWjYwajZqV0xKeDgzQnNCZTZRb3ZnQ2NfRVZKaVNHYUh4WGhpTmZnZEswTnFzNWYzQ1hQQUNENXpfYjNrM3JCb3hEcWpjV08wZ0ZwUGNYc0hZRWdfNFI3OFRvSHFsbVhVdjN3RWZaZkJFa1BldjZqZDNXd3hCZldDLW54UE1sYnJwR1BNZ3U3STU0WVl3SGNMQnNNcVBaaUMya3RtMHdzMkZWTlE2c2RXV0JuV1F1WnhKbVBfODdBU2RuRkYtT1JaYzM1Ym5GUmdVaEc3RFNWY0FiNlpaMmlBQVVPNi01T0xUNkVPcHV3SWJLaWt0OVJCWk84VHR2YnZUSVhNWm5xOW1EaHhrZEdFWkhoU1E?oc=5",
       "fuente": "Congreso de la República (senado.gov.co / camara.gov.co)"
     }
   },
@@ -47,28 +47,36 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5vYXFVVDhmSjFaRjZvUExlcllFa1loX3EwNW8zUWtpMTUweG5HMGsySWNJU0JlNnBjVDFySHJPZVJCSGRCMkRjWUROTGNJNmFyTFJUaWJGeHVkQ3ZBTk9kY0EzSzFsOExYN1ZzeXlIODVienBn?oc=5"
     },
     {
-      "fecha": "Sat, 12 Dec 2026",
-      "medio": "CAMBIO Colombia",
-      "titular": "Hacienda usa a Fitch para pedir la Ley de Rescate, pero la calificadora advierte que el ajuste se quedó corto - CAMBIO Colombia",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNaWlRUklQaS16ZkM4bjFidEpUSnJ0cHIyYzQ3S2JrZ1B6ZXIyQWk2aE5FeEFjMlFTeVFfemhoTmxVMWhnalY4V2xUUGNvRzZSMlFoM1hvMjJwdVJOZGppbTk4VGwyRk5wT3dJU1ZXd00zNk9YazE1TUZKRXNKb0xoNFNNczk3Q0xTNlYxUTRDMFFXUmpEVGdTNjZ2Z2JiS2NhRVl4SjFhRjNwZzNFMFEyU3BadU91eV9yQUZ6emZ3elYwU1ZsSE50WkRHT1BHRXVydC1IbXN5a0ctQnFISzBv?oc=5"
-    },
-    {
-      "fecha": "Fri, 11 Dec 2026",
+      "fecha": "Sun, 13 Dec 2026",
       "medio": "Caracol Radio",
-      "titular": "Tras calificación de Fitch sobre Colombia, MinHacienda dice que reforma tributaria es indispensable - Caracol Radio",
+      "titular": "Esta semana se retoma la discusión de la reforma tributaria: Así están los tiempos - Caracol Radio",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNXNQb2MxR25fVVNRcXgwc05CdTNIbVpVNjFfLVZHTGowQjVKYS1NMExfOTYtMkQtdXFjYWZNYlYtUkVLblQtZ2FzdGNUeTNtYm51NWlHam1CRjlVTDJfWGlvQ29FbS03WkRNelVfODdvTnpNQnJ2bVNkcHd0dTY2NGZYYVA5VnR6ZERMZHhlVzdDYk1HV2RpTUNnYXVZaXFvbG1hM181VDVMa3R5TUxqWjBoUzNkQ2puTFBWLVdHSmIxclh1SW1LSTVkTDFpUdIB4gFBVV95cUxQRFJ1RFFvN3A2RW5sa3RBbW5iZlI0bVp0LWpvYWdZQlFrZ3FtVnJ1cHZfSnQ4Y2NELUN5OUxlX3Z3Tmk3d3ZuMUg2Q19XdEZZQ0pKaTYwU0VpaUpTSFVfZnd4VVNPYXFaWVd4OVpicGtjZmpCSGJ4eFpiTnM4XzBvWEg0SHZrODhFeG5NY09LeUhJVEdkekZBMzhjdlhWNFBtTlczSTRrNHNqaFFtckxVcnVUbDkxZGhYVEdRQnJDcTlocEYwWm1zUXFWSzlyV00yNXZqTUNFNlFNbEp3WndIRWh3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYWY5U0NaMF8yMmg5Nm52SXhUQjhrQXNpTnZmdmJIRV9YZ3FYT0lJc3MwZm40bktqQXNTOHZjWTBTTmM5U0RUdExwQTl2RTBJWmdIRTgwN19fbFJQcHFURWs5M3FRUkpaM21vNVpuaTJ2NDF3WnZfVmFDZjVIaV9GVENBME1SZ1pycVhUT0gxRWhacWlYR3JGV3ZVWXdXcWg0M0lZdHNnQWQyQ1RNcTZ4MGUzcGs0bm_SAcsBQVVfeXFMTlhMU0NaS3MtZXA4dGNQSGVHN0E4MGh2aEhYRzBiXzMtVkZ3TGsxenFtMmc4Z0pMTW43NC1pMDNCMWYtS3Q3Rk5zcWJvYlA5dVViM09mUVJiVXUyV05QX2E5NVltd05SemVWQVVGamd2Vm5KOEw4YzQyRlNOSXcxeVBhSDA2YkNqUGxOdUZaN2xaSWtod0w0dE5IODYwTDloYjVXNHVuYlNnY2xhQnljWWlnbTFHbktuS2Y2X0h3NkdQb2dIZFF6dzNoVnc?oc=5"
     },
     {
-      "fecha": "Sat, 12 Dec 2026",
-      "medio": "Valora Analitik",
-      "titular": "Con reforma tributaria de De la Espriella esto pagarán de más por salud los trabajadores independientes en - Valora Analitik",
+      "fecha": "Sun, 13 Dec 2026",
+      "medio": "Portafolio.co",
+      "titular": "Expresidente de la Andi, Bruce Mac Master, advierte que ley de rescate perdió alcance fiscal - Portafolio.co",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPVndiSnJsM09SM3hoaEV3QkloY1dDZkR4ejY0WDdXVjNyZWtQakFlOElrektXYTVEaWJETjRuMy1xVERzSmdSTnFFNFRLV1dFc19tRHNYd3NuaGlIa3phSGkxQVVyOHNVSmxNQjB0aFB4TnBnLTRTYURUMENwTC16X09jZVJZeENBdm1kUEtoaGVHRFh1eXE5ZzRpc3JQVGxvTWI2SVFIb0xpRW5iRkdVRlpkNmw3dmVxM05jeDhTaVQxdXAtcjdFbk9FSk1CVVhEeUVWLXpGM0ZBRWJzbE5XelB5QjVHUlNHbkZNQXdfVDFDU2h0U0ZMcU5SalrSAYICQVVfeXFMT2FoQ3NBNmVJU1lERWhnbk51RjZBeTRud2dxSzVZZ0FDZkY5Nm5XQTRsY09vamZmN21JYVJUWjRPQkZpMmNKR2Y2emFua19mSC0yWXJoSGFnaXVKSkJZRGtIWDFMaVMwYmlJckxMM0tUeVVtUnFON0hBMjROWS1JNDk4YkhnQTBxYlNwRmxRd0Rnblh3Q1JGbjBSS05QeWtGbjUwN1VqclppYWNxYUtZbS1sQUxMaHc4OFFfLVZJekE5aXNlSTZfUUgyak9TRXlTeFJoNC1HNEVVYW5TX3NkYmtjcVRucDVuQ2JzWnFRQ1dOTkF2SVNYQ2dxMzZMZ041eWt3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNczlwS3ItYmpwaEc4cS1raWwyMW9ab2k5M05pQV83UGVTODZCck95SDRSMDdTVkZHTThROThSWkVvbzZENlJ1NkdtbU1tVW03MjM4b1h1LVBuNWstS2M5TlVHbm5fMlFMWTFCVlRCRUcwX3NZTnRDcEVQVTRSX3dKQV9TVlhwRFctdmJZQUJCcXBIU1ZFX1AzZXd5clFOS1M5dG9JSHNsT2k5aHF3OVhGYWtjRHhTdHRKdVI2SEJzQk1CNWYwemMteVVEMWprN1hSYktrVFRxVnrSAd4BQVVfeXFMUGJNZ2xwSGhOOGtFcFRleTlZb0FYMElJcG5nVUEzWlZqc3A3X2RtMTd2M29VSnpJT3pCZ3JfaklUQmh3amg1RzJTUWI1TE1FSmoxb0Q2NVJ0WXJzQS1qS3RFRU1rSl9QTlFhWWpPX2lZczczalR3c1cybGtwUm9ray1zNll6c0dtSGxjRHFGbVBlUl9ramVfRlZnZUdWYmcwLU1WX0VCQ0lhbExaMW5xci00OEIyY2ZoWFd6WVA0NmU1ejdpWnpiLUtUZ1JpOHgxbmRMbWtvQTR0N0RvcHZn?oc=5"
+    },
+    {
+      "fecha": "Sun, 13 Dec 2026",
+      "medio": "Infobae",
+      "titular": "Bruce Mac Master cuestionó los cambios a la ley de rescate del Gobierno y advirtió: “El país necesita una solución estructural” - Infobae",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQSW1hZzYxYlE2OUFObmFmM3lGeGxjSWdoSEtYQjU0NjYwV3FCUENEOVh0TVVWeFhmTnVqS1Q0S2RrbHJja28wOXNKcG5sMG04M2ZkX2x2U2gtVHpBMExpNjNtT240U2JzMlhuN0s0aHRQN3FfOWpMbHJPTXJFQWROcGxxOVJyNmpfWEZ5bjktOC1LR2hGUlROaTVNVTJVcWJfd1p4eGdBZTFtRXE3OW8weHJzdWNkd19rcFlEa2RRUWtCZ0F5SVB6UHpHd1JQaER6d1lER05fSXYyUmlwekR3cG5SZW5XelgyWGFyOVdfMEV1a2doRzFNTTZvQkNfQdIBmAJBVV95cUxOaHBRNjZRdlFNVW15eS1OSzBiT3lGNEdvTENGM1Zmd29LYk9WZUF1aWtyYTYzT0xiVGMwa0ljYW1FSEYyNHBRemIyT3V5XzhpaWgzalBQOUdKRDExcTN4dF9aMUtKc2JyNkItUDFrX0tWT21VRGVITUxwa1BPQ2ZmRE5TSXhUcTg4N1FNMXBNcGNnam5qZno1bHBjV1hzQUxTckp1dWNXeVdjRGIxX0w2X3dqSVoxWlZtbFdvX1EyOVBKcHVBQWx1ak02YjN3RjBzMURUeW9JME84emJvZGVKUWNGMWppTnpILWFsenBpU0hwQUp1Mm9QWXhuenNCTnhoblF4ZmZMeTBMRUZFanQ1eGhMRFZHUUhs?oc=5"
+    },
+    {
+      "fecha": "Sun, 13 Dec 2026",
+      "medio": "Valora Analitik",
+      "titular": "Ley de rescate en recta final: entrará a discusiones en plenarias del Congreso este 15 de diciembre - Valora Analitik",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQRW52Q21WQk9MR2ZpS21UTWs0azdnS3dNam1oeUxDZi1rSnVtY2lDUy1JZUwyTk1yYldtbkhxaUliU3doUmItbDhUSEx5UmRSajFJV1FpeFVqcEx5QzNVQmtoOWJBdGE2eEFpbUlUVWIzTDNIMElNQ011ZFBtckNjSXJTOGVBaVIwR0pQSW5nWFVUSGMxZG5KUzA0ZFluZi1XTXlLRXo1SHQtT1ViNVBMQW9ETEVoZDdiNXVSa3lJeVo3aEtVbjN6VTBR0gHPAUFVX3lxTE41WHlCS0FGWjQtYVBMdWtpRWo3UFhac25pYlJFOG1ETktieFhsNHJpZXlZYW5QcDJsbG15Wkc2WDdqbnlveXo2TWFmdUkzZlRXemtGY3p2SnRmNklTSkNrYVkwMVRGdHVQc096VVh5Q1Ewam5HQXMxUUpsTWpqNjdxT3FQUTNCenlzdW55WFc3d205WV90UUdfNmY3THdtWm5LVnVKQUdBZ3FWdmJHTFVOWUtSYl9EQkVJLWl1SUpGQU85a1BVNUtwWkNuajZCNA?oc=5"
     },
     {
       "fecha": "Thu, 10 Dec 2026",
@@ -87,20 +95,12 @@
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX01pYnhKeHVGaEtLN3JfTVVWQ1NKZHRVcWZ3ZGJ0MkNvbEZST2tTak4zeTA1bGV1b25sX3l3ZXYtTWtxTGVyczZGV2hTRDNnNjJ1bUFZWFJkWFZBMkhLMzJBNkpWeDNfWEVCUExYSHhqQ01CZ3BITWFKMXlmMDdGOV9Jb3RJQmFnNFRERThhVVdvMV9wb3NQaXI4ZXI?oc=5"
     },
     {
-      "fecha": "Thu, 10 Dec 2026",
-      "medio": "Bloomberg Línea",
-      "titular": "Reforma tributaria en Colombia: quiénes son los ponentes y cuándo es el segundo debate - Bloomberg Línea",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQTXIyTWxuVjBPSU44aUFLTnlRYlpNNU1rdC1YSUpJTmFlTVAta3VxbWNlcVNBZGVqbnhyamNnTkVkRERjOHNLY2RkNWJDTzlBM1RIRFhjM1lPM3ZKV0stQWVDSE04cDJlaTg2ZDVYT2N6VEpCS2ItZGdxMzlORkQ1UVVodDhBYXVleDRVRFk5WFhDQU5ZdkxGVm5RYWpzVVBCMGhVRVM2ZkkxQTV5UmQ3VWw4THBYdFF0ajhrMUVKdUNyMkNVMVlQZHhGOUYyMEozUlU2akdpb2FrclJldHNaancwV1NWYTktVHZB0gHrAUFVX3lxTFBNcjJNbG5WME9JTjhpQUtOeVFiWk01TWt0LVhJSklOYWVNUC1rdXFtY2VxU0FkZWpueHJqY2dORWRERGM4c0tjZGQ1YkNPOUEzVEhEWGMzWU8zdkpXSy1BZUNITThwMmVpODZkNVhPY3pUSkJLYi1kZ3EzOU5GRDVRVWh0OEFhdWV4NFVEWTlYWENBTll2TEZWblFhanNVUEIwaFVFUzZmSTFBNXlSZDdVbDhMcFh0UXRqOGsxRUp1Q3IyQ1UxWVBkeEY5RjIwSjNSVTZqR2lvYWtyUmV0c1pqdzBXU1ZhOS1UdkE?oc=5"
-    },
-    {
       "fecha": "Sat, 12 Dec 2026",
-      "medio": "Metropolitano",
-      "titular": "Reforma tributaria plantea subir aportes a salud de independientes: así quedaría el pago para quienes ganan $3 millones - Metropolitano",
+      "medio": "CAMBIO Colombia",
+      "titular": "Hacienda usa a Fitch para pedir la Ley de Rescate, pero la calificadora advierte que el ajuste se quedó corto - CAMBIO Colombia",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa18zdjQwMGhNb2syN0ZDOXpiU3Foa3RERGFfZkZ6NFRBNTJGaFBtakdCcTFVRV93bU42YlZwaGtiZE96eHd6eHRudXZDRnZKR0xaVm0zUXJVUWpVdXlaZkJPVDdsU2FLSnNHcDI0NWxNMHJ2WnU0RkM4T1pUc0M3ZHc5YzRYeUozc0xXekluc21ldkVJ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNaWlRUklQaS16ZkM4bjFidEpUSnJ0cHIyYzQ3S2JrZ1B6ZXIyQWk2aE5FeEFjMlFTeVFfemhoTmxVMWhnalY4V2xUUGNvRzZSMlFoM1hvMjJwdVJOZGppbTk4VGwyRk5wT3dJU1ZXd00zNk9YazE1TUZKRXNKb0xoNFNNczk3Q0xTNlYxUTRDMFFXUmpEVGdTNjZ2Z2JiS2NhRVl4SjFhRjNwZzNFMFEyU3BadU91eV9yQUZ6emZ3elYwU1ZsSE50WkRHT1BHRXVydC1IbXN5a0ctQnFISzBv?oc=5"
     },
     {
       "fecha": "Wed, 09 Dec 2026",
@@ -332,6 +332,13 @@
     {
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
+      "fecha": "Sat, 12 Dec 2026",
+      "titular": "Untitled - Ámbito Jurídico",
+      "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOLVZ4R3BzQzZSeEhUNUFtUE1fWjYwajZqV0xKeDgzQnNCZTZRb3ZnQ2NfRVZKaVNHYUh4WGhpTmZnZEswTnFzNWYzQ1hQQUNENXpfYjNrM3JCb3hEcWpjV08wZ0ZwUGNYc0hZRWdfNFI3OFRvSHFsbVhVdjN3RWZaZkJFa1BldjZqZDNXd3hCZldDLW54UE1sYnJwR1BNZ3U3STU0WVl3SGNMQnNNcVBaaUMya3RtMHdzMkZWTlE2c2RXV0JuV1F1WnhKbVBfODdBU2RuRkYtT1JaYzM1Ym5GUmdVaEc3RFNWY0FiNlpaMmlBQVVPNi01T0xUNkVPcHV3SWJLaWt0OVJCWk84VHR2YnZUSVhNWm5xOW1EaHhrZEdFWkhoU1E?oc=5"
+    },
+    {
+      "entidad": "Congreso de la República",
+      "area": "Congreso y Reforma",
       "fecha": "Fri, 11 Dec 2026",
       "titular": "Untitled - Senado de Colombia",
       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPbHRjWWhwWVY3ZUJVa0VTSGhpWGs1cnlLN0ZudW1KUXkzbDFtSEJBTi0td3JWdFJaU0tQaVVhcnQ4U1ozSXQyNFJqcmhvZm9rbndkelVMY3ZPdVZxWERmVlF3Zk9QVHlhRzhjeXB6S1J6WUtzUW5TUFo5VFBLZC16S1Rib0hfVmFlako5S05oVTFDVm54Vzh2b1RZZHl0cEtvc1Z5WjNUNzRoeXNwc2dGbXhPa0piWlVoWnJqM2Yxd2VnNm0zZ1MzU2xFc283bnlwM3phRVBxLWZwVzN1?oc=5"
@@ -349,13 +356,6 @@
       "fecha": "Tue, 01 Dec 2026",
       "titular": "Reforma tributaria lista para llegar a las Comisiones Económicas - Cámara de representantes",
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdTRobXRtT3dEeDZaZGktRW9oZE9SS2paNHJMSFZBVmJ1U3c5Q0NEa0JoQXcxWGxNTDRsQ2RNNml0TVZnWjFyX05CNDNJdnpsWnRKdjhFSDg4ejVwUk1aVTl3eHFqSWtCTnk0dnNmUVZWTWxZbW5WU294c2NGbnFYc002QU5aN2xmYmZOSkNnejFCdm5ETVE?oc=5"
-    },
-    {
-      "entidad": "Congreso de la República",
-      "area": "Congreso y Reforma",
-      "fecha": "Wed, 02 Dec 2026",
-      "titular": "Ponencia de ley de rescate fiscal se radicaría el miércoles - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPRVByeXZYYnVvUmhJT0RQSEpDeFhMVWtKYW1sVk5PMnh5WEZScFRGcG9kay1CajFpM1JMdDkxcVhkbWtpUTlRV2hLU2pkT1RFR21zUUdYZjBURzBfSUlFSTVuWkRTdk42d3JGM2NTWTVMel9QX1hzd2tiWGhZYVY0ZDN0V21lT2Y4SzV6ZHFwNA?oc=5"
     },
     {
       "entidad": "DANE",
@@ -381,9 +381,9 @@
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Fri, 13 Nov 2026",
-      "titular": "DANE oficializa Comité de Expertos Externos para fortalecer las estadísticas del mercado laboral - DANE",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQVk9haXBENC1RSU94dTZ3c0dMV1M4ajRvQVI1VlNoWl9ZZHcyMmFfc2JtUF9qSlBIY0tmRHlGLUFqbUNYUGZ4RGVhY3Y1UVNGT0lyWjBITHl5TENKQjJiaXV0ZW41N2tFeEpBVVAwc0ZwbkRYQ3lLUXdORXg5SzBhVzBIU1lZTXNwbnVHaGRLRXY4TWlGaFlvQklNVEI2VzJsZTlnR2V0SWRWR0Nxa2ZrY1BPY1R1dTRtTWxxdThPdnc2Q2VLc3lzbkJJcjRXSzJqbHhpSmljcElqQWRud2tfQUlveDljUQ?oc=5"
+      "fecha": "Thu, 06 Aug 2026",
+      "titular": "Mercado Laboral - DANE",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTUs2eDBpeXBnczZ3eE9wcWtraGpsakM4MXFfTU1JbmpVR1NWTkNfb2E5MHhtYUh1eEtMOThXc3pUUUxYR2x5a3B6a3VxS3BxaW45Q25YUjJkeThXZF9oSlFXSGtHYUVvNjFSRlBhZUxkeUtUVjVvNnhuVEtxZ05qSjNuSHB4VWttOEhTUTVhRXBEX3F4bWh1c0d6d3BQSHNyaGc?oc=5"
     },
     {
       "entidad": "DIAN",
@@ -391,13 +391,6 @@
       "fecha": "Wed, 22 Feb 2017",
       "titular": "Dirección de Impuestos y Aduanas Nacionales - DIAN - DIAN",
       "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE9mc0g0ckIxUmdtVjhMeEhmeldwVENmUTdEUk1tVThraHJwTWtOOHhJck14OUtGMjlsb1d2Sg?oc=5"
-    },
-    {
-      "entidad": "DIAN",
-      "area": "Tributario y Recaudo",
-      "fecha": "Sat, 14 Nov 2020",
-      "titular": "​​​Devoluciones o Compensaciones​ - DIAN",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQTdrUVBtX0lZcXBZQmpjd3hpWmtodDZoMHFDb29YdlBkMm9OTjlaSGU2WHl2QTZPWkpIS2ZQdG56RVA5UFZ6WUxoVTU2Q2gtSHNUQ3JmbVVrbHljTFpCcS0zQm95OXBjNWZlM3BYMjUyUndWemdMTXlkYm5Na3R0NnJjeUt4dXVuZTl1U0UxZ3NMNlBGWHVxT2NJT2FDbDJudU9fUno1dFR4NlQ3ak1qRExZVkN3QQ?oc=5"
     },
     {
       "entidad": "DIAN",
@@ -414,6 +407,13 @@
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQYXdlU3BXTnM1dGF3ZVN6bzFNNm9kY0dNVUwzbUtEckxnMHBRbWZmSXhDaGczd2hLM281MTk1Y3dsT1Y5WnhXdU5haXpuWGdIWE5HTFFlZXBMbVRnMVBJTHE2c3BSb2djSW8za0xBOXhJZw?oc=5"
     },
     {
+      "entidad": "DIAN",
+      "area": "Tributario y Recaudo",
+      "fecha": "Sat, 29 Jul 2006",
+      "titular": "Trámites y servicios DIAN - DIAN Muisca",
+      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE90X19yT0ROeEE1VTVFVEQ0Rm9Bd1B5d2lIblJCU0dNRTBENXdXSVJBaTlCUDV6bGlIbUw3RlFJX28?oc=5"
+    },
+    {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
       "fecha": "Wed, 15 Sep 2021",
@@ -423,51 +423,51 @@
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Thu, 11 Dec 2025",
+      "fecha": "Fri, 12 Dec 2025",
       "titular": "SICODIS - Departamento Nacional de Planeación",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB2dVJrSUZ4WW5acXYzZGJHZkVIdUZaQUlySzBpNDcyQjVIa0QzQk54cS1ndUo2SnhmdXRpNVA5RDdkaE1KbW55N3FBWnl0SFNNWnhaOWVNNGNwckdKWDJuSw?oc=5"
     },
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Fri, 10 May 2024",
-      "titular": "Sisbén - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNVHJCUmY4V1BxcEo1cjRTaEF3dUtpSFVxa0tSeDlIQ1YzT0MzN0RoV0plcjNmZ2lDSkNxMEIyXzdTU3RQajM5aDAwSW1GSENvdXdvb2daeHV2SFQ5Q3NfYWFvYWtyQmJMOG05R19UWW5hZUFBb0gzREoyQkpuOV9NRThMb2dvTThpRkpidC1MY2JJVnVfT2VHcndpdTVnU1BMWHdxYzdoZ05FeHBNSGV4c1lvRlZmQUNXRm56eWp1M2FjRkRndjRGdTRQZ2hMUzQ?oc=5"
+      "fecha": "Wed, 02 Feb 2022",
+      "titular": "PROCESO DIRECCIONAMIENTO ESTRATÉGICO Código DESF24 FORMATO Informe avance mensual proyectos de inversión Versión 01 INFORME - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRTRnREh5RkJPSlRwTF9MWm1LSXhYZktXdHVaTm93MXZPaHlZWklUbi1aWWI0ZUhRdjZpSmd2V1o1b29yeElQeXc1ejB4eGh4WFlsTzVGUGk3NlBfTGtrOHJ3NGtLaHVjSHNnc0RnSHhMcFdSMGtCUGxZMkR3amVoNnNjMlIyWVFfUXA0UzJGdFhIT2RoazBkTFZCY1Y3S1RZQklnaGZVRmFiQXlJc2hCSjc0WEVBUFFIQkZGVQ?oc=5"
     },
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Thu, 03 Dec 2026",
-      "titular": "Mesa de expertos del PND analiza las propuestas que buscan priorizar 2.495 proyectos por $566,9 billones y llevar el crecimiento económico al 6% - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQbzhGbmNaek5Xb0RNRWVZdG85UjdQeS1qdTZDRjhwWmNCRjFTcGVRLXR5NVJNN2FxX2FoYlM2czdSbUhIX3ZKbWRLc21VVlFtNzJ1WFVkNmVHenJNbW5UWmRZZWZ5TWZCdmNtNHpYTzl5MHdzQmJTTlBsNzlvZTJJWm1JOFltenA1OXdKZlJPOG5sTWltRjl4OVJmaVM4X1lzRnNzUUJpM2sySnFVZldOMy1wWkF2d1lac0djWjBnRzVSOWdSWWZQeDFSdHJ1eFFXSHY5TGl3TTl2aTNHeV9Femp0U2hLYkdP?oc=5"
+      "fecha": "Wed, 28 May 2025",
+      "titular": "O. Transitorias SGR - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQOEtCV0FRNDhRMnlHbS1YQkRNamZmb0F1bFVWUDZKRVBYYWVaOXpqbE9hMnJnWVM3RmxwRHUxYndVZ1FwWkdvOWRDNFpNRU04U21MVVFzampHV04yOUp2QXVyUGd0SHlGaXpWVW1FOFdlMXFyT3U2NVhwc3BCN1RjTmwyQW9qWHV5LTdteW53YVBiOEdISUZ4bTNxdkh6VGZ3SThPVGZjeFhpczU3Sy1yUDI3bXhNc0MtdlJYdDhMLW5xUVYtZy1oeWtIS2prYllCM25xaHhqQUFPZVNoSFRWVmNn?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
-      "fecha": "Tue, 08 Dec 2026",
-      "titular": "BID | - IDB | Inter American Development Bank",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE41M0ZpeDJaVWZLbE9jWWdYSzlIclJSM0lvZ3l5SThJemlweU0zR2lfQmlCVU5rUldUODRsQTVDLTI2MkdtUDVfajRGRk5rbUppMTI3Wl82X2pBSUx5SmpOYTdhU2p1QQ?oc=5"
+      "fecha": "Mon, 15 May 2017",
+      "titular": "BEO PROCUREMENT OPPORTUNITIES - IDB | Inter American Development Bank",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE83NVNPVnV6Wnp4SEg2cW1nN29tdFlxSmo0VC1pLURLdXR2WUlqWkFSYUszalZ1TzhOd0R1cFZfVUN1OTRHRUV5Wmg5YTJyT3FIZXc?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
-      "fecha": "Mon, 07 Dec 2026",
-      "titular": "Programa tentativo - Visita a Colombia Objetivo • Conocer las buenas prácticas de operaciones y desarrollo de mercados domés - IDB | Inter American Development Bank",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAzcTA3MVcxRHVSOUNxTFhDV1JGN2RIQUZvM0h3WS1QbHAxRmFaTGxjcnI4c0E0UGFKMU90S2o3ejJFSncyYU56Uk0zVHM4R2VlM2lSeWtJMnJSLVU1?oc=5"
+      "fecha": "Mon, 16 Nov 2026",
+      "titular": "BID | Grupo BID anuncia paquete de US$14.000 millones para Colombia - IDB | Inter American Development Bank",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQRHZpRHFGcnNseWtBSV9pX1VWRUFrYWNSOW5UN2hnZmJ0bzRya3JlNWRvMVhWRXFuQV82LUJDeERrMHBQVVVBVkRaN0ZRTThhZlFMSmxHeTBMVklRVHpfT3RrRUNxNVM0VTNNOTBjcTlJd1czak1JTlpIQmhEQTNmX0xOV2JJMnlWN0VqN3NMUm1rakVJUnVR?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
-      "fecha": "Tue, 08 Dec 2026",
-      "titular": "- IDB | Inter American Development Bank",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE84djJZZHRQclpzLUxrRjBWRzNOb3ZfOHE0Z2ltSzFQMWQ5NGJHOWRiNlA0ZVB1VWltMFhZXzhRdUY2VlVaamZVcElrS1gzVUhGZlhTU2JKeFJET2My?oc=5"
+      "fecha": "Wed, 01 Jul 2020",
+      "titular": "Descentralización y autonomía fiscal subnacional en América Latina: Panorama comparado de Brasil, Colombia, México y Perú - IDB | Inter American Development Bank",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXRLeUpBcmF6TFpqZ0tNUFh5Zk9Ld1o2ck5DRmJOQW5QTzl5eU5GOV9KLUNJYW51V0R6T0stMFdocWdXMGF3alVHU0dtVE1vM0VBVUZzMUVMNTVKX1J1VlR0cXBrNXRFSElBejRXVWxYZkIwN1QxckVnTzZyVFBLM29sTFFITkgyZUlfaG1zc2xFaUctdjJHcElqZ095X0thYUtrMXJBQk40VzlUTU4taHVreG9xQTdGRUVHS1RFWnRWZGE3Yjk4?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
-      "fecha": "Tue, 08 Dec 2026",
-      "titular": "Microsoft PowerPoint - 3 Colombia Carolina Soto.ppt [Compatibility Mode] - Events management system_ Colombia_ Nuevo Código de Transparencia Fiscal del FMI [38603674].PDF - IDB | Inter American Development Bank",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWkZEczFoMGh1WWFsQ1dZcl9TOUg1c05wQ0xMSm5GX2pvajhtTVRqa0lWOFU1NUtwVzJDaU9xZVVINTNQeGIycnlfVmYzZ2Y4NEhtdnlXemJQaTR5bjgwaVpvLXNXbUsyd3o0ZzFiMkQyajc5Qi1XdXlOejVibmwxei16TThkbEJpSEtCNTlaWGQtbThXRUlmWHlDZmUzVnFGSG5fb1RHRG1WaGhNakFadENTUQ?oc=5"
+      "fecha": "Tue, 27 Oct 2020",
+      "titular": "CRECIMIENTO ECONÓMICO CLASE MEDIA - IDB | Inter American Development Bank",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOS1l3d2g1LUtMdDhCSmpJc3hCaE5mNDRXejV5UTRQUGlLdjZxeE5PYVdpNkFKTE50RjBNUG9YZ3hqSWMxbnJ3WDYtMUVKanZjRmZodG1MU1ZBTFh6dEI0aVo5bElKdzctX0ZTcUVLZ2Q3ZXJTcU9IdmY4U2VMUC04dnVkY19TVTJDSFVqU0FWay01V1NGejk5S3R1bFNEVDF2ZDY2RWJBU3kzWGI2cWZrU3lxV2ZnLXZvajZWbjZqYm83LV81aDhTOVRTbmFaN2dRNTIydE53?oc=5"
     },
     {
       "entidad": "Banco Mundial",
@@ -475,13 +475,6 @@
       "fecha": "Sat, 12 Dec 2026",
       "titular": "World Bank Open Data - Banco Mundial",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1UQ3gwaVE0UWIwWjFsVksxMkFfTnFvYVY4MFR0NWhySlEzU3RqbG56RWJMWmtuLV9IVFRGSkdTdTJ1cVRHY3pZZ3F6cVpqRGlyb0pxZHFkR0RwREMzTWJJUm5oZThkem51TzZMTkY4eFFDVk5YWTk4?oc=5"
-    },
-    {
-      "entidad": "Banco Mundial",
-      "area": "Multilateral (BM)",
-      "fecha": "Thu, 17 Oct 2024",
-      "titular": "Banco Mundial – Desarrollo sostenible, resiliencia y crecimiento económico - Banco Mundial",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VeGIzWVd2cFc4djhPUy1PMVplWkZPR1JwZk9WQm0wQWIyY29oUFh4VkZaYmxIMG05cDN5QWxyandmOU9TOTVhdmF3WkhjX25XV0E?oc=5"
     },
     {
       "entidad": "Banco Mundial",
@@ -496,6 +489,13 @@
       "fecha": "Thu, 11 Apr 2024",
       "titular": "El Banco Mundial y Colombia reafirman su compromiso con la acción climática - Banco Mundial",
       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOS0M4enhsNzRQd0xBQS1fMFFKVExVTnYySV9ISlZ1LWZMakt6QUw5Sk9WY3dueXBRcVgycDZrbkZvNHl6Mm8tNXNIMTlqc2ZyRGh3eGtKby1aWXF6SlVJTGsxNUIwZ3dWcnN4U2pIZDlLaThCYzhvOEQweXZ5djFPTEZ1RGIwUlRYMHp1aUV0WERYQXNLVGFoM1U5Y1N0NDFsMk82bnNPZThDTU0wY0FrUVBsbVc2Z0NVUzRucTZLQ253MUN0SVpOdTFOVmhFZmREcms0?oc=5"
+    },
+    {
+      "entidad": "Banco Mundial",
+      "area": "Multilateral (BM)",
+      "fecha": "Fri, 09 May 2025",
+      "titular": "Colombia Memorando Económico del País : Crecer para prosperar (Spanish) - World Bank Group",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeDZEUWlyWExHZkFjbDJydWJCeEVlVmFBLWhaR1M4d3BwQ3k5WlhZN010WnZXWFZyV0w3N2F6MFh5YV81OFhCMUdZWlpzMGNDc1dNQmlkU3pFVE5BQTdxRmg5azNkZUNqMWdIejNGQjNzS1ZUb21TOXJfZFRHVnJRbnhqQnJrTzRrSnhZSDRzR0UwWGhxU0JxaUFLLTFfU00?oc=5"
     }
   ],
   "indicadores_banrep_sdmx": {
@@ -509,10 +509,10 @@
     },
     "uvr": {
       "nombre": "Unidad de Valor Real (UVR)",
-      "valor": 421.9795,
+      "valor": 422.0076,
       "cambio": 0.0281,
       "unidad": "COP",
-      "fecha": "2026-12-12",
+      "fecha": "2026-12-13",
       "fuente": "Banco de la República (API SDMX)"
     },
     "dtf": {
@@ -520,7 +520,7 @@
       "valor": 10.76,
       "cambio": 0.0,
       "unidad": "%",
-      "fecha": "2026-12-12",
+      "fecha": "2026-12-13",
       "fuente": "Banco de la República (API SDMX)"
     },
     "tib": {
@@ -542,7 +542,7 @@
   },
   "datos_croma": {
     "conectado": true,
-    "ultima_verificacion": "2026-12-12T22:57:41-05:00",
+    "ultima_verificacion": "2026-12-13T22:17:02-05:00",
     "ipc_oficial": {
       "valor": 6.62,
       "periodo": "2026-11",
