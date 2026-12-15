@@ -19,8 +19,8 @@
       banner: 'Ponencia 586 págs (2 dic): salvó canasta, suavizó salud (4,5% y 5%), bajó tope declarar a 1.040 UVT ($54,5M), fijó remesas 3%, sobretasa 40% (>=38.000 UVT) y descuento 50% ICA/GMF.'
     },
     debate1: {
-      name: 'Aprobado 1er Debate (4 Dic 2026)',
-      banner: 'Aprobado 1er Debate (~132/152 arts., 4 dic): SE HUNDIÓ el 3% a remesas y SE SALVARON CDT (55,43% exento), canasta básica y licores/vinos; siguen tramo 9% renta, declaración 1.040 UVT, salud progresiva, sobretasa 40%, INCAT 16% Airbnb, $40/grado cerveza e IVA 19% boletas >4 UVT.'
+      name: 'Ponencia 2do Debate (14 Dic 2026)',
+      banner: 'En Plenarias (Gacetas 2008–2016 del 14 dic · ~161 arts., cierre ordinarias 16 dic): remesas 3% hundido y CDT (55,43% exento), canasta y licores/vinos salvados; siguen tramo 9% renta, declaración 1.040 UVT, salud progresiva, sobretasa 40%, recorte >$25B, INCAT 16% Airbnb, $40/grado cerveza e IVA 19% boletas >4 UVT.'
     }
   };
 

@@ -426,13 +426,13 @@ def cargar_base():
     return {
         "ultima_actualizacion": "",
         "estado_legislativo": {
-            "etapa_actual": "Aprobado en 1er Debate (Comisiones Conjuntas - 4 dic 2026)",
-            "proximo_hito": "Plenarias de Senado y Cámara (antes del 22 dic 2026)",
+            "etapa_actual": "Ponencia 2do Debate radicada (14 dic · ~161 arts.) — En Plenarias de Senado y Cámara",
+            "proximo_hito": "Votación Plenarias / eventual Conciliación (cierre sesiones ordinarias 16 dic 2026)",
             "ultimo_registro_congreso": None,
             "alertas_verificacion": [
-                "Remesas (3%), CDT, licores/vinos y pensiones altas se salvaron en 1er Debate (4 dic); vigilar que no los revivan en plenarias",
-                "Aclarar en plenarias si el IVA 19% a boletas >4 UVT concurre con el 10% parafiscal cultural (Ley 1493/2011)",
-                "Verificar texto definitivo compilado en Gaceta del Congreso (~132 de 152 artículos aprobados)"
+                "Radicadas ponencias positiva (Gacetas 2009, 2012, 2014 y 2016) y negativa (Gacetas 2008 y 2011) el 14 dic (~161 artículos)",
+                "Sesiones ordinarias cierran el 16 dic: si no se vota a tiempo, el Gobierno deberá convocar sesiones extraordinarias",
+                "Vigilar en plenarias que no revivan remesas (3%), CDT ni licores/vinos, y aclarar el 10% parafiscal cultural (Ley 1493) en boletas >4 UVT"
             ],
         },
         "indicadores_macro": {
