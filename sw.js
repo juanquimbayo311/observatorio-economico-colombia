@@ -1,11 +1,11 @@
-const CACHE_NAME = 'observatorio-co-v13';
+const CACHE_NAME = 'observatorio-co-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/motor_fiscal.js',
-  './js/radar.js',
-  './js/app.js',
+  './css/styles.css?v=14',
+  './js/motor_fiscal.js?v=14',
+  './js/radar.js?v=14',
+  './js/app.js?v=14',
   './manifest.json',
   './data/radar_diario.json',
   './icons/icon.svg',

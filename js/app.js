@@ -1353,12 +1353,11 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function updateAll() {
-    document.getElementById('versionBannerText').textContent = VERSION_META[state.version].banner;
-    renderPresupuesto();
-    renderPersonas();
-    renderVida2030();
-    renderFacturas();
-    renderEmpresas();
+    var bannerEl = document.getElementById('versionBannerText');
+    if (bannerEl && VERSION_META[state.version]) bannerEl.textContent = VERSION_META[state.version].banner;
+    [renderPresupuesto, renderPersonas, renderVida2030, renderFacturas, renderEmpresas].forEach(function (fn) {
+      try { fn(); } catch (err) { if (window.console && console.error) console.error(err); }
+    });
   }
 
   var mobileSheet = document.getElementById('mobileSheet');
