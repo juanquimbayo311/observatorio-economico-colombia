@@ -1035,17 +1035,36 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PESTAÑA 5: SIMULADOR EMPRESAS (EN SMLMV — V1 ÍNTEGRA)                 -->
+    <!-- PESTAÑA 5: SIMULADOR EMPRESAS (SMLMV 2027 + REPERCUSIÓN TRIBUTARIA)   -->
     <!-- ===================================================================== -->
     <section id="tab-empresas" class="tab-panel">
+      <!-- Banner Salario Mínimo 2027 oficial -->
+      <div class="card" style="margin-bottom:16px; background:linear-gradient(135deg, #ffffff 0%, var(--blue-light) 100%); border-color:var(--blue-border);">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--blue);">Acuerdo Tripartito Oficial · 15 Dic 2026</div>
+            <div style="font-size:0.96rem; font-weight:800; color:var(--navy); margin-top:2px;">Salario Mínimo 2027: $1.927.746 (+10,10%) · Auxilio Transporte: $294.254 (+18,13%)</div>
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">Total básico + auxilio: <strong>$2.222.000/mes (+11,10%)</strong> · Tope auxilio (2 SMLMV): $3.855.492 · Salario Integral: $25.060.698</div>
+          </div>
+          <span class="badge badge-navy">Impacto Nómina + Impuestos 2027</span>
+        </div>
+      </div>
+
       <div class="grid-2col">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">Parámetros Empresariales</div>
-            <span class="badge badge-navy">2027–2030</span>
+            <div class="card-title">Parámetros Empresariales y Nómina</div>
+            <span class="badge badge-navy">2026 → 2027</span>
           </div>
+
+          <div class="quick-pills" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="pill-btn e-preset" data-epreset="micro">Microempresa (5 emp · 1 SM)</button>
+            <button type="button" class="pill-btn e-preset active" data-epreset="pyme">PyME (15 emp · 2,5 SM)</button>
+            <button type="button" class="pill-btn e-preset" data-epreset="grande">Mediana/Grande (40 emp · 4 SM)</button>
+          </div>
+
           <div class="form-group">
-            <label class="form-label" for="eRlgInput">Renta Líquida Gravable Anual (Millones COP)</label>
+            <label class="form-label" for="eRlgInput">Renta Líquida Gravable Anual Actual (Millones COP)</label>
             <div class="input-wrap">
               <span class="input-prefix">$</span>
               <input id="eRlgInput" type="number" min="0" step="100" value="2500" class="input-field with-prefix" />
@@ -1067,22 +1086,39 @@
               <input id="eIcaInput" type="number" min="0" step="10" value="80" class="input-field" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="eGmfInput">4x1000 / GMF (Millones)</label>
+              <label class="form-label" for="eGmfInput">4x1000 / GMF Anual (Millones)</label>
               <input id="eGmfInput" type="number" min="0" step="5" value="40" class="input-field" />
             </div>
           </div>
           <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
           <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:10px;">
-            Sub-simulador de Nómina Patronal (Art. 114-1 ET) en SMLMV
+            Costo Real de Nómina 2026 vs. 2027 (SMLMV +10,1%)
           </div>
           <div class="grid-2-equal" style="gap:10px;">
-            <div class="form-group" style="margin-bottom:0;">
+            <div class="form-group">
               <label class="form-label" for="eEmpCount">Número de empleados</label>
-              <input id="eEmpCount" type="number" min="1" step="1" value="10" class="input-field" />
+              <input id="eEmpCount" type="number" min="1" step="1" value="15" class="input-field" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="eSalSm">Salario promedio (SMLMV)</label>
+              <input id="eSalSm" type="number" min="1" max="25" step="0.5" value="2.5" class="input-field" />
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" for="eSalSm">Salario promedio (SMLMV)</label>
-              <input id="eSalSm" type="number" min="1" max="25" step="0.5" value="4" class="input-field" />
+              <label class="form-label" for="eIncSalInput">Aumento salarial 2027 (%)</label>
+              <div class="input-wrap">
+                <input id="eIncSalInput" type="number" min="0" max="30" step="0.1" value="10.1" class="input-field" />
+                <span class="input-suffix">%</span>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="eArlSelect">Nivel de riesgo ARL</label>
+              <select id="eArlSelect" class="select-field">
+                <option value="0.00522" selected>Riesgo I (0,522% · Oficina)</option>
+                <option value="0.01044">Riesgo II (1,044% · Comercio)</option>
+                <option value="0.02436">Riesgo III (2,436% · Manufactura)</option>
+                <option value="0.04350">Riesgo IV (4,350% · Transporte)</option>
+                <option value="0.06960">Riesgo V (6,960% · Construcción)</option>
+              </select>
             </div>
           </div>
           <div id="eNominaEquiv" class="helper-bar"></div>
@@ -1090,41 +1126,83 @@
 
         <div>
           <div class="kpi-grid-2">
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Tarifa Renta Corporativa</span></div>
-              <div id="eKpiTarifa" class="kpi-value">40%</div>
-              <div id="eKpiTarifaSub" class="kpi-sub"></div>
+            <div class="kpi-card accent-amber">
+              <div class="kpi-label"><span>Costo Real / Empleado 2027</span><span id="eEmpVarBadge" class="badge badge-amber">+10,1%</span></div>
+              <div id="eKpiCostoEmp" class="kpi-value">$0</div>
+              <div id="eKpiCostoEmpSub" class="kpi-sub">En 2026: $0/mes</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Impuesto Neto de Renta</span></div>
-              <div id="eKpiNeto" class="kpi-value">$0</div>
-              <div id="eKpiDesc" class="kpi-sub text-emerald"></div>
+            <div class="kpi-card accent-navy">
+              <div class="kpi-label"><span>Sobrecosto Nómina Anual 2027</span><span class="badge badge-red">Caja bruta</span></div>
+              <div id="eKpiSobrecostoNom" class="kpi-value text-red">+$0</div>
+              <div id="eKpiSobrecostoNomSub" class="kpi-sub">Total nómina 2027: $0/año</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Parafiscales Nómina / Mes</span></div>
-              <div id="eKpiNomMes" class="kpi-value">$0</div>
-              <div id="eKpiNomAnual" class="kpi-sub"></div>
+            <div class="kpi-card accent-emerald">
+              <div class="kpi-label"><span>Escudo Fiscal en Renta</span><span id="eKpiTarifa" class="badge badge-emerald">40%</span></div>
+              <div id="eKpiEscudo" class="kpi-value text-emerald">-$0</div>
+              <div id="eKpiTarifaSub" class="kpi-sub">Ahorro renta por mayor gasto deducible</div>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Diferencia Renta vs. Vigente</span></div>
-              <div id="eKpiDiff" class="kpi-value">$0</div>
-              <div class="kpi-sub">Impacto anual corporativo</div>
+            <div class="kpi-card accent-blue">
+              <div class="kpi-label"><span>Impacto Neto Total 2027</span><span class="badge badge-navy">Nómina + Impuestos</span></div>
+              <div id="eKpiImpactoNeto" class="kpi-value">$0</div>
+              <div id="eKpiDesc" class="kpi-sub">Renta neta + sobrecosto laboral</div>
             </div>
           </div>
 
+          <!-- Desglose real de 1 empleado 2026 vs 2027 -->
           <div class="card">
             <div class="card-header">
-              <div class="card-title">Comparativo Aportes Patronales por SMLMV (Salud, ICBF y SENA · Art. 114-1 ET)</div>
+              <div class="card-title">¿Cuánto cuesta realmente 1 empleado al mes? (2026 vs. 2027)</div>
+              <span id="eFactorPrestBadge" class="badge badge-navy">Factor prestacional</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Componente mensual por empleado</th>
+                    <th class="text-right">2026</th>
+                    <th class="text-right">2027 (+10,1%)</th>
+                    <th class="text-right">Diferencia / mes</th>
+                  </tr>
+                </thead>
+                <tbody id="eEmpBreakdownBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Matriz de Repercusión en CADA Impuesto de la Empresa -->
+          <div class="card section-space">
+            <div class="card-header">
+              <div class="card-title">¿Cómo repercute el alza del SMLMV (+10,1%) en cada impuesto?</div>
+              <span class="badge badge-emerald">Efecto tributario real</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Impuesto / Carga</th>
+                    <th class="text-right">Efecto Anual 2027</th>
+                    <th>Explicación práctica para la empresa</th>
+                  </tr>
+                </thead>
+                <tbody id="eTaxRippleBody"></tbody>
+              </table>
+            </div>
+            <div id="eStrategicAdvice" style="margin-top:12px; padding:10px 12px; border-radius:9px; background:var(--emerald-light); border:1px solid var(--emerald-border); font-size:0.79rem; color:var(--navy); line-height:1.45;"></div>
+          </div>
+
+          <div class="card section-space">
+            <div class="card-header">
+              <div class="card-title">Comparativo Parafiscales Patronales (Art. 114-1 ET · Base SMLMV 2027)</div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Salario (SMLMV)</th>
-                    <th class="text-right">COP / mes</th>
+                    <th class="text-right">COP 2027 / mes</th>
                     <th class="text-right">Vigente (&lt;10 SM exento)</th>
-                    <th class="text-right">Radicado (29 Oct)</th>
-                    <th class="text-right">Ponencia / 1er Deb.</th>
+                    <th class="text-right">Radicado</th>
+                    <th class="text-right">Reforma (Senado)</th>
                   </tr>
                 </thead>
                 <tbody id="eNomBody"></tbody>

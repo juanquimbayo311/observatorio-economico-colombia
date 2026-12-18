@@ -4,6 +4,9 @@
 (function (global) {
   var UVT_2026 = 52374;
   var SMLMV_2026 = 1750905;
+  var SMLMV_2027 = 1927746; // Acuerdo tripartito 15 dic 2026 (+10,10%)
+  var AUX_TRANS_2026 = 249095;
+  var AUX_TRANS_2027 = 294254; // Acuerdo tripartito 15 dic 2026 (+18,13%)
 
   var VERSION_META = {
     vigente: {
@@ -146,6 +149,9 @@
   global.ObsFiscal = {
     UVT_2026: UVT_2026,
     SMLMV_2026: SMLMV_2026,
+    SMLMV_2027: SMLMV_2027,
+    AUX_TRANS_2026: AUX_TRANS_2026,
+    AUX_TRANS_2027: AUX_TRANS_2027,
     VERSION_META: VERSION_META,
     safeNum: safeNum,
     fmtCOP: fmtCOP,
