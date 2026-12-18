@@ -447,9 +447,9 @@ document.addEventListener('DOMContentLoaded', function () {
      7. PESTAÑA 5: SIMULADOR EMPRESAS (EN SMLMV)
      ===================================================================== */
   var EMP_PRESETS = {
-    micro: { rlg: 350, sec: 'mipyme', ica: 18, gmf: 8, emp: 5, sm: 1, inc: 10.1, arl: '0.01044' },
-    pyme: { rlg: 1600, sec: 'mipyme', ica: 60, gmf: 28, emp: 15, sm: 2.5, inc: 10.1, arl: '0.00522' },
-    grande: { rlg: 3200, sec: 'general', ica: 120, gmf: 55, emp: 40, sm: 4, inc: 10.1, arl: '0.00522' }
+    micro: { gan: 120, sec: 'mipyme', ica: 15, gmf: 6, emp: 5, salCop: 1750905, inc: 10.1, arl: '0.01044' },
+    pyme: { gan: 450, sec: 'mipyme', ica: 45, gmf: 20, emp: 15, salCop: 2600000, inc: 10.1, arl: '0.00522' },
+    grande: { gan: 1800, sec: 'general', ica: 120, gmf: 55, emp: 40, salCop: 7003620, inc: 10.1, arl: '0.00522' }
   };
 
   function nominaPatronal(smCount, ver, smBase) {
@@ -486,17 +486,23 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function renderEmpresas() {
-    var rlgM = safeNum(document.getElementById('eRlgInput').value);
+    var ganM = safeNum((document.getElementById('eGananciaInput') || {}).value);
     var icaM = safeNum(document.getElementById('eIcaInput').value);
     var gmfM = safeNum(document.getElementById('eGmfInput').value);
     var empCnt = Math.max(1, parseInt(document.getElementById('eEmpCount').value, 10) || 1);
-    var salSm = Math.max(1, safeNum(document.getElementById('eSalSm').value));
+    var sal2026 = Math.max(SMLMV_2026, safeNum((document.getElementById('eSalCopInput') || {}).value || SMLMV_2026));
+    var salSm = sal2026 / SMLMV_2026;
     var incPct = safeNum((document.getElementById('eIncSalInput') || {}).value || 10.1);
     var arlRate = parseFloat((document.getElementById('eArlSelect') || {}).value || '0.00522') || 0.00522;
-    var rlgCOP = rlgM * 1e6, rlgUVT = rlgCOP / UVT_2026;
+
+    // A partir de la Ganancia Neta 2026 (post-impuestos), reconstruimos la Utilidad Antes de Impuestos (RLG 2026)
+    var ganNeta26 = ganM * 1e6;
+    var tasaBase26 = (state.eSec === 'financiero' && (ganNeta26 / 0.60) >= 120000 * UVT_2026) ? 0.40 : 0.35;
+    var uai26 = ganNeta26 / (1 - tasaBase26); // Utilidad antes de impuestos (RLG 2026)
+    var renta26 = uai26 - ganNeta26;
+    var rlgUVT26 = uai26 / UVT_2026;
 
     // Salario 2026 vs 2027 (mínimo sube 10,1% por ley; salarios >1 SM usan el % configurable)
-    var sal2026 = salSm * SMLMV_2026;
     var sal2027 = Math.max(SMLMV_2027, sal2026 * (1 + incPct / 100));
 
     var c26 = calcCostoEmpleado(sal2026, SMLMV_2026, AUX_TRANS_2026, arlRate, 'vigente');
@@ -507,13 +513,19 @@ document.addEventListener('DOMContentLoaded', function () {
     var sobrecostoNomAnual = nomAnual27 - nomAnual26;
     var pctAlzaEmp = c26.totalMes > 0 ? ((c27.totalMes - c26.totalMes) / c26.totalMes) * 100 : 0;
 
-    document.getElementById('eRlgEquiv').textContent = 'Equivale a ' + fmtDec(rlgUVT, 0) + ' UVT (Umbral sobretasa general: 38.000 UVT = $1.990M)';
+    // Utilidad operativa antes de nómina (constante para aislar el efecto real del SMLMV + Reforma)
+    var utilAntesNomina = uai26 + nomAnual26;
+
+    document.getElementById('eRlgEquiv').innerHTML =
+      '<span>Mensual hoy: <strong>' + fmtCOP(ganNeta26 / 12) + '/mes</strong></span>' +
+      '<span>Utilidad antes de impuestos (RLG 2026): <strong>' + fmtCOP(uai26) + '</strong> (' + fmtDec(rlgUVT26, 0) + ' UVT)</span>';
     document.getElementById('eNominaEquiv').innerHTML =
-      '<span>2026: <strong>' + fmtCOP(sal2026) + '/emp</strong> → 2027: <strong>' + fmtCOP(sal2027) + '/emp</strong></span>' +
-      '<span>Plantilla: <strong>' + empCnt + ' empleados</strong></span>';
+      '<span>2026: <strong>' + fmtCOP(sal2026) + '</strong> (' + fmtDec(salSm, 2) + ' SM) → 2027: <strong>' + fmtCOP(sal2027) + '/emp</strong></span>' +
+      '<span><strong>' + empCnt + ' empleados</strong></span>';
 
     function calcE(ver, rlgBaseCOP) {
-      var uvtBase = rlgBaseCOP / UVT_2026;
+      var posRlg = Math.max(0, rlgBaseCOP);
+      var uvtBase = posRlg / UVT_2026;
       var base = ver === 'radicado' ? 0.33 : 0.35;
       var sob = 0;
       if (ver === 'vigente' || ver === 'radicado') {
@@ -523,18 +535,36 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       var desc = (ver === 'ponencia' || ver === 'debate1') ? (icaM * 0.5 + gmfM * 0.5) * 1e6 : 0;
       var tasa = base + sob;
-      return { tarifa: tasa * 100, tasa: tasa, sob: sob, desc: desc, neto: Math.max(0, rlgBaseCOP * tasa - desc) };
+      return { tarifa: tasa * 100, tasa: tasa, sob: sob, desc: desc, neto: Math.max(0, posRlg * tasa - desc) };
     }
 
-    var eVig26 = calcE('vigente', rlgCOP);
-    // Nueva RLG 2027 descontando el sobrecosto laboral deducible (Art. 107/108 ET)
-    var rlgAjustada27 = Math.max(0, rlgCOP - Math.max(0, sobrecostoNomAnual));
-    var eSelSinAjuste = calcE(state.version, rlgCOP);
-    var eSel27 = calcE(state.version, rlgAjustada27);
-    var escudoFiscal = Math.max(0, eSelSinAjuste.neto - eSel27.neto);
     var gmfExtraNom = Math.max(0, sobrecostoNomAnual) * 0.004;
-    var diffRentaReforma = eSelSinAjuste.neto - eVig26.neto;
-    var impactoNetoCaja = sobrecostoNomAnual - escudoFiscal + diffRentaReforma + gmfExtraNom;
+    var uai27 = uai26 - sobrecostoNomAnual - gmfExtraNom;
+    var eSelSinAjuste = calcE(state.version, uai26);
+    var eSel27 = calcE(state.version, uai27);
+    var renta27 = eSel27.neto;
+    var ganNeta27 = uai27 - renta27;
+    var cambioGanancia = ganNeta27 - ganNeta26;
+    var pctCambioGan = ganNeta26 > 0 ? (cambioGanancia / ganNeta26) * 100 : 0;
+
+    var escudoFiscal = Math.max(0, eSelSinAjuste.neto - renta27);
+    var diffRentaReforma = eSelSinAjuste.neto - renta26;
+
+    // KPIs principales
+    var elGan27 = document.getElementById('eKpiGan27');
+    if (elGan27) {
+      elGan27.textContent = fmtCOP(ganNeta27);
+      elGan27.className = 'kpi-value ' + (ganNeta27 < 0 ? 'text-red' : 'text-emerald');
+    }
+    var elGanSub = document.getElementById('eKpiGan27Sub');
+    if (elGanSub) {
+      elGanSub.textContent = 'Mensual 2027: ' + fmtCOP(ganNeta27 / 12) + '/mes · En 2026: ' + fmtCOP(ganNeta26);
+    }
+    var elGanBadge = document.getElementById('eGanVarBadge');
+    if (elGanBadge) {
+      elGanBadge.textContent = (pctCambioGan >= 0 ? '+' : '') + fmtDec(pctCambioGan, 1) + '%';
+      elGanBadge.className = 'badge ' + (cambioGanancia < 0 ? 'badge-red' : 'badge-emerald');
+    }
 
     document.getElementById('eKpiCostoEmp').textContent = fmtCOP(c27.totalMes) + '/mes';
     document.getElementById('eKpiCostoEmpSub').textContent = 'En 2026: ' + fmtCOP(c26.totalMes) + '/mes (+' + fmtCOP(c27.totalMes - c26.totalMes) + ')';
@@ -549,9 +579,32 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('eKpiTarifaSub').textContent = (eSel27.sob > 0 ? 'Incluye +5 pts sobretasa · ' : '') + 'Desc. ICA/GMF: -' + fmtCOP(eSel27.desc);
 
     var elImpNet = document.getElementById('eKpiImpactoNeto');
-    elImpNet.textContent = (impactoNetoCaja >= 0 ? '+' : '') + fmtCOP(impactoNetoCaja);
-    elImpNet.className = 'kpi-value ' + (impactoNetoCaja > 0 ? 'text-red' : 'text-emerald');
-    document.getElementById('eKpiDesc').textContent = 'Sobrecosto neto de caja 2027 (post-escudo fiscal)';
+    if (elImpNet) {
+      elImpNet.textContent = (cambioGanancia >= 0 ? '+' : '') + fmtCOP(cambioGanancia) + '/año';
+      elImpNet.className = 'badge ' + (cambioGanancia < 0 ? 'badge-red' : 'badge-emerald');
+    }
+
+    // Tabla Estado de Resultados Simplificado (2026 vs 2027)
+    var pnlBody = document.getElementById('ePnlBody');
+    if (pnlBody) {
+      var pnlRows = [
+        { l: 'Utilidad operativa antes de nómina e impuestos', v26: utilAntesNomina, v27: utilAntesNomina },
+        { l: '(-) Costo total nómina anual (' + empCnt + ' empleados)', v26: -nomAnual26, v27: -nomAnual27 },
+        { l: '(-) 4x1000 adicional sobre mayor nómina', v26: 0, v27: -gmfExtraNom },
+        { l: '(=) Utilidad antes de impuestos (RLG)', v26: uai26, v27: uai27, hl: true },
+        { l: '(-) Impuesto de Renta Corporativa neta', v26: -renta26, v27: -renta27 },
+        { l: '(=) GANANCIA NETA REAL DE LA EMPRESA (Anual)', v26: ganNeta26, v27: ganNeta27, tot: true }
+      ];
+      pnlBody.innerHTML = pnlRows.map(function (r) {
+        var d = r.v27 - r.v26;
+        var cls = r.tot ? 'total-row' : (r.hl ? 'highlight-row' : '');
+        var dCls = r.tot ? '' : (d < -100 ? 'text-red' : (d > 100 ? 'text-emerald' : ''));
+        return '<tr class="' + cls + '"><td>' + r.l + '</td>' +
+          '<td class="text-right font-mono">' + fmtCOP(r.v26) + '</td>' +
+          '<td class="text-right font-mono"><strong>' + fmtCOP(r.v27) + '</strong></td>' +
+          '<td class="text-right font-mono ' + dCls + '">' + (d >= 0 ? '+' : '') + fmtCOP(d) + '</td></tr>';
+      }).join('');
+    }
 
     var factorEl = document.getElementById('eFactorPrestBadge');
     if (factorEl) factorEl.textContent = 'Factor real: ' + fmtDec(c27.factor, 2) + 'x salario';
@@ -577,12 +630,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Matriz de repercusión en CADA impuesto de la empresa
     var diffParaAnual = (c27.para114 - c26.para114) * 12 * empCnt;
     var diffCcfAnual = (c27.ccf - c26.ccf) * 12 * empCnt;
+    var diffRentaTotal = renta27 - renta26;
     var rippleRows = [
       {
         imp: 'Renta Corporativa (' + fmtDec(eSel27.tarifa, 0) + '%)',
-        val: (diffRentaReforma - escudoFiscal),
+        val: diffRentaTotal,
         txt: 'La mayor nómina es 100% deducible (Art. 107/108 ET), generando un <strong>escudo fiscal de -' + fmtCOP(escudoFiscal) + '</strong>. ' +
-          (diffRentaReforma > 0 ? 'Sin embargo, la sobretasa del 40% suma +' + fmtCOP(diffRentaReforma) + ' netos tras descuento 50% ICA/GMF.' : 'Además el descuento del 50% en ICA y 4x1000 alivia tu renta neta.')
+          (diffRentaReforma > 0 ? 'La sobretasa del 40% suma +' + fmtCOP(diffRentaReforma) + ' netos antes del escudo.' : 'Además el descuento del 50% en ICA y 4x1000 alivia tu renta neta.')
       },
       {
         imp: 'Parafiscales (Art. 114-1 + CCF 4%)',
@@ -598,7 +652,7 @@ document.addEventListener('DOMContentLoaded', function () {
       {
         imp: 'ICA (Industria y Comercio)',
         val: 0,
-        txt: '<strong>No baja aunque suba tu nómina</strong>, porque el ICA grava ingresos brutos y no utilidades. Si trasladas el alza salarial a tus precios de venta, tu ICA subirá proporcionalmente.'
+        txt: '<strong>No baja aunque caiga tu ganancia neta</strong>, porque el ICA grava ingresos brutos y no utilidades. Si trasladas el alza salarial a precios, tu ICA subirá proporcionalmente.'
       },
       {
         imp: 'IVA (19%)',
@@ -613,12 +667,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var stratEl = document.getElementById('eStrategicAdvice');
     if (stratEl) {
-      stratEl.innerHTML = '<strong>Lectura gerencial 2027:</strong> aunque el mayor costo de nómina (' + fmtCOP(sobrecostoNomAnual) + '/año) reduce tu impuesto de renta en <strong>' + fmtCOP(escudoFiscal) + '</strong> por escudo fiscal, tu empresa asume un <strong>impacto neto real de caja de ' + fmtCOP(impactoNetoCaja) + '/año</strong> (~' + fmtCOP(impactoNetoCaja / 12) + '/mes). Para proteger el margen sin destruir caja, conviene revisar productividad, automatización y estructura de precios antes de enero de 2027.';
+      if (ganNeta27 < 0) {
+        stratEl.style.background = 'var(--red-light)';
+        stratEl.style.borderColor = 'var(--red-border)';
+        stratEl.innerHTML = '<strong>Alerta de rentabilidad 2027:</strong> con una plantilla de ' + empCnt + ' empleados y el alza de nómina (' + fmtCOP(sobrecostoNomAnual) + '/año), tu ganancia neta pasaría de <strong>' + fmtCOP(ganNeta26) + '</strong> a <strong>pérdida de ' + fmtCOP(ganNeta27) + '</strong> si no ajustas precios o eficiencia.';
+      } else {
+        stratEl.style.background = 'var(--emerald-light)';
+        stratEl.style.borderColor = 'var(--emerald-border)';
+        stratEl.innerHTML = '<strong>Lectura gerencial 2027:</strong> partiendo de una ganancia neta de <strong>' + fmtCOP(ganNeta26) + '</strong> en 2026, el aumento laboral (' + fmtCOP(sobrecostoNomAnual) + '/año) menos el escudo fiscal en renta (' + fmtCOP(escudoFiscal) + ') deja tu ganancia neta proyectada en <strong>' + fmtCOP(ganNeta27) + '/año</strong> (' + (pctCambioGan >= 0 ? '+' : '') + fmtDec(pctCambioGan, 1) + '%).';
+      }
     }
 
     var fSM = [1, 2, 2.5, 3, 4, 6, 8, 10];
     document.getElementById('eNomBody').innerHTML = fSM.map(function (s) {
-      return '<tr class="' + (Math.abs(s - salSm) < 0.01 ? 'highlight-row' : '') + '"><td><strong>' + s + ' SMLMV</strong></td>' +
+      return '<tr class="' + (Math.abs(s - salSm) < 0.15 ? 'highlight-row' : '') + '"><td><strong>' + s + ' SMLMV</strong></td>' +
         '<td class="text-right font-mono">' + fmtCOP(s * SMLMV_2027) + '</td>' +
         '<td class="text-right font-mono">' + fmtCOP(nominaPatronal(s, 'vigente', SMLMV_2027)) + '</td>' +
         '<td class="text-right font-mono">' + fmtCOP(nominaPatronal(s, 'radicado', SMLMV_2027)) + '</td>' +
@@ -1751,23 +1813,30 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // Empresas
-  ['eRlgInput', 'eIcaInput', 'eGmfInput', 'eEmpCount', 'eSalSm', 'eIncSalInput'].forEach(function (id) {
+  ['eGananciaInput', 'eIcaInput', 'eGmfInput', 'eEmpCount', 'eSalCopInput', 'eIncSalInput'].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('input', renderEmpresas);
   });
   var eArlSel = document.getElementById('eArlSelect');
   if (eArlSel) eArlSel.addEventListener('change', renderEmpresas);
+  document.querySelectorAll('.e-sal-pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var sm = parseFloat(this.getAttribute('data-sm')) || 1;
+      document.getElementById('eSalCopInput').value = Math.round(sm * SMLMV_2026);
+      renderEmpresas();
+    });
+  });
   document.querySelectorAll('.e-preset').forEach(function (b) {
     b.addEventListener('click', function () {
       var p = EMP_PRESETS[this.getAttribute('data-epreset')];
       if (!p) return;
       document.querySelectorAll('.e-preset').forEach(function (x) { x.classList.remove('active'); });
       this.classList.add('active');
-      document.getElementById('eRlgInput').value = p.rlg;
+      document.getElementById('eGananciaInput').value = p.gan;
       document.getElementById('eIcaInput').value = p.ica;
       document.getElementById('eGmfInput').value = p.gmf;
       document.getElementById('eEmpCount').value = p.emp;
-      document.getElementById('eSalSm').value = p.sm;
+      document.getElementById('eSalCopInput').value = p.salCop;
       document.getElementById('eIncSalInput').value = p.inc;
       document.getElementById('eArlSelect').value = p.arl;
       state.eSec = p.sec;

@@ -1058,59 +1058,60 @@
           </div>
 
           <div class="quick-pills" style="margin-top:0; margin-bottom:12px;">
-            <button type="button" class="pill-btn e-preset" data-epreset="micro">Microempresa (5 emp · 1 SM)</button>
-            <button type="button" class="pill-btn e-preset active" data-epreset="pyme">PyME (15 emp · 2,5 SM)</button>
-            <button type="button" class="pill-btn e-preset" data-epreset="grande">Mediana/Grande (40 emp · 4 SM)</button>
+            <button type="button" class="pill-btn e-preset" data-epreset="micro">Micro (Ganancia $120M · 5 emp)</button>
+            <button type="button" class="pill-btn e-preset active" data-epreset="pyme">PyME (Ganancia $450M · 15 emp)</button>
+            <button type="button" class="pill-btn e-preset" data-epreset="grande">Grande (Ganancia $1.800M · 40 emp)</button>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="eRlgInput">Renta Líquida Gravable Anual Actual (Millones COP)</label>
+            <label class="form-label" for="eGananciaInput">Ganancia Neta Anual Actual — 2026 (Millones COP)</label>
             <div class="input-wrap">
               <span class="input-prefix">$</span>
-              <input id="eRlgInput" type="number" min="0" step="100" value="2500" class="input-field with-prefix" />
+              <input id="eGananciaInput" type="number" min="0" step="20" value="450" class="input-field with-prefix" />
               <span class="input-suffix">Millones</span>
             </div>
             <div id="eRlgEquiv" class="helper-bar"></div>
           </div>
-          <div class="form-group">
-            <div class="form-label">Sector</div>
-            <div class="segmented-3">
-              <button type="button" class="seg-btn e-sec-btn active" data-sec="general">General</button>
-              <button type="button" class="seg-btn e-sec-btn" data-sec="financiero">Financiero</button>
-              <button type="button" class="seg-btn e-sec-btn" data-sec="mipyme">MiPyme</button>
-            </div>
-          </div>
-          <div class="grid-2-equal" style="gap:10px;">
-            <div class="form-group">
-              <label class="form-label" for="eIcaInput">ICA Anual (Millones)</label>
-              <input id="eIcaInput" type="number" min="0" step="10" value="80" class="input-field" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="eGmfInput">4x1000 / GMF Anual (Millones)</label>
-              <input id="eGmfInput" type="number" min="0" step="5" value="40" class="input-field" />
-            </div>
-          </div>
-          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
-          <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--text-light); margin-bottom:10px;">
-            Costo Real de Nómina 2026 vs. 2027 (SMLMV +10,1%)
-          </div>
-          <div class="grid-2-equal" style="gap:10px;">
-            <div class="form-group">
+
+          <div class="grid-2-equal" style="gap:10px; margin-bottom:12px;">
+            <div class="form-group" style="margin-bottom:0;">
               <label class="form-label" for="eEmpCount">Número de empleados</label>
               <input id="eEmpCount" type="number" min="1" step="1" value="15" class="input-field" />
             </div>
-            <div class="form-group">
-              <label class="form-label" for="eSalSm">Salario promedio (SMLMV)</label>
-              <input id="eSalSm" type="number" min="1" max="25" step="0.5" value="2.5" class="input-field" />
-            </div>
             <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="eSalCopInput">Sueldo promedio hoy (COP/mes)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">$</span>
+                <input id="eSalCopInput" type="number" min="1750905" step="50000" value="2600000" class="input-field with-prefix" />
+              </div>
+            </div>
+          </div>
+          <div class="quick-pills" style="margin-top:0; margin-bottom:12px;">
+            <button type="button" class="pill-btn e-sal-pill" data-sm="1">1 SM ($1,75M)</button>
+            <button type="button" class="pill-btn e-sal-pill" data-sm="1.5">1,5 SM ($2,6M)</button>
+            <button type="button" class="pill-btn e-sal-pill" data-sm="2.5">2,5 SM ($4,4M)</button>
+            <button type="button" class="pill-btn e-sal-pill" data-sm="4">4 SM ($7,0M)</button>
+          </div>
+          <div id="eNominaEquiv" class="helper-bar" style="margin-bottom:12px;"></div>
+
+          <div class="form-group">
+            <div class="form-label">Sector</div>
+            <div class="segmented-3">
+              <button type="button" class="seg-btn e-sec-btn active" data-sec="mipyme">MiPyme</button>
+              <button type="button" class="seg-btn e-sec-btn" data-sec="general">General</button>
+              <button type="button" class="seg-btn e-sec-btn" data-sec="financiero">Financiero</button>
+            </div>
+          </div>
+
+          <div class="grid-2-equal" style="gap:10px;">
+            <div class="form-group">
               <label class="form-label" for="eIncSalInput">Aumento salarial 2027 (%)</label>
               <div class="input-wrap">
                 <input id="eIncSalInput" type="number" min="0" max="30" step="0.1" value="10.1" class="input-field" />
                 <span class="input-suffix">%</span>
               </div>
             </div>
-            <div class="form-group" style="margin-bottom:0;">
+            <div class="form-group">
               <label class="form-label" for="eArlSelect">Nivel de riesgo ARL</label>
               <select id="eArlSelect" class="select-field">
                 <option value="0.00522" selected>Riesgo I (0,522% · Oficina)</option>
@@ -1120,12 +1121,24 @@
                 <option value="0.06960">Riesgo V (6,960% · Construcción)</option>
               </select>
             </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="eIcaInput">ICA Anual (Millones)</label>
+              <input id="eIcaInput" type="number" min="0" step="5" value="45" class="input-field" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="eGmfInput">4x1000 / GMF Anual (Millones)</label>
+              <input id="eGmfInput" type="number" min="0" step="5" value="20" class="input-field" />
+            </div>
           </div>
-          <div id="eNominaEquiv" class="helper-bar"></div>
         </div>
 
         <div>
           <div class="kpi-grid-2">
+            <div class="kpi-card accent-emerald">
+              <div class="kpi-label"><span>Ganancia Neta Proyectada 2027</span><span id="eGanVarBadge" class="badge badge-amber">—</span></div>
+              <div id="eKpiGan27" class="kpi-value">$0</div>
+              <div id="eKpiGan27Sub" class="kpi-sub">En 2026: $0/año</div>
+            </div>
             <div class="kpi-card accent-amber">
               <div class="kpi-label"><span>Costo Real / Empleado 2027</span><span id="eEmpVarBadge" class="badge badge-amber">+10,1%</span></div>
               <div id="eKpiCostoEmp" class="kpi-value">$0</div>
@@ -1136,20 +1149,36 @@
               <div id="eKpiSobrecostoNom" class="kpi-value text-red">+$0</div>
               <div id="eKpiSobrecostoNomSub" class="kpi-sub">Total nómina 2027: $0/año</div>
             </div>
-            <div class="kpi-card accent-emerald">
-              <div class="kpi-label"><span>Escudo Fiscal en Renta</span><span id="eKpiTarifa" class="badge badge-emerald">40%</span></div>
-              <div id="eKpiEscudo" class="kpi-value text-emerald">-$0</div>
-              <div id="eKpiTarifaSub" class="kpi-sub">Ahorro renta por mayor gasto deducible</div>
-            </div>
             <div class="kpi-card accent-blue">
-              <div class="kpi-label"><span>Impacto Neto Total 2027</span><span class="badge badge-navy">Nómina + Impuestos</span></div>
-              <div id="eKpiImpactoNeto" class="kpi-value">$0</div>
-              <div id="eKpiDesc" class="kpi-sub">Renta neta + sobrecosto laboral</div>
+              <div class="kpi-label"><span>Escudo Fiscal en Renta</span><span id="eKpiTarifa" class="badge badge-emerald">35%</span></div>
+              <div id="eKpiEscudo" class="kpi-value text-emerald">-$0</div>
+              <div id="eKpiTarifaSub" class="kpi-sub">Ahorro renta por mayor nómina</div>
+            </div>
+          </div>
+
+          <!-- Estado de Resultados Simplificado (Desde Ganancias Netas 2026 -> 2027) -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Impacto en tus Ganancias Netas (Estado de Resultados 2026 vs. 2027)</div>
+              <span id="eKpiImpactoNeto" class="badge badge-red">-$0</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Concepto Anual de la Empresa</th>
+                    <th class="text-right">2026 (Actual)</th>
+                    <th class="text-right">2027 (SMLMV + Reforma)</th>
+                    <th class="text-right">Cambio</th>
+                  </tr>
+                </thead>
+                <tbody id="ePnlBody"></tbody>
+              </table>
             </div>
           </div>
 
           <!-- Desglose real de 1 empleado 2026 vs 2027 -->
-          <div class="card">
+          <div class="card section-space">
             <div class="card-header">
               <div class="card-title">¿Cuánto cuesta realmente 1 empleado al mes? (2026 vs. 2027)</div>
               <span id="eFactorPrestBadge" class="badge badge-navy">Factor prestacional</span>
