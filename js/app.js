@@ -43,13 +43,13 @@ document.addEventListener('DOMContentLoaded', function () {
      ===================================================================== */
   var SALUD_TRAMOS = [
     { min: 0, max: 2, lbl: 'Hasta $3.501.810', ref: '≤ 2 SMLMV', v: '4,0%', r: '4,0%', p: '4,0%' },
-    { min: 2, max: 3, lbl: '$3.501.811 – $5.252.715', ref: '2 – 3 SMLMV', v: '4,0%', r: '5,5%', p: '4,5%' },
-    { min: 3, max: 4, lbl: '$5.252.716 – $7.003.620', ref: '3 – 4 SMLMV', v: '4,0%', r: '5,5%', p: '5,0%' },
-    { min: 4, max: 5, lbl: '$7.003.621 – $8.754.525', ref: '4 – 5 SMLMV', v: '4,0%', r: '6,0%', p: '6,0%' },
-    { min: 5, max: 10, lbl: '$8.754.526 – $17.509.050', ref: '5 – 10 SMLMV', v: '4,0%', r: '6,5%', p: '7,0%' },
-    { min: 10, max: 15, lbl: '$17.509.051 – $26.263.575', ref: '10 – 15 SMLMV', v: '4,0%', r: '7,0%', p: '8,0%' },
-    { min: 15, max: 20, lbl: '$26.263.576 – $35.018.100', ref: '15 – 20 SMLMV', v: '4,0%', r: '7,5%', p: '8,5%' },
-    { min: 20, max: Infinity, lbl: 'Más de $35.018.100', ref: '> 20 SMLMV', v: '4,0%', r: '8,0%', p: '9,0%' }
+    { min: 2, max: 3, lbl: '$3.501.811 – $5.252.715', ref: '2 – 3 SMLMV', v: '4,0%', r: '5,5%', p: '4,0%' },
+    { min: 3, max: 4, lbl: '$5.252.716 – $7.003.620', ref: '3 – 4 SMLMV', v: '4,0%', r: '5,5%', p: '4,5%' },
+    { min: 4, max: 5, lbl: '$7.003.621 – $8.754.525', ref: '4 – 5 SMLMV', v: '4,0%', r: '6,0%', p: '5,0%' },
+    { min: 5, max: 10, lbl: '$8.754.526 – $17.509.050', ref: '5 – 10 SMLMV', v: '4,0%', r: '6,5%', p: '5,5%' },
+    { min: 10, max: 15, lbl: '$17.509.051 – $26.263.575', ref: '10 – 15 SMLMV', v: '4,0%', r: '7,0%', p: '6,0%' },
+    { min: 15, max: 20, lbl: '$26.263.576 – $35.018.100', ref: '15 – 20 SMLMV', v: '4,0%', r: '7,5%', p: '6,5%' },
+    { min: 20, max: Infinity, lbl: 'Más de $35.018.100', ref: '> 20 SMLMV', v: '4,0%', r: '8,0%', p: '6,5%' }
   ];
   var SALUD_TRAMOS_INDEP = [
     { min: 0, max: 2, lbl: 'IBC hasta $3.501.810', ref: '≤ 2 SMLMV', v: '12,5%', r: '12,5%', p: '12,5%' },
@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var C_DATA = [
     { t: 'Canasta familiar y agroinsumos', c: 'Canasta', v: 'Excluidos/exentos de IVA.', r: 'Gravaba básicos y agroinsumos.', p: 'Eliminado IVA; piloto IVA Cero.', d: 'SALVADO: sin IVA a canasta ni agroinsumos.' },
     { t: 'Renta personas (piso 720 UVT)', c: 'Renta/Salud', v: 'Desde 1.090 UVT ($57,1M). Declara 1.400 UVT.', r: 'Tramo 9% desde 720 UVT ($37,7M).', p: 'Tramo 9% + tope declarar 1.040 UVT ($54,5M).', d: 'APROBADO: 9% desde 720 UVT y declaración 1.040 UVT.' },
-    { t: 'Aportes progresivos a salud (4%–9%)', c: 'Renta/Salud', v: '4% plano dependientes; 12,5% indep.', r: '4% a 8% (5,5% desde >2 SM).', p: 'Suaviza 2–4 SM (4,5% y 5%); tope 9%.', d: 'APROBADO: escala 4% a 9% dependientes.' },
+    { t: 'Aportes progresivos a salud (4%–6,5%)', c: 'Renta/Salud', v: '4% plano dependientes; 12,5% indep.', r: '4% a 8% (5,5% desde >2 SM).', p: 'Suaviza 2–4 SM (4,5% y 5%); tope 9%.', d: 'SUAVIZADO EN SENADO (18 dic): 4% protegido hasta 3 SMLMV ($5,25M) y tope bajó a 6,5%.' },
     { t: 'CDT y componente inflacionario', c: 'Renta/Salud', v: '55,43% de intereses exento.', r: 'Eliminaba exención (100% gravado).', p: 'Mantenía eliminación.', d: 'SALVADO (4 dic): vuelve 55,43% exento.' },
     { t: 'Remesas del exterior (3%)', c: 'Renta/Salud', v: 'Exentas.', r: 'Proponía gravarlas.', p: 'Tarifa 3% sobre valor bruto.', d: 'HUNDIDO (4 dic): eliminado el impuesto del 3% a remesas.' },
     { t: 'Licores, vinos y cerveza', c: 'Canasta', v: 'Impuesto al consumo vigente.', r: 'Subía gravámenes a licores y cerveza.', p: 'Alzas a licores, vinos y cerveza.', d: 'PARCIAL: negado alza a licores/vinos; aprobado $40/grado alcohol en cerveza.' },

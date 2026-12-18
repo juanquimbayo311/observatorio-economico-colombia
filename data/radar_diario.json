@@ -1,12 +1,12 @@
 {
   "ultima_actualizacion": "2026-12-17T12:40:15-05:00",
   "estado_legislativo": {
-    "etapa_actual": "Ponencia 2do Debate radicada (14 dic · ~161 arts.) — En Plenarias de Senado y Cámara",
-    "proximo_hito": "Votación Plenarias / eventual Conciliación (cierre sesiones ordinarias 16 dic 2026)",
+    "etapa_actual": "Aprobado en Plenaria de Senado (18 dic 2026 · Sesiones Extraordinarias)",
+    "proximo_hito": "Votación final Plenaria Cámara / Conciliación (límite 21 dic 2026)",
     "alertas_verificacion": [
-      "Radicadas ponencias positiva (Gacetas 2009, 2012, 2014 y 2016) y negativa (Gacetas 2008 y 2011) el 14 dic (~161 artículos)",
-      "Sesiones ordinarias cierran el 16 dic: si no se vota a tiempo, el Gobierno deberá convocar sesiones extraordinarias",
-      "Vigilar en plenarias que no revivan remesas (3%), CDT ni licores/vinos, y aclarar el 10% parafiscal cultural (Ley 1493) en boletas >4 UVT"
+      "Senado suavizó cotización a salud (18 dic): se mantiene 4% hasta 3 SMLMV ($5,25M) y el tope bajó de 9% a 6,5% (vigencia proyectada 1 ene 2027)",
+      "Pensión sin cambios de tasa en la Ley de Rescate; remesas (3%), CDT y canasta básica siguen protegidos",
+      "Falta cierre en Plenaria de Cámara (acogimiento del texto del Senado o conciliación) antes del 21 dic para pasar a sanción presidencial"
     ],
     "ultimo_registro_congreso": {
       "titular": "Plenaria de la Cámara avanza en la aprobación del articulado de la ley de rescate fiscal - Cámara de representantes",

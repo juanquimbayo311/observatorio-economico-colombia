@@ -19,8 +19,8 @@
       banner: 'Ponencia 586 págs (2 dic): salvó canasta, suavizó salud (4,5% y 5%), bajó tope declarar a 1.040 UVT ($54,5M), fijó remesas 3%, sobretasa 40% (>=38.000 UVT) y descuento 50% ICA/GMF.'
     },
     debate1: {
-      name: 'Ponencia 2do Debate (14 Dic 2026)',
-      banner: 'En Plenarias (Gacetas 2008–2016 del 14 dic · ~161 arts., cierre ordinarias 16 dic): remesas 3% hundido y CDT (55,43% exento), canasta y licores/vinos salvados; siguen tramo 9% renta, declaración 1.040 UVT, salud progresiva, sobretasa 40%, recorte >$25B, INCAT 16% Airbnb, $40/grado cerveza e IVA 19% boletas >4 UVT.'
+      name: 'Aprobado Senado 2do Debate (18 Dic 2026)',
+      banner: 'Aprobado en Plenaria Senado (18 dic · extras Decreto 1948): SALUD suavizada — 4% protegido hasta 3 SMLMV ($5,25M) y tope bajó de 9% a 6,5%; Pensión sin cambios de tasa; remesas 3%, CDT (55,43% exento) y canasta salvados. Falta votación final de Cámara / Conciliación antes del 21 dic.'
     }
   };
 
@@ -69,6 +69,14 @@
         if (sm <= 15) return 0.07;
         if (sm <= 20) return 0.075;
         return 0.08;
+      }
+      if (ver === 'debate1') {
+        if (sm <= 3) return 0.04;
+        if (sm <= 4) return 0.045;
+        if (sm <= 5) return 0.05;
+        if (sm <= 10) return 0.055;
+        if (sm <= 15) return 0.06;
+        return 0.065;
       }
       if (sm <= 2) return 0.04;
       if (sm <= 3) return 0.045;
