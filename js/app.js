@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sm *= (1 + inf);
         sal *= (1 + (i === 0 ? inc27 : inc28));
         var r = calcularPersona({ sal: sal, vinc: state.vVinc, ded: 0, dep: 0, cdtInt: 0, remMes: rem }, ver, uvt, sm);
-        var ivaCons = ver === 'vigente' ? 0 : (ext + ent) * 0.19;
+        var ivaCons = ver === 'vigente' ? 0 : (ver === 'debate1' ? ext * 0.19 : (ext + ent) * 0.19);
         var gas = (ver !== 'vigente' && state.vVeh === 'gasolina') ? (y === 2027 ? 240000 : 380000) : 0;
         return { y: y, renta: r.rentaCOP, salud: r.saludAnual, saludMes: r.saludMes, tSal: r.tSal, cons: ivaCons + gas + r.remTax, tot: r.rentaCOP + r.saludAnual + ivaCons + gas + r.remTax, decl: r.declara };
       });
@@ -261,8 +261,8 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('vKpiSaludMes').textContent = fmtCOP(pSel[0].saludMes) + '/mes';
 
     var alerts = [
-      'Arranque: entra salud progresiva e IVA 19% en compras <US$200 y eventos >4 UVT.',
-      'En 2028 declaras renta con nuevas reglas (720 UVT); sube IVA a eléctricos/paneles.',
+      'Arranque (1 ene 2027): entra salud progresiva (4%–6,5% dep. / 12,5%–15% indep.), arancel/IVA en compras <US$200 sin TLC y licores/Airbnb en mayo–julio.',
+      'En 2028 declaras renta AG 2027 con nuevas reglas (720 UVT / 630 UVT exenta 25%); sube IVA a eléctricos particulares.',
       'Consolidación: tope al gasto estatal y balance primario positivo.',
       'Último año de sobretasas empresariales; meta deuda 64,2% PIB.'
     ];
@@ -693,24 +693,25 @@ document.addEventListener('DOMContentLoaded', function () {
      ===================================================================== */
   var C_CATS = ['Todos', 'Canasta', 'Renta/Salud', 'Tecnología', 'Movilidad', 'Energía/Ambiente', 'Empresas', 'Estado', 'Territorios'];
   var C_DATA = [
-    { t: 'Canasta familiar y agroinsumos', c: 'Canasta', v: 'Excluidos/exentos de IVA.', r: 'Gravaba básicos y agroinsumos.', p: 'Eliminado IVA; piloto IVA Cero.', d: 'SALVADO: sin IVA a canasta ni agroinsumos.' },
-    { t: 'Renta personas (piso 720 UVT)', c: 'Renta/Salud', v: 'Desde 1.090 UVT ($57,1M). Declara 1.400 UVT.', r: 'Tramo 9% desde 720 UVT ($37,7M).', p: 'Tramo 9% + tope declarar 1.040 UVT ($54,5M).', d: 'APROBADO: 9% desde 720 UVT y declaración 1.040 UVT.' },
-    { t: 'Aportes progresivos a salud (4%–6,5%)', c: 'Renta/Salud', v: '4% plano dependientes; 12,5% indep.', r: '4% a 8% (5,5% desde >2 SM).', p: 'Suaviza 2–4 SM (4,5% y 5%); tope 9%.', d: 'SUAVIZADO EN SENADO (18 dic): 4% protegido hasta 3 SMLMV ($5,25M) y tope bajó a 6,5%.' },
-    { t: 'CDT y componente inflacionario', c: 'Renta/Salud', v: '55,43% de intereses exento.', r: 'Eliminaba exención (100% gravado).', p: 'Mantenía eliminación.', d: 'SALVADO (4 dic): vuelve 55,43% exento.' },
-    { t: 'Remesas del exterior (3%)', c: 'Renta/Salud', v: 'Exentas.', r: 'Proponía gravarlas.', p: 'Tarifa 3% sobre valor bruto.', d: 'HUNDIDO (4 dic): eliminado el impuesto del 3% a remesas.' },
-    { t: 'Licores, vinos y cerveza', c: 'Canasta', v: 'Impuesto al consumo vigente.', r: 'Subía gravámenes a licores y cerveza.', p: 'Alzas a licores, vinos y cerveza.', d: 'PARCIAL: negado alza a licores/vinos; aprobado $40/grado alcohol en cerveza.' },
-    { t: 'Boletas espectáculos (>4 UVT)', c: 'Canasta', v: 'Excluidos de IVA; 10% parafiscal cultural >=3 UVT (Ley 1493).', r: 'Proponía gravar boletería.', p: 'IVA 19% a boletas >4 UVT ($209k).', d: 'APROBADO IVA 19% (>4 UVT). Vacío: plenarias deben aclarar si concurre con 10% parafiscal.' },
-    { t: 'Celulares (<22 UVT) y PCs (<50 UVT)', c: 'Tecnología', v: 'Excluidos de IVA.', r: 'Pasaban a IVA 19%.', p: 'IVA 19% desde promulgación.', d: 'APROBADO IVA 19% (alerta brecha digital).' },
-    { t: 'Compras <US$200 (Temu/Shein)', c: 'Tecnología', v: 'Exentas de IVA.', r: 'Eliminaba exención.', p: 'IVA 19% inmediato.', d: 'APROBADO IVA 19%.' },
-    { t: 'Alojamiento plataformas (INCAT 16%)', c: 'Tecnología', v: 'Sin impuesto para <3.500 UVT.', r: 'Creaba gravamen digital.', p: 'INCAT 16% sobre hospedaje.', d: 'APROBADO INCAT 16%.' },
-    { t: 'Vehículos eléctricos particulares', c: 'Movilidad', v: 'IVA 5% + deducción 50% renta.', r: 'Sin cambios drásticos.', p: 'Elimina deducción 50% y sube IVA a 19%.', d: 'APROBADO retiro a particulares (protege carga).' },
-    { t: 'SOAT motos <=200 cc', c: 'Movilidad', v: 'Descuento del 50% vigente.', r: 'Eliminaba descuento.', p: 'Mantiene desmonte gradual.', d: 'APROBADO con debate por estratos 1–3.' },
-    { t: 'Carbono y paneles solares', c: 'Energía/Ambiente', v: 'Paneles excluidos; carbono gradual.', r: 'Alza carbono y plásticos.', p: 'Paneles 5% en 2027 (5% fijo en ZNI).', d: 'APROBADO esquema gradual.' },
-    { t: 'Renta empresas y sobretasa 40%', c: 'Empresas', v: '35% general; 40% bancos.', r: 'Bajaba a 33% (2027) y 31% (2028).', p: '35% + 5 pts (40%) >=38.000 UVT.', d: 'APROBADO 40% grandes empresas (2027–2030).' },
-    { t: 'Descuento 50% ICA y 4x1000', c: 'Empresas', v: 'Sin descuento tributario del 50%.', r: 'No incluido.', p: 'Descuento 50% ICA y 50% GMF.', d: 'APROBADO alivio empresarial.' },
-    { t: 'Parafiscales patronales (Art. 114-1)', c: 'Empresas', v: 'Exonerado <10 SMLMV.', r: 'Exonerado <=2 SM; parcial 2–3 SM.', p: 'Exonerado <=3 SM; 25% sobre exceso >3 SM.', d: 'APROBADA regla marginal sobre 3 SMLMV.' },
-    { t: 'Facultades extraordinarias (Art. 7)', c: 'Estado', v: 'Sin facultades vigentes.', r: '6 meses para recortar 50% OPS / 20% nómina.', p: 'Mantiene facultades y recortes.', d: 'APROBADO con fuerte debate constitucional.' },
-    { t: 'FONPET y salvaguardas regionales', c: 'Territorios', v: 'Reglas actuales.', r: 'Sin salvaguardas específicas.', p: 'San Andrés, Guaviare y La Guajira.', d: 'APROBADO con disputa por desahorro FONPET.' }
+    { t: 'Canasta familiar y Programa IVA Cero', c: 'Canasta', v: 'Excluidos/exentos de IVA.', r: 'Gravaba básicos y agroinsumos.', p: 'Eliminado IVA; piloto IVA Cero.', d: 'APROBADO: canasta sin IVA nuevo + piloto IVA Cero (hasta 3 UVT/mes por 12 meses para población vulnerable).' },
+    { t: 'Renta personas naturales (Art. 241)', c: 'Renta/Salud', v: 'Desde 1.090 UVT ($57,1M). Declara 1.400 UVT. 25% exenta tope 790 UVT.', r: 'Tramo 9% desde 720 UVT ($37,7M).', p: 'Tramo 9% + tope declarar 1.040 UVT ($54,5M).', d: 'APROBADO: 9% desde 720 UVT, declarar desde 1.040 UVT (~$54,5M), 25% exenta baja a 630 UVT, tope global 1.180 UVT, 50% GMF deducible (Fuerza Pública exenta hasta 1.090 UVT).' },
+    { t: 'Aportes progresivos a salud (4%–6,5% / 12,5%–15%)', c: 'Renta/Salud', v: '4% plano dependientes; 12,5% indep.', r: '4% a 8% (5,5% desde >2 SM).', p: 'Suaviza 2–4 SM (4,5% y 5%); tope 9%.', d: 'APROBADO (rige 1 ene 2027): 4% protegido hasta 3 SMLMV y tope 6,5% en dependientes; 12,5% a 15% en independientes + retención PILA por contratantes y saneamiento con FOSFEC.' },
+    { t: 'Impuesto al Patrimonio / Riqueza', c: 'Renta/Salud', v: 'Vigente en 2026.', r: 'Eliminaba patrimonio desde 2027.', p: 'Cámara intentó revivir impuesto a la riqueza.', d: 'ELIMINADO DEFINITIVAMENTE: en conciliación se cayó el impuesto a la riqueza y muere el patrimonio desde el 1 ene 2027.' },
+    { t: 'CDT y componente inflacionario', c: 'Renta/Salud', v: '55,43% de intereses exento.', r: 'Eliminaba exención (100% gravado).', p: 'Mantenía eliminación.', d: 'SALVADO: se mantiene el 55,43% de intereses exento de renta.' },
+    { t: 'Remesas del exterior (3%)', c: 'Renta/Salud', v: 'Exentas.', r: 'Proponía gravarlas.', p: 'Tarifa 3% sobre valor bruto.', d: 'CAÍDO: no pasó el impuesto del 3% a las remesas familiares.' },
+    { t: 'Licores, vinos, cerveza y vapeadores', c: 'Canasta', v: 'IVA 5% licores; impoconsumo vigente.', r: 'Subía gravámenes a licores y cerveza.', p: 'Alzas a licores, vinos, cerveza y tabaco.', d: 'APROBADO: licores/vinos con IVA 5% transitorio 4 meses → 19% desde 1 may 2027; alzas graduales a cerveza, cigarrillos y vapeadores.' },
+    { t: 'Boletas espectáculos culturales y deportivos', c: 'Canasta', v: 'Excluidos de IVA; 10% parafiscal cultural >=3 UVT (Ley 1493).', r: 'Proponía gravar boletería.', p: 'IVA 19% a boletas >4 UVT ($209k).', d: 'SALVADO EN CONCILIACIÓN: se cayeron las sobretasas e impuestos adicionales a boletas de eventos culturales y deportivos.' },
+    { t: 'Celulares y PCs de gama baja/media', c: 'Tecnología', v: 'Excluidos de IVA (<22 / <50 UVT).', r: 'Pasaban a IVA 19%.', p: 'IVA 19% desde promulgación.', d: 'MODERADO EN CONCILIACIÓN: se protegieron dispositivos básicos de un salto generalizado al 19% para no ampliar la brecha digital.' },
+    { t: 'Compras <US$200 (Temu / Shein sin TLC)', c: 'Tecnología', v: 'Exentas de arancel e IVA (<US$200).', r: 'Eliminaba exención.', p: 'IVA 19% inmediato.', d: 'APROBADO: faculta eliminar arancel 0% y equiparar IVA 19% a envíos <US$200 desde países sin TLC (ej. China).' },
+    { t: 'Alojamiento plataformas (Airbnb / Booking)', c: 'Tecnología', v: 'Sin INCAT; IVA 5% / excluidos <3.500 UVT.', r: 'Creaba gravamen digital.', p: 'INCAT 16% sobre hospedaje.', d: 'APROBADO CON GRACIA: nuevas reglas (INCAT 16% / IVA 19% en plataformas de corta estancia) rigen desde el 1 de julio de 2027.' },
+    { t: 'Vehículos eléctricos e híbridos', c: 'Movilidad', v: 'IVA 5% + deducción 50% renta.', r: 'Sin cambios drásticos.', p: 'Elimina deducción 50% y sube IVA a 19%.', d: 'APROBADO: sube tributación/IVA pleno a particulares; mantiene alivios a motos/patinetas eléctricas económicas (<500 UVT) y carga.' },
+    { t: 'SOAT motos <=200 cc', c: 'Movilidad', v: 'Descuento del 50% vigente.', r: 'Eliminaba descuento.', p: 'Mantiene desmonte gradual.', d: 'SALVADO EN CONCILIACIÓN: se cayó el desmonte; se mantiene el descuento del 50% en SOAT para motos de bajo cilindraje.' },
+    { t: 'Impuesto al Carbono y paneles solares', c: 'Energía/Ambiente', v: 'Paneles excluidos; carbono gradual.', r: 'Alza carbono y plásticos.', p: 'Paneles 5% en 2027 (5% fijo en ZNI).', d: 'APROBADO: carbono con 5% destinado a fauna silvestre y esquema gradual en paneles.' },
+    { t: 'Renta empresas y sobretasa 40%', c: 'Empresas', v: '35% general; 40% bancos.', r: 'Bajaba a 33% (2027) y 31% (2028).', p: '35% + 5 pts (40%) >=38.000 UVT.', d: 'APROBADO: tarifa general 35% + sobretasa de 5 pts (40%) para grandes empresas y sector financiero (>=38.000 UVT).' },
+    { t: 'Descuento 50% ICA y 4x1000', c: 'Empresas', v: 'Sin descuento tributario del 50%.', r: 'No incluido.', p: 'Descuento 50% ICA y 50% GMF.', d: 'APROBADO: alivio en renta empresarial y 50% de GMF deducible.' },
+    { t: 'Parafiscales patronales (Art. 114-1)', c: 'Empresas', v: 'Exonerado <10 SMLMV.', r: 'Exonerado <=2 SM; parcial 2–3 SM.', p: 'Exonerado <=3 SM; 25% sobre exceso >3 SM.', d: 'APROBADO (rige 1 ene 2027): exoneración de salud/SENA/ICBF patronal queda restringida a salarios <=3 SMLMV.' },
+    { t: 'Facultades extraordinarias y austeridad', c: 'Estado', v: 'Sin facultades vigentes.', r: '6 meses para recortar entidades y gasto.', p: 'Mantiene facultades y recortes.', d: 'APROBADO: 6 meses al Presidente en 2027 para suprimir/fusionar entidades + recorte de arriendos estatales (10% en 2027, 20% en 2028, 30% en 2029). Se cayó rebaja salarial a estatales.' },
+    { t: 'FONPET y salvaguardas regionales', c: 'Territorios', v: 'Reglas actuales.', r: 'Sin salvaguardas específicas.', p: 'San Andrés, Guaviare y La Guajira.', d: 'APROBADO con reglas de salvaguarda; se cayeron exención a tiquetes fronterizos e IVA 5% turismo a extranjeros.' }
   ];
 
   function renderComparador() {
@@ -723,10 +724,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     document.getElementById('cList').innerHTML = list.map(function (x, i) {
       return '<div class="comp-card"><div class="comp-head"><strong>' + (i + 1) + '. ' + x.t + '</strong><span class="badge badge-navy">' + x.c + '</span></div>' +
-        '<div class="comp-cols"><div class="comp-col"><div class="comp-col-title">Vigente</div>' + x.v + '</div>' +
+        '<div class="comp-cols"><div class="comp-col"><div class="comp-col-title">Vigente (Ley 2277)</div>' + x.v + '</div>' +
         '<div class="comp-col"><div class="comp-col-title">Radicado 29 Oct</div>' + x.r + '</div>' +
         '<div class="comp-col"><div class="comp-col-title">Ponencia 2 Dic</div>' + x.p + '</div>' +
-        '<div class="comp-col" style="background:var(--emerald-light);"><div class="comp-col-title text-emerald">1er Debate 4 Dic</div><strong>' + x.d + '</strong></div></div></div>';
+        '<div class="comp-col" style="background:var(--emerald-light);"><div class="comp-col-title text-emerald">Ley Aprobada (21 Dic 2026)</div><strong>' + x.d + '</strong></div></div></div>';
     }).join('') || '<div class="card">No se encontraron temas.</div>';
   }
 
@@ -994,8 +995,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var alzaMer = state.version === 'radicado' ? v.mer * 0.05 : 0;
     var alzaGas = isReforma ? v.gas * 0.05 : 0;
     var alzaExt = isReforma ? v.ext * 0.19 : 0;
+    var ocioGravaIVA = (state.version === 'radicado' || state.version === 'ponencia');
     var ocioSupera4UVT = v.ocio > umbral4UVT;
-    var alzaOcio = (isReforma && ocioSupera4UVT) ? v.ocio * 0.19 : 0;
+    var alzaOcio = (ocioGravaIVA && ocioSupera4UVT) ? v.ocio * 0.19 : 0;
 
     // Actualizar badges visuales de cada rubro de gasto
     var tagMer = document.getElementById('bTagMercado');
@@ -1010,15 +1012,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var tagExt = document.getElementById('bTagExt');
     tagExt.className = isReforma ? 'budget-tag up' : 'budget-tag ok';
-    tagExt.textContent = isReforma ? 'Sube +19% IVA' : 'Exento (<US$200)';
+    tagExt.textContent = isReforma ? 'Sube +19% IVA (sin TLC)' : 'Exento (<US$200)';
 
     var tagOcio = document.getElementById('bTagOcio');
-    if (isReforma && ocioSupera4UVT) {
+    if (ocioGravaIVA && ocioSupera4UVT) {
       tagOcio.className = 'budget-tag up';
-      tagOcio.textContent = 'Sube +19% IVA (>4 UVT) · Ver nota 10% Ley 1493';
-    } else if (isReforma) {
+      tagOcio.textContent = 'Subía +19% IVA en Ponencia (>4 UVT)';
+    } else if (state.version === 'debate1') {
       tagOcio.className = 'budget-tag ok';
-      tagOcio.textContent = 'Exento de IVA nuevo (≤4 UVT = ' + fmtCOP(umbral4UVT) + ')';
+      tagOcio.textContent = 'Salvado en conciliación (21 dic) · Sin IVA nuevo';
     } else {
       tagOcio.className = 'budget-tag ok';
       tagOcio.textContent = 'Excluido de IVA (Ley 1493/2011)';
@@ -1044,10 +1046,10 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('bTaxMercado').textContent = 'IVA implícito canasta mixta: ' + fmtCOP(taxMer) + '/mes';
     document.getElementById('bTaxGas').textContent = 'Impuestos en combustible: ' + fmtCOP(taxGas) + '/mes';
     document.getElementById('bTaxExt').textContent = 'IVA al Estado: ' + fmtCOP(taxExt) + '/mes';
-    if (isReforma && ocioSupera4UVT) {
-      document.getElementById('bTaxOcio').textContent = '10% parafiscal Ley 1493 (' + fmtCOP(taxParafiscalOcio) + ') + 19% IVA (' + fmtCOP(alzaOcio) + ') = ' + fmtCOP(taxOcio) + '/mes · Plenarias deben aclarar si concurren.';
+    if (ocioGravaIVA && ocioSupera4UVT) {
+      document.getElementById('bTaxOcio').textContent = '10% parafiscal Ley 1493 (' + fmtCOP(taxParafiscalOcio) + ') + 19% IVA ponencia (' + fmtCOP(alzaOcio) + ') = ' + fmtCOP(taxOcio) + '/mes.';
     } else if (v.ocio >= umbral3UVT) {
-      document.getElementById('bTaxOcio').textContent = 'Parafiscal cultural 10% (Ley 1493 ≥3 UVT): ' + fmtCOP(taxParafiscalOcio) + '/mes · Sin IVA nuevo (≤4 UVT).';
+      document.getElementById('bTaxOcio').textContent = 'Parafiscal cultural 10% (Ley 1493 ≥3 UVT): ' + fmtCOP(taxParafiscalOcio) + '/mes · Sobretasa en boletas se cayó en conciliación.';
     } else {
       document.getElementById('bTaxOcio').textContent = 'Sin IVA ni parafiscal cultural (<3 UVT = ' + fmtCOP(umbral3UVT) + '): $0/mes';
     }
@@ -1153,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (state.version !== 'radicado') alivios.push('Canasta básica familiar protegida sin IVA nuevo');
     if (state.version === 'debate1' || state.version === 'vigente') {
       alivios.push('CDT mantiene 55,43% exento (componente inflacionario)');
-      alivios.push('Remesas del exterior sin impuesto del 3% (hundido en 1er Debate)');
+      alivios.push('Remesas (3%), boletas de espectáculos, SOAT motos y patrimonio se cayeron en conciliación');
     }
     if (diffSalud <= 100) alivios.push('Tu aporte de salud se mantiene sin subir (' + fmtDec(rSel.tSal * 100, 1) + '%)');
     if (diffRenta <= 100) alivios.push('Sin aumento adicional en tu impuesto de renta');

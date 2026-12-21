@@ -22,8 +22,8 @@
       banner: 'Ponencia 586 págs (2 dic): salvó canasta, suavizó salud (4,5% y 5%), bajó tope declarar a 1.040 UVT ($54,5M), fijó remesas 3%, sobretasa 40% (>=38.000 UVT) y descuento 50% ICA/GMF.'
     },
     debate1: {
-      name: 'Aprobado Senado 2do Debate (18 Dic 2026)',
-      banner: 'Aprobado en Plenaria Senado (18 dic · extras Decreto 1948): SALUD suavizada — 4% protegido hasta 3 SMLMV ($5,25M) y tope bajó de 9% a 6,5%; Pensión sin cambios de tasa; remesas 3%, CDT (55,43% exento) y canasta salvados. Falta votación final de Cámara / Conciliación antes del 21 dic.'
+      name: 'Ley Aprobada (Conciliación · 21 Dic 2026)',
+      banner: 'APROBADA EN CONGRESO (21 dic 2026 · Senado 55-36, Cámara 111-42 · Gaceta 2042 · 166 arts. → sanción presidencial, rige 1 ene 2027): Renta desde 720 UVT (9%), declarar 1.040 UVT ($54,5M), 25% exenta baja a 630 UVT; salud 4%–6,5% dep. y 12,5%–15% indep.; empresas 35% + sobretasa 40% (>=38.000 UVT) y Art. 114-1 solo <=3 SMLMV. SE CAYERON: patrimonio/riqueza, SOAT motos, remesas 3% y boletas.'
     }
   };
 
@@ -91,6 +91,14 @@
       return 0.09;
     } else {
       if (ver === 'vigente') return 0.125;
+      if (ver === 'debate1') {
+        if (sm <= 3) return 0.125;
+        if (sm <= 4) return 0.13;
+        if (sm <= 5) return 0.135;
+        if (sm <= 10) return 0.14;
+        if (sm <= 15) return 0.145;
+        return 0.15;
+      }
       if (sm <= 2) return 0.125;
       if (sm <= 4) return 0.13;
       if (sm <= 5) return 0.135;

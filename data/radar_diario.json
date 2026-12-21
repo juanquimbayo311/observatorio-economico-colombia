@@ -1,12 +1,12 @@
 {
   "ultima_actualizacion": "2026-12-20T11:50:35-05:00",
   "estado_legislativo": {
-    "etapa_actual": "Aprobado en Plenaria de Senado (18 dic 2026 · Sesiones Extraordinarias)",
-    "proximo_hito": "Votación final Plenaria Cámara / Conciliación (límite 21 dic 2026)",
+    "etapa_actual": "APROBADA EN CONGRESO — Conciliación final (21 dic 2026 · Senado 55-36, Cámara 111-42 · Gaceta 2042 · 166 artículos)",
+    "proximo_hito": "Sanción presidencial y entrada en vigencia (1 ene 2027; licores 1 may 2027; Airbnb 1 jul 2027)",
     "alertas_verificacion": [
-      "Senado suavizó cotización a salud (18 dic): se mantiene 4% hasta 3 SMLMV ($5,25M) y el tope bajó de 9% a 6,5% (vigencia proyectada 1 ene 2027)",
-      "Pensión sin cambios de tasa en la Ley de Rescate; remesas (3%), CDT y canasta básica siguen protegidos",
-      "Falta cierre en Plenaria de Cámara (acogimiento del texto del Senado o conciliación) antes del 21 dic para pasar a sanción presidencial"
+      "APROBADA (21 dic 2026): renta personas desde 720 UVT (9%), declarar 1.040 UVT ($54,5M), 25% exenta baja a 630 UVT (tope global 1.180 UVT) y salud 4%–6,5% dep. / 12,5%–15% indep.",
+      "SE CAYERON en conciliación: impuesto al patrimonio/riqueza (muere 1 ene 2027), desmonte SOAT motos, remesas (3%) y sobretasas a boletas culturales/deportivas.",
+      "Empresas: renta 35% + sobretasa 40% (>=38.000 UVT), Art. 114-1 restringido a <=3 SMLMV y facultades extraordinarias 6 meses al Presidente para recortar gasto estatal."
     ],
     "ultimo_registro_congreso": {
       "titular": "LEY RESCATE ECONÓMICO - Cámara de representantes",

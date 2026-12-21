@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://juanquimbayo311.github.io/observatorio-economico-colombia/icons/og-preview.png" />
 
   <title>Observatorio Ciudadano: Ley de Rescate Económico (PL 477/2026C - 328/2026S)</title>
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
   <!-- ======================================================================= -->
@@ -55,7 +55,7 @@
         <button type="button" class="version-btn" data-version="vigente">Vigente (Ley 2277)</button>
         <button type="button" class="version-btn" data-version="radicado">Radicado</button>
         <button type="button" class="version-btn" data-version="ponencia">Ponencia</button>
-        <button type="button" class="version-btn active" data-version="debate1">Senado 18 Dic (Actual)</button>
+        <button type="button" class="version-btn active" data-version="debate1">Ley Aprobada (21 Dic)</button>
       </div>
     </div>
 
@@ -718,7 +718,7 @@
                     <th>Rango Mensual en Pesos (COP)</th>
                     <th class="text-center">Vigente</th>
                     <th class="text-center">Radicado</th>
-                    <th class="text-center">Senado 18 Dic</th>
+                    <th class="text-center">Ley Aprobada 21 Dic</th>
                   </tr>
                 </thead>
                 <tbody id="pSaludBody"></tbody>
@@ -1231,7 +1231,7 @@
                     <th class="text-right">COP 2027 / mes</th>
                     <th class="text-right">Vigente (&lt;10 SM exento)</th>
                     <th class="text-right">Radicado</th>
-                    <th class="text-right">Reforma (Senado)</th>
+                    <th class="text-right">Ley Aprobada 21 Dic</th>
                   </tr>
                 </thead>
                 <tbody id="eNomBody"></tbody>
@@ -1243,12 +1243,55 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- PESTAÑA 6: COMPARADOR LEGISLATIVO (16 TEMAS)                          -->
+    <!-- PESTAÑA 6: COMPARADOR LEGISLATIVO Y PANORAMA GENERAL (LEY APROBADA)   -->
     <!-- ===================================================================== -->
     <section id="tab-comparador" class="tab-panel">
+      <div class="card" style="margin-bottom:14px; border-left:4px solid var(--emerald); background:linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title">Panorama General · Así quedó la Ley de Rescate Económico (Aprobada 21 Dic 2026)</div>
+          <span class="badge badge-emerald">Conciliación aprobada · 166 artículos → Sanción presidencial</span>
+        </div>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:12px; line-height:1.5;">
+          Aprobada en la madrugada del <strong>21 de diciembre de 2026</strong> en plenarias extraordinarias (<strong>Senado 55–36</strong> · <strong>Cámara 111–42</strong> · <a href="https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=20-12-2026&num=2042&consec=88549" target="_blank" rel="noopener" style="color:var(--navy); font-weight:700;">Gaceta del Congreso 2042</a>). Meta de ajuste fiscal cercana a <strong>$50 billones</strong> (70% recorte de gasto estatal + 30% recaudo).
+        </p>
+        <div class="grid-3-equal" style="gap:10px;">
+          <div style="background:#fff; border:1px solid var(--red-border); border-radius:10px; padding:12px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--red); margin-bottom:6px; text-transform:uppercase;">✓ Lo que SÍ quedó aprobado</div>
+            <ul style="margin:0; padding-left:16px; font-size:0.79rem; color:var(--text); line-height:1.55;">
+              <li><strong>Renta Personas:</strong> tramo 9% desde 720 UVT ($37,7M), declarar desde 1.040 UVT ($54,5M), renta exenta 25% baja a 630 UVT y tope global a 1.180 UVT (50% GMF deducible).</li>
+              <li><strong>Salud progresiva:</strong> 4%–6,5% asalariados (4% protegido ≤3 SMLMV) y 12,5%–15% independientes (+ retención PILA y recursos FOSFEC).</li>
+              <li><strong>Empresas:</strong> renta 35% + sobretasa 40% (≥38.000 UVT), descuento 50% ICA/GMF y exoneración Art. 114-1 solo hasta 3 SMLMV.</li>
+              <li><strong>Consumo:</strong> compras &lt;US$200 sin TLC (Temu/Shein), licores/vinos IVA 19% (desde 1 may 2027), Airbnb/plataformas (desde 1 jul 2027), cigarrillos/vapeadores y eléctricos particulares.</li>
+              <li><strong>Estado:</strong> facultades extraordinarias por 6 meses (2027) para fusionar/suprimir entidades y recorte de arriendos (10%→30%).</li>
+            </ul>
+          </div>
+          <div style="background:#fff; border:1px solid var(--emerald-border); border-radius:10px; padding:12px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--emerald); margin-bottom:6px; text-transform:uppercase;">✗ Lo que SE CAYÓ / se salvó</div>
+            <ul style="margin:0; padding-left:16px; font-size:0.79rem; color:var(--text); line-height:1.55;">
+              <li><strong>Impuesto al Patrimonio / Riqueza:</strong> eliminado definitivamente desde el 1 de enero de 2027.</li>
+              <li><strong>SOAT motos (≤200 cc):</strong> se mantiene el descuento del 50%.</li>
+              <li><strong>Boletas culturales y deportivas:</strong> se cayeron las sobretasas y el IVA adicional en conciliación.</li>
+              <li><strong>Remesas del exterior (3%):</strong> hundido, siguen exentas.</li>
+              <li><strong>Canasta familiar y CDT:</strong> canasta sin IVA nuevo (+ piloto IVA Cero 3 UVT/mes) y CDT mantiene 55,43% exento.</li>
+              <li><strong>Otros caídos:</strong> rebaja salarial a empleados estatales, impuesto a clubes sociales y plataformas para adultos.</li>
+            </ul>
+          </div>
+          <div style="background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--navy); margin-bottom:6px; text-transform:uppercase;">📅 Fechas clave de vigencia</div>
+            <ul style="margin:0; padding-left:16px; font-size:0.79rem; color:var(--text); line-height:1.55;">
+              <li><strong>1 ene 2027:</strong> rige nueva escala de salud, Art. 114-1 nómina (≤3 SMLMV), SMLMV 2027 ($1.927.746, +10,1%), muerte del impuesto al patrimonio y nuevas reglas de renta AG 2027.</li>
+              <li><strong>1 may 2027:</strong> termina IVA transitorio del 5% a licores/vinos y pasa al 19%.</li>
+              <li><strong>1 jul 2027:</strong> termina periodo de gracia para plataformas tipo Airbnb (INCAT 16% / IVA 19%).</li>
+              <li><strong>1er semestre 2027:</strong> 6 meses de facultades extraordinarias presidenciales para recorte estatal.</li>
+              <li><strong>Ago–Oct 2028:</strong> primera declaración de renta con piso 720 UVT y tope 1.040 UVT.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <div class="card" style="margin-bottom:14px;">
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
-          <input id="cSearch" type="text" placeholder="Buscar entre los 16 temas (ej. CDT, canasta, Temu, eléctricos, FONPET)..." class="input-field" style="max-width:440px;" />
+          <input id="cSearch" type="text" placeholder="Buscar entre los 19 temas (ej. patrimonio, CDT, SOAT, Airbnb, Temu, salud)..." class="input-field" style="max-width:460px;" />
           <div id="cPills" class="quick-pills" style="margin-top:0;"></div>
         </div>
       </div>
@@ -1452,7 +1495,7 @@
       <button type="button" class="sheet-item-btn m-sheet-ver" data-version="vigente">Vigente (Ley 2277)</button>
       <button type="button" class="sheet-item-btn m-sheet-ver" data-version="radicado">Radicado (29 Oct)</button>
       <button type="button" class="sheet-item-btn m-sheet-ver" data-version="ponencia">Ponencia (2 Dic)</button>
-      <button type="button" class="sheet-item-btn m-sheet-ver active" data-version="debate1">Senado 18 Dic (Actual)</button>
+      <button type="button" class="sheet-item-btn m-sheet-ver active" data-version="debate1">Ley Aprobada (21 Dic)</button>
     </div>
 
     <div class="sheet-section-label">Tu Bolsillo</div>
@@ -1474,8 +1517,8 @@
     </div>
   </aside>
 
-  <script src="js/motor_fiscal.js?v=14"></script>
-  <script src="js/radar.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <script src="js/motor_fiscal.js?v=15"></script>
+  <script src="js/radar.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>
