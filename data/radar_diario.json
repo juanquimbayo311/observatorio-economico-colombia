@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-21T15:49:06-05:00",
+  "ultima_actualizacion": "2026-12-22T13:45:41-05:00",
   "estado_legislativo": {
     "etapa_actual": "APROBADA EN CONGRESO — Conciliación final (21 dic 2026 · Senado 55-36, Cámara 111-42 · Gaceta 2042 · 166 artículos)",
     "proximo_hito": "Sanción presidencial y entrada en vigencia (1 ene 2027; licores 1 may 2027; Airbnb 1 jul 2027)",
@@ -9,17 +9,17 @@
       "Empresas: renta 35% + sobretasa 40% (>=38.000 UVT), Art. 114-1 restringido a <=3 SMLMV y facultades extraordinarias 6 meses al Presidente para recortar gasto estatal."
     ],
     "ultimo_registro_congreso": {
-      "titular": "La Cámara de Representantes aprobó la conciliación de la ley de rescate fiscal - Cámara de representantes",
+      "titular": "Bogotá, D.C. 20 de diciembre de 2026 Honorable Senador HONORIO MIGUEL HENRÍQUEZ PINEDO Presidente Senado de la República H - Cámara de representantes",
       "fecha": "Mon, 21 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnNqVmxZUXFlVmNPYV9HQ1JDclJJNDJRR2ZFZXFDNnVWNHNjTDhMOXdaVmhqUVRWRmxIc2NlZWxqb2drRkVpekR0MTFLTnlYSXFGSFpYd2ZNV0tYa3ZPbUF4UEFQeXk2VFlLWk83dW5zREYxbVJtRVB1UF9lX0dqbFZZNjk3cU1zeWVKNVMwNTlLS2tfYW1RbUpEWk9HRTZBS1JqVFFRUnM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcXpQbF80cEZjMDdxZkNya1RPYjU3dWZJQjZ6b2I2ZWY2LW1oV3cwTGh6TmRDQjYwVG8xVDkzVW5QOUN0c296azJxbXJDTkZlU0xQNTBnMXpEOHl6dnpRVGJUZFJpVkxscGxaWkpJSXhyM0lJUTkyUlkyMkl1b0dtRXJqRFlDdDN4Y1BhUUtJOFA0MFZBR1lPNmdtTzZiUkhBOVlreHBGMWluTFMyaGItNGtqbDY5empQaU9jbHRlalpnbHg3b0RDSkxqOFFwZlhpZU51Sw?oc=5",
       "fuente": "Congreso de la República (senado.gov.co / camara.gov.co)"
     }
   },
   "indicadores_macro": {
     "trm": {
-      "valor": 3445.69,
-      "variacion_dia": "-0.40%",
-      "vigencia": "2026-12-19",
+      "valor": 3405.82,
+      "variacion_dia": "-1.16%",
+      "vigencia": "2026-12-22",
       "fuente": "Superfinanciera / Datos Abiertos Colombia"
     },
     "inflacion_anual_ipc": {
@@ -30,8 +30,8 @@
     },
     "tasa_banrep": {
       "valor": 12.5,
-      "fecha": "2026-12-21",
-      "proxima_reunion": "Vigencia 2026-12-21 · BanRep SDMX",
+      "fecha": "2026-12-22",
+      "proxima_reunion": "Vigencia 2026-12-22 · BanRep SDMX",
       "fuente": "Banco de la República (API SDMX)"
     },
     "uvt_vigente": 52374,
@@ -40,19 +40,43 @@
   "pulso_prensa": [
     {
       "fecha": "Mon, 21 Dec 2026",
-      "medio": "El Tiempo",
-      "titular": "Estos son los impuestos que trae la ley de rescate fiscal y tributaria aprobada por el Congreso: todo lo que debe saber - El Tiempo",
+      "medio": "CNN en Español",
+      "titular": "Colombianos tendrán que pagar más impuestos tras aprobación de la primera reforma tributaria de De La Espriella - CNN en Español",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQc1VNbzZVeXBDV1p3SXdfVmNSbGpIR1FadXIyX2NlQlRUNUZpenRaLWRPYk9jOFVJczlyQ2dHdExwcDN6amdCVHpEd0hMZ1Z5NmVmYV9xakVQVmtneXQzdHFmZjM1alp2Y0hMbjBvV1ZyTkVEcVYwTW01TWlIOEtfMjJDYnc4OERxZ3lfaHFxcEp4VVlWT2huSnBWenRHbjlUNnBZb01peFN1VDJkNUxBVUw2UWtpTG1pTGJ5NnNHVlAzY24zVHd1eWt6UE5LMjZfVGlxelRtY18wT1pEZkxmRnVuM0VudlVmWXJ5SmdUVkJDWUVjVjA0SzdwZVp0UdIBgwJBVV95cUxOWTVLamtsVElfMTAxdlVlckFxb2xJbzNVeEoyYXBLa1pqNURmdnlsS3N1TTBCY2xsYnVtRjVKNjRjcHFiM3ViRWZGbHdMQUhzM3hQUFhzOFpEeU5aRHBGaTltdGVDaW5RZlF0bTlLc0FLcEkzT2lUaHJ4VllaOHlCOVVVQXdTaTktRUtFOGg0SE5zeURFWktHQ3hOMWttUEZvNGlhRHNvOEhqR1E0OVR0YnpwbHBMeUJHVkYwZFNrQkRfbnpvbXM0TzAyZDQxOHZmUGNfdHdPNXNYZ2FuQzRzSElXYm9uVDhpaWpBamlGUE5xa3h1ZHF5TTVXSFg2M0I1eTVz?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNMHVMdWQtY19za2tjUVI4VF92MERLUDZzN0FvSE5WZGk5ei1yNGl6QWhFa0kwd19SVGRabDBJN0dNdEctRG5zR1k4MXExemR2dmZoRU51Um5KMjNVdW1ISnNyS0F4dFZTcXN1VDZ6LV8tYkU4Y2hpYlZGbTdmdUdZUHdURU9kaGhjVk1KeEV1OE03eHdoY3dyTlpMUktZZVZ1NTMtbF9JVXFwbDlwRXNLVTZGb0k?oc=5"
     },
     {
-      "fecha": "Sat, 19 Dec 2026",
-      "medio": "El Tiempo",
-      "titular": "Ley de Rescate Fiscal: así cambiaría el cobro del 4x1.000 para los colombianos que tienen cuentas en diferentes bancos; ¿quiénes quedarían exentos? - El Tiempo",
+      "fecha": "Mon, 21 Dec 2026",
+      "medio": "Portafolio.co",
+      "titular": "Vehículos eléctricos e híbridos tendrán cambios tributarios con aprobación de la Ley de Rescate Fiscal - Portafolio.co",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNaEdvd3hERmdGRDd3ZC05MGJ0bmdEUW9BTUFJUkE3cFVvd1V4ZVBYeFE0UEVtbEk3SXJMMF9MY19EcjJJb3MyV0FudzJ0cHNPUUVEalA4ckZod09Qc1U1dzRlTzhmdUhVMUNnbWFXMktJUERzRk5ETVRwTHRTeVpwX1cwbnQ1eUxudTgwQnQ5RjZCNkZMNDduVlFZNTVFd3BJVXQ4NTVBRGtMemJUYm4ycThnTmh2NWpyZW5KalhDMGhMUTBEOFhPTnZDWGtRM181ZGlzaUpkOTNZQUFDYTJLR0tScWlCSDgwMkd6OThFbUtqcGlMWjJ3eXIxYlB3Y3ZTU2dPd3EtLUtydWNsTXFZTnJ4SUFCQVc5cVJGaUxKVG1MSUU5N25ncnVidzBtZ9IBswJBVV95cUxPYjRud0lTVXBwTVpqZENhbkxhZUcxV2k1ZjEwUFYxVjYxYm1vN2lqdHRPcTVjVHRRWWdCN21sVjlxWVFSZHZVSE1ESWxZLUFDU2NMMVhkR0xVZG1VUGRJamRRRFNSeWYzQVZSQWswaUFETUJfYkVoekZfTWlOQTlJdzFPdnR2OGZHaFlVdzNLOFczRjloY0NWZ3V1SkM4dUtvVDFYVmc4TW1TenlRUFJDU3R2N1J1QmN5Q2FpSnE5ZGhTaDVoRUVmbUkzRm9nZmdwSHU3VVg0b0pORjljZGozRGZva0NPdDRqUXRqRnhsSUstTkZtcnFwUkRPWDYtZ3c2NnpKcWNGX1VHa2VtaEFtbkxZNk40dHlkSHNPWWVtTUcwLWs2SjRqZzZmU0x6Zzh4Slg4?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPaDdXS1JUOWFZa0cwb2ZrRkI0ZW1hRXhEY1RNUXVRWjdFZXFjeWFrV2NObEtqbTkzVDRXaVotaHBHUGFNX3B0WV80LVVJaThaTWNadUtaeDM3VkVjcm5qZkdGelc0OVpVcFNtVWd6Q1dCWEQ4dWxHRmJmal9xRWZBbzdMc0ZIWVNIVnlPSzhKT29MVGlsa0lkVlVHd2lFQzVhc1ZxVWtKWlBfa0h2NW5LaGxUaU9XTkNfclVYLWllUjgzMUJRR2daSDh1VkxsTzFMUTNoN2xHNFQtNWdPQUIyWmNYcUNJZkF50gHuAUFVX3lxTE8zYnNPVThJSXB6UzB1dHJkVEJNMzd5NjJ0ZkNpSkdVOTFqazBBSVpwUnROTlZUY0ROdXVULTNiX0t5OUlRdDZwQklOVzRKU3RnN0N1QTN5V2FSMER3Um81RzdRdFRJRS1qYVVWdUlieVNGUzUzeEJFcVRWRURFOW5yM2NSNGhPMXlxNWVLT3ZTNGkxc25CUDdYVDAwWnFkelhEZlJ0c200MnZ3a3JIZFl0dDVCaXJzeHZuTnRZQ2V4WTRvenVLelNaV3NXbVloMFN2bDEwRmx3U0NoVTRhT1BxMzJkbV8xNEh4cXg3OFE?oc=5"
+    },
+    {
+      "fecha": "Tue, 22 Dec 2026",
+      "medio": "EL PAÍS",
+      "titular": "El uribismo confirma su poder con la aprobación de la reforma tributaria y le pone límites a De la Espriella - EL PAÍS",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQOHZFOG9ldGVIOTJEeHpwXy03N1pMR3pIVEh4MFZlTEthMlZNX09rLWM4Y0pfc1dGcFNtcVFvb0dldjBELW5OazlQb0E1MlU3d2tpWE1YbmozdVNXVnY5aUw4N1FvVmVRRXVxd2ptdEgxbjRNd0ptdDFjSkxIS01NTXJDUFBISXBQdkhQazZiQUxuWnV3aFZ3Y052c1ZkMzljckNPX0NMVHZwSDJqUHg4SS1qOGtjdERzZkhiSnprTUVuTXpWRlhqZmhsOGRhd1JPMkVxVmpEaU1UckpQeVNqNmU3X1lWY1hLamlGcTJEdDJEd9IBhgJBVV95cUxPYkRaQ0U3T0g5UDNndHRpQTV6ZVE5cDlMQnI1UWZWd25HbUFyd2J4V2tjMTZKNHJ5RERfOTdkYWFhaHYwcHNMQTFKaDV0aGo3QThhM2NGeTBTZTdXejlpTEhnZjBKazY2ekp5WUUwdG5tbG5haGZoWG1DcVF5bGxpdnhXalNkR2FXSGx2ZnZiZVpUZWlVbTIzTXRHblVzd2ZGSmZTOFd3QXRGSGYzNV9IQS1yb1VUT28wdGlXUGNPa0QtanN4NTgtaFpIejhtSWRDZklVOTdPa19ZMzFhNy1UNTlSUkpQTHozd25RWWFKR3dHWVZMYWNRRkV1dU1haFF2Z3F4UmJR?oc=5"
+    },
+    {
+      "fecha": "Tue, 22 Dec 2026",
+      "medio": "Noticias Caracol",
+      "titular": "¿Cuánto costará un celular en Colombia con la reforma tributaria? Así subiría el precio en 2027 - Noticias Caracol",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQTFlTUzdKeHg0cTNXeUhKZm51LWxxM3JyYmtNWFRxNmxVLXJvcTJ4ZXVmaTdkUVVZTDhwRXFiQ1FKaG94MGtNY3lrbVZQdkhjT3BNMGFERF9fNTctOGpPZVB0TXdxN0FybXE4QkJYWnBEWDViWWhwZmllV2Nvd0pUaV9yanl5VDd6TzJoRHdSN1ZTblRoQU9UWlRlVUhxY202Z3N6SVp5cjVYV3ZNbjhwOUxLR2lDZkdRVHg3aEs1ZHNBMnQ4ZkV0VjA0UzF2ZDY3NHFscm930gHjAUFVX3lxTE5xdjdsTHpYVWdUMnNPTlAxNnZ4a2U1aFVsYktJRE5XZjNhTzdzdnU0amtCR0otTjE0WHpCUmU1SXVBanZKVTVZOXBKQmZoOVprcmUxQjFla3dKUldmU2NEc3UtUGw2QTJzQ2hxVW1TblVsMzJfWWRkRWNoQ1Z4TzNGQzY4MmpKaEF2TWJWbHNkcnFBWFVFNXpFV2puM0JsUlBkSjdsU1h6YWdwWWFqZWtTWU5DUXpYQjNVQXhOZUhnUWZ1OERXMl9ibXhfa2FMWkQxUWt4eEtPamlrSkZ6Qlc1WW53?oc=5"
+    },
+    {
+      "fecha": "Tue, 22 Dec 2026",
+      "medio": "La Patria",
+      "titular": "La Ley de Rescate Fiscal de Colombia: ¿la más ambiciosa de la historia o inconstitucional? - La Patria",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTU1PQlFqTW1wODdxelF5TGE1bkNSSDNLODFCcnZTT19RVGRaVHJXbUVCNUlvaVJEUzhwZ19LNEx3VVc2ckFLcC10V0ticzdkLTVnOUpEdExDOVhtSzF6Z19qVGk5bFJKTnE0RUZBU05HTk9zMEY0eG1CN1doWG5jdk5fZURwZDdJOTM5bi13TGppWmoyRlVFdE55UFEyT1o3SktmeWR0MTBubDMwSEJSTEx6ZzNCbHp2RnFvVVBn?oc=5"
     },
     {
       "fecha": "Mon, 21 Dec 2026",
@@ -63,44 +87,28 @@
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYjlhSVFnNmxvSTI4ZzZxWWx4MVV0YkRjLWhjSUNiSWRUNXAxcmN2LUVzMkQyRUhsOU1ZaVIyakNJTGZkU05iajNJUGFIeEkzNk1WNUJPck5LX1U1VVhSVXZySi1kTzMwdWpyYTV1TWFQVEdlSXQ2Sld2WHVUTVVMOFZkSW1VUi1XYTJxRHRQaWYxdjdmanoxRWZzdUJYUUlzVjQ3MFpTMXVsU3Zzbzc1UzdLUl9DZmJnZG1hek5CZjdxUXBKN3FMS2ZDMkNkbGNocnlRcFVRRHI0bmhobm9mUGxkVkZ6Rk8zUnJTeFFoZU05VjVwWGtlWkVR?oc=5"
     },
     {
-      "fecha": "Mon, 21 Dec 2026",
-      "medio": "EL PAÍS",
-      "titular": "Reforma tributaria de Abelardo de la Espriella: consulte el texto definitivo - EL PAÍS",
+      "fecha": "Tue, 22 Dec 2026",
+      "medio": "Bloomberg Línea",
+      "titular": "Ley de Rescate: Citi Research advierte que alivio fiscal perderá fuerza y deuda superaría el límite - Bloomberg Línea",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOS0Z2ZFQ2UmV5MWlxSGg5QVhTak14Z0VyTHFuWGRpcFl3bTlELVlBY05hVUg0Q0hoWV83NVNyRjZzUEFmZmhWU0xGbFFDSHFzM083NWRHWWxwZFVFZFJDcW5EVDVVY2FYX0lNU19UdnliUElpemRBbkF2Q3k5YmExbkpyMUh4YVBTSHc2UkFJSTJncUtDSjkxNVh1Z2JORnlZZzNZVnRBel83MTlobUFYNjBBMTlGMDNLVXBVTjZSS0lMNmdKWmfSAdoBQVVfeXFMUC1ZX2otRC1rRHhkdEFrck5NUVRjYXZTU0FQS045V0k0S3VucE1rcTJrYnZyWWpQZFRQMHpad3AwRlIydmJNY0VGaHY0VWRDVERQNnJJMUlTcUZhLXZkcUp3NVQ5SFZiakNDT25vQU9pdDJqN1NsN3FNVjIzX1FMS0JkZ3EyY0xhZDZzbmdpamYtQnRyQjhqTk5lX2haQkt3VXZsWmVMZmpUSlhlS3VQZHZDMGJWTFp5ZlhPVkNjYmtRdFJNcTVTTkRNcXJ4YjIzYXRGQzNSWXdvQmc?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQQmFkQVY5RjczcTJqQWR3V19hUUZFc0xzSm0zclY4ZDJYRTFtakxhQ2p3cm1DZVVSLTA5WElKRzFGT29yMUpYS2pEQnQ4U3JRTHNPSGxhVlZtVzdMQ0U1bzVaWEtXUGVsRHktcm5ob3NDWi1YeVpKLVVEYTVqNlQyM3lhVTBuMVM4LVZDY20wanhqMWlXeEdUU2dTYTUweFhMd0kxUjhobGlFalZFaEdFcjJHdDVCNWplc0FmVV9LUDVCVVJRZExfb0E4N1JNMW1zQXVlbUo5a3Q0TzN0UHowSVd6OG14Z2lN0gH8AUFVX3lxTE1XcmJiVTFrU1B0SXB5ejk0Y0VVdXNBZDRtWUw1blBNRGZoNFNVcVFlM0lKbmlpNVJtajdrdVROU0FQZHdkRHRSYnE4UFY3T01oSjZXMlFWSlVNdzZ2Z201TjNMWDU4eURVRmQwa1BHbjd2anA0T2pTTUV2RVRQMEloWnJMUzMtMHZKWmdRamd6bVVXOHFDcGxnM1h1bV8xSE5hcndLU09TRUR3R1VUWDV5TG8wSE5YY0xXNnBhQzFtZVpyV0N5SE1LWGx5RDZWcDdpV3A4cjZHSFplU1UtWEk5SDFYMVhvRzY3ZUNVbDlUaDdSeXJTNEpYNHRUeg?oc=5"
     },
     {
-      "fecha": "Mon, 21 Dec 2026",
+      "fecha": "Tue, 22 Dec 2026",
       "medio": "Valora Analitik",
-      "titular": "Vehículos eléctricos en Colombia: Ley de Rescate elimina beneficios para unos y los mantiene para otros - Valora Analitik",
+      "titular": "Dólar en Colombia arranca al alza a la espera de efectos de la reforma tributaria y decisiones de bancos - Valora Analitik",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNcTkzSnItRVNXbldJbVJRT3FYdExkN2RvblY4RGRrVmV1X2tXb2xLX3ZpVU1SWjRQTFh5b2Z6RXdUdEluZHFocDB0UzlvVDZOWXZxYjJBZm8yYjJrRVZ4YnduaFkzdy10SUdtU2g4bWtKd3o4OWlXYUlGRUZwckxIa2RhemtJNHo2RktCcV96d1owaEdZclF5RndsdGRURmZkVnpJb242bS04VkwyOC1WYWNLSExSNGE1Q050dzZpTnQ3QkZITEtpa2ZPdEUxY1HSAdQBQVVfeXFMTWNpaVN0d01MWG5oZnoxbldna2FCMk1xbmdpaWhHT09Zek1tX3V5dXc1QTBRd2theGF2cjFfZEkyenEyS3RxUzU1T3dYNHk0cHgteDNwbzNpbGJXQnFKb3otSlZNekcxeVVKM205dmxhVlhIdjZ4QnhGWVNlWVBSbXZlblJjajNMOVdBWHlpRkNGQ3lNU2xfMGllbWR1T1ZzcHpaX1EtOXduOENnV2sxNDlpZFA2Z0RYRktvYjZfSGJZNWdvUmtRUnVVa1RiSU9TcnpXSEE?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPM2FPMkVUZzZ0TjFhcFZ6WmEwUWd4d3VqalQxWVJzd1NORllWUDNiLVZ5NlpSbnV1ZERkRzR1ajB5MEEtRm9IN2pITVBZd3JLOHU5ZWJJdVU1azZDVFlpVmo3XzJkNE05Q1pKVUxNMUxNYk9Sb3NIMjJTeFozX1Z1T3E2aFN3QlJtdXozSmo3NFFYaUpsTnE0dTRsTzZkRjVIZVpQNVVFSFZLN3VuN0l0TGpzOWhFWE5lR1I4Tnl5NElhYzN4dEplbVNhOWdfVlBwaFhOOFVna1ZVSEd5UVdz0gHkAUFVX3lxTE16YkhmM0pRYTNGQlJNRVIzMDhxb0p4MG5UNmQ0S043bGRhbEFFYjF5Qi1YSTBxMzZuVzZpYXlKS1o5NVNJTE82ZHRuUk11VFVGd3BVUUFOeHg0dldueUNqUU4yRE0tYWZPU21EckpvclIyTHJFRUtZVmZkeHZZQzM3NnZzcEdiTGpJeXVRWF8yeVRKdWFiU294ZkVKUXJvamZ2MXlIRi1RSFJtaHdvdC1ZaWR1WGNYMGV3QUlQZnEyRkVSR29GbDM5OWhWYVFaMmFMMTdFWm96RlpmSUVxdzRmTVdNTw?oc=5"
     },
     {
-      "fecha": "Mon, 21 Dec 2026",
-      "medio": "Portafolio.co",
-      "titular": "¿Es suficiente la Ley de Rescate? El ajuste fiscal que Colombia todavía necesita para frenar su deuda - Portafolio.co",
-      "categoria": "Congreso y Reforma",
+      "fecha": "Tue, 22 Dec 2026",
+      "medio": "RED+ Noticias",
+      "titular": "Suben más pagos obligatorios para colombianos desde 2027: DANE, del Gobierno de La Espriella, comienza cuenta regresiva - RED+ Noticias",
+      "categoria": "Bolsillo y Clase Media",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNd1REUmptbXpvT3Z3bFNkMnV5aTlzbEhKX3AxY0NodkRyUGRfY3d3OU04OTZmWVplN05qTi1UOUdVcHc2LU1lX0F1UV9QVnA2dWpGdXFwRlg2Z2hTSnlxaTEzMXpmZnF0UWg2YlNENkt6bWc3YXdENElUc0x6TE9vU2VzMGVvOElFeThMYmQ0YjVFeDVNakhYZDdwanAxdWE0WTdTU0lWRW5maWV6bmVRNnVvZXpRREtjNWM2VnpCTmQ2ZE0zRmJUdUJtUkhJdXNxYVhFSlc5cG3SAd4BQVVfeXFMUEg0TzRjQ29JWHFxY2tocnpZdzExTG9MN251UExTa1h6Q1hJWU5hTGZPZWdDbnBrMlpzTk00OVFhOElZZnY0TWZtQU1ic0hGSjVBZm5RazVJd2tNdjJKQWRWcWxPOXJZbEtmcFdQZXdVRXh2VGltSUVMcllMSjhBYVdpRDhwSlREMEREeWVpRFcxa053bWN6NFRqZ2paeWdBV0VOUGhCRUt3SEwyU2hKYndRcjJhNUZDZWtUOUpXMGt3UkZDM0hpZHBYMklUaFV3cTJvWV9BaHFyV1JnMmNR?oc=5"
-    },
-    {
-      "fecha": "Mon, 21 Dec 2026",
-      "medio": "Infobae",
-      "titular": "Sectores de oposición convocaron nuevas marchas en Colombia tras la aprobación de la ley de rescate fiscal en el Congreso: “Es hora de la unidad” - Infobae",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxQTHUwY1hiVTlqSFI1dlNvNXJ2T29qdlhwd0c3SkQxVmY1MnF3T1pkSDBWQzhnd29xTEk0V3BtVFJySGxIcHdnQzFfbExrS1dxTEJDdy13RnVlNEsySThfTVVnLTRLOGFmNkZDRmVGX1Vlajd2XzNhNlFKb3hOSVphMTlxcV9CemNQeFQweVdUUnQzbjlGeU9KWldZZFFLd0VrRThRSHVMamE4VldERC15UTR0OFNhZ3Zob25DVkV4SV9RRVVWc29qX2RNWDJvZW1iMllVekZYRlc2RzE4dVF5NDBtUHI5YkE1S1k1eDJ4SzdlY2RtRDk1QmJsQVhRclB4RVhYSFA1WXNMdjl1REszdGFqU1VBQdIBsAJBVV95cUxOQkNzRjdOWVRkRTBvZ1BvWnBuRkdBelNvWlBGbjJvWFlqNlVGX01yYU4yeUhyak1nRHhoTEZhdVJDSVNwd1B2Skw5WHpPeXRPQVQ2RTgxcVA4Y1hVS3ptUVhhdE9DcjJfNVpRS0otSVRUc3VicmNIYW13YVZ2WC1vQTJ2QUlFdlBDT3lEVmpuUnlwODJrS1A1X1owT3NXNDRraFdJZ2dyWFFaLWxybFlUbmtJWWtCM3oxZ0xtdUdodTBpenVWX2U5Q0xLRkZEQzFvdmR5RDVTQmN6aThBazBmOXVidlEyN2I5N0JoSkp5Mm9xWmpIenpBX3N5SEQ0ak1LOUd1UTBDY1libE1yWlVUUjc3QlpGSDBZVFRITzJZYTZkOWN1TTIwREIzN1g2R3RZ?oc=5"
-    },
-    {
-      "fecha": "Mon, 21 Dec 2026",
-      "medio": "Diario Jurídico",
-      "titular": "Colombia – Aprueban Ley de Rescate Económico - Diario Jurídico",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1vTF9OeExyazFUNFRiM3NaaTJEQk11VVdZMGtDa29QZ0N2ZTJ6Uk9MaFVPV1lwbmNZNlE5NkQzVlIwRU5zcFY4NnhBNUJKaVdCak40aFhaWHdGRVdlakgzZnVPN3A4RHVhaWJQVE1ock9MaExiVWpJejRJOVZLcG8?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQc0wycnFwSER5dXlQTFRWTGR3M2NBOTVpVVFrRVFBV2NpNW1Hb1Bkb0loaW53TzZjdVR3aUxnY21tMWFQczhvbzFmRGkySF9rMWprQjBzS2hLY0Nwd29MWjNlRkRnaGJOeklRNmV5S0FBc2tQU2lUUTI1TGpZMUllLUhWUzVybmFwU0RlQTJyckZsWkptRnM4eF9YQ1BpemlXZ25WQ1dRc2hBdXBhME43bzN0V0V1aGlNYmZDMVAxSlRLLTJ1WlhJQTB2TEtrQ2FaZEI3dUtVaWlIUkxDWE5tMGF2UVRrMnBLSlREUmJuX3NJVHhfNFVxVnFR?oc=5"
     },
     {
       "fecha": "Wed, 09 Dec 2026",
@@ -111,28 +119,20 @@
       "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPWnFxSlgwLTEwNXg0ZUdzZ25UZFYxSmhNd1NWZWV0SHJtTGNwUERHMmsxZktNZlZsR2JFN2V2eDJCZmdDT0FENWpOUWMtb1dwSmszX1RUcExJWXR4aGpLT0VKUXJvWWdQRHhWQWxNUkd4ZHozSlloTFBfQnA2bVlPSGd3Ym9TYjRlY2pMYV9WODlhcDBNZXRYNGtETDh1dWx1Wlc1dTN6MWFCSjQxc01UOXdsaGhwSW5JNHhYamhWRkhkclRTWTc5Z1pwOXVCRWQtc2lPQ1M4Y2JhNW1XamU2bldZdkFYMU16WlRqZVJCRnc?oc=5"
     },
     {
-      "fecha": "Fri, 18 Dec 2026",
-      "medio": "EL PAÍS",
-      "titular": "El Banco de la República sube las tasas de interés al 12,50% en Colombia - EL PAÍS",
-      "categoria": "Empresas y Empleo",
-      "impacto_bolsillo": "Medio",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVW9mYTJ6bEhyWHNtckNybnB4TXFmQkMyUWdBM3dqdzhaNFlBbjN4NnVuZmdHMEVxM29SaVdOcThVVFdLaExVOVpEY3NJbjRhV2g5YXRIUmJyUFMzRVVEY2VyVzFjZEdWdGhkZ0JvOVZmZm9IQU9uNWhpRm9wTFhLeHY0UUtjbmZBcUFidVkxbkQ5bEx1elNJWDVUNXVMSHJSZld1UGYzTDJKUHUzMXpxX2kwSmtVMThQU1pjaDNXWdIB0wFBVV95cUxOcGF3d1NIQWY5NE9GOUs0WWdma1Fna21Fc2gxVHQySGFpdHpIWDRPMnVhVUxLaC1LUE9SQ1VjejBHeXdLX0Y2TzhwakhJckxuM3hMQVFucVE4d1RiTEZGMjBfSVB3b3p4RTEzSVJiNlpLYjM1Qkw5SzU0cUszbmdGZEZCTHczSkVCQjVwdmZjWmhBSUx2VDJ6X1BTOFVTOWVSd1FNTWliRVZzMnFscl9SUklTeF9SRk13UGNCdHBFQ1p1bFR2R09Nek5BdnJaZjhnNGtJ?oc=5"
-    },
-    {
-      "fecha": "Thu, 17 Dec 2026",
-      "medio": "Caracol Radio",
-      "titular": "Proyección del Banco de la República para IPC 2026 en Colombia: análisis y expectativas de expertos - Caracol Radio",
-      "categoria": "Bolsillo y Clase Media",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNckFHb2NmS3FEcVB1Z05ROFMwcTNUMHVlVVp2dExsWjBTVnNQRGcyUEpqRjc4N21BUktuSTNTZGRlWkxVNUlfeER6UEtUdjRVZ3hIWlJkSy1ENGNlLThGU09fdHFtTk9ub2pkRW94N3RwUHlLRlpMOUxrLUp5TEVIQk00TnJqVnh1U0VnTkt0TjA1R2VQb1VrLXdKb3lmZUgtUDJxSm5sNFU2MVk3Z0Noa2VfVUk0Rkt6dHYxOE5BM0hsZjFfVDJFX3FVVW5Sd9IB4gFBVV95cUxNRFNOOHpNMnZ6OUYzaTIwWTBDR3hiajdGdDFYTlVrYW8xWUhPb1IzcEZ3UmxxcjlIVFhQN0NGS19fcjRmZ1hoNW9tNm8yUXU2NG03TUMxLURYclJLZ1NMTmJ4QTZxRktia0Z5cnhyaHdLNm5EUVZOQVZ3Mm81WUZnNkRGckUwcmp4Vl85c1VFOFBwV1I0cXB2VFpVelg1MXl0VnJON1VEODdoTUdKOEFUTEJNdm5zb053c3Y5cjlRakl4Vm5fWEh6VFZRdTV2T01xTU1OWmdkQXF0TUVYV09sTkV3?oc=5"
-    },
-    {
       "fecha": "Sat, 19 Dec 2026",
       "medio": "Infobae",
       "titular": "Petro calificó de “estúpida” la decisión del Banco de la República de incrementar la tasa de interés al 12,5%: “Verán decrecer su propio país” - Infobae",
       "categoria": "Empresas y Empleo",
       "impacto_bolsillo": "Medio",
       "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQTEhpTDdVYUZjVjN2YnA3b21SaEM4WHB6SkZaNGRTeFBlMEhDZVB5bnY0WWR6Uk03LVZLaUhmV3NueTgyaS1fQzZEZlY0aGlqQkhleG5WeXZGbWtNUE8tel9ISDU3czRlSHNHX2pDRmpMRVRKME5aT1M1VkUyMWstVUR6YzVmVEstRXV5NFRNMlFJdld3eDVBekhyMmFvNFBvM3p3ZDMzOFV2TXhBZndVSWdjN2dkbmV2REJ6ZHZCMEg1bi1GMFFnYUhReG9zWmdqMzhmRmt5YlZzV1NjZU1hUEZFaFk2bXF3VjRTR1NmRmFQRF9kUFh2dGxiNk92WHN5MjllcDNxS2tFUnd60gGnAkFVX3lxTE9od0Z1bU44eWROMV8xRXp3Wjdvd3dIa1FWMUhDLWJCMmIteTRwT2p2ZERPb2tTQTBwRmtGeXVXamxZQnU5YldQZHNpTHpVYmdqcTVEbEFvZ3NqN0FMSDVfZ1JnTmhqdVVLeWE1OElWNkZpRWlkcW1lVGJKYzd4Nmh2RF8xSlNZYVdQRERlTHI2NWFDSUJQSXROVjJqaDBMVGVYTzlENGtPX3BnSVRNV09NeVZnNnBIVmJoZXpqSWxZNXJET3VGc3BxMFE2Vy1hZWNxWmdOdVVRR0tUUGIxZzNiRTZYOFVqeU04enlmamRSZTFnSUFZemlHYTNERW1zaFByNF94UU9XTlp0bDFFV0dwdHV5OWJtTHZjVGtXWXVfNVZhWVFWQms?oc=5"
+    },
+    {
+      "fecha": "Fri, 18 Dec 2026",
+      "medio": "EL PAÍS",
+      "titular": "El Banco de la República sube las tasas de interés al 12,50% en Colombia - EL PAÍS",
+      "categoria": "Empresas y Empleo",
+      "impacto_bolsillo": "Medio",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVW9mYTJ6bEhyWHNtckNybnB4TXFmQkMyUWdBM3dqdzhaNFlBbjN4NnVuZmdHMEVxM29SaVdOcThVVFdLaExVOVpEY3NJbjRhV2g5YXRIUmJyUFMzRVVEY2VyVzFjZEdWdGhkZ0JvOVZmZm9IQU9uNWhpRm9wTFhLeHY0UUtjbmZBcUFidVkxbkQ5bEx1elNJWDVUNXVMSHJSZld1UGYzTDJKUHUzMXpxX2kwSmtVMThQU1pjaDNXWdIB0wFBVV95cUxOcGF3d1NIQWY5NE9GOUs0WWdma1Fna21Fc2gxVHQySGFpdHpIWDRPMnVhVUxLaC1LUE9SQ1VjejBHeXdLX0Y2TzhwakhJckxuM3hMQVFucVE4d1RiTEZGMjBfSVB3b3p4RTEzSVJiNlpLYjM1Qkw5SzU0cUszbmdGZEZCTHczSkVCQjVwdmZjWmhBSUx2VDJ6X1BTOFVTOWVSd1FNTWliRVZzMnFscl9SUklTeF9SRk13UGNCdHBFQ1p1bFR2R09Nek5BdnJaZjhnNGtJ?oc=5"
     }
   ],
   "fuentes_verificadas": {
@@ -149,10 +149,6 @@
     "Banco Mundial": "OK"
   },
   "historico_trm_30d": [
-    {
-      "fecha": "2026-11-04",
-      "valor": 3235.59
-    },
     {
       "fecha": "2026-11-05",
       "valor": 3221.19
@@ -268,6 +264,10 @@
     {
       "fecha": "2026-12-19",
       "valor": 3445.69
+    },
+    {
+      "fecha": "2026-12-22",
+      "valor": 3405.82
     }
   ],
   "indicadores_multilaterales": {
@@ -333,15 +333,22 @@
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
       "fecha": "Mon, 21 Dec 2026",
+      "titular": "Bogotá, D.C. 20 de diciembre de 2026 Honorable Senador HONORIO MIGUEL HENRÍQUEZ PINEDO Presidente Senado de la República H - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcXpQbF80cEZjMDdxZkNya1RPYjU3dWZJQjZ6b2I2ZWY2LW1oV3cwTGh6TmRDQjYwVG8xVDkzVW5QOUN0c296azJxbXJDTkZlU0xQNTBnMXpEOHl6dnpRVGJUZFJpVkxscGxaWkpJSXhyM0lJUTkyUlkyMkl1b0dtRXJqRFlDdDN4Y1BhUUtJOFA0MFZBR1lPNmdtTzZiUkhBOVlreHBGMWluTFMyaGItNGtqbDY5empQaU9jbHRlalpnbHg3b0RDSkxqOFFwZlhpZU51Sw?oc=5"
+    },
+    {
+      "entidad": "Congreso de la República",
+      "area": "Congreso y Reforma",
+      "fecha": "Mon, 21 Dec 2026",
       "titular": "La Cámara de Representantes aprobó la conciliación de la ley de rescate fiscal - Cámara de representantes",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnNqVmxZUXFlVmNPYV9HQ1JDclJJNDJRR2ZFZXFDNnVWNHNjTDhMOXdaVmhqUVRWRmxIc2NlZWxqb2drRkVpekR0MTFLTnlYSXFGSFpYd2ZNV0tYa3ZPbUF4UEFQeXk2VFlLWk83dW5zREYxbVJtRVB1UF9lX0dqbFZZNjk3cU1zeWVKNVMwNTlLS2tfYW1RbUpEWk9HRTZBS1JqVFFRUnM?oc=5"
     },
     {
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
-      "fecha": "Mon, 21 Dec 2026",
-      "titular": "Bogotá, D.C. 20 de diciembre de 2026 Honorable Senador HONORIO MIGUEL HENRÍQUEZ PINEDO Presidente Senado de la República H - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcXpQbF80cEZjMDdxZkNya1RPYjU3dWZJQjZ6b2I2ZWY2LW1oV3cwTGh6TmRDQjYwVG8xVDkzVW5QOUN0c296azJxbXJDTkZlU0xQNTBnMXpEOHl6dnpRVGJUZFJpVkxscGxaWkpJSXhyM0lJUTkyUlkyMkl1b0dtRXJqRFlDdDN4Y1BhUUtJOFA0MFZBR1lPNmdtTzZiUkhBOVlreHBGMWluTFMyaGItNGtqbDY5empQaU9jbHRlalpnbHg3b0RDSkxqOFFwZlhpZU51Sw?oc=5"
+      "fecha": "Thu, 29 Oct 2026",
+      "titular": "Proyecto de Ley No. ________de 2026 “Por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNMDFqbHlrbDhMZGxrQUthMTY3RlNFc3BhVzZWQ0w4XzJWcHcwZU9Nc01EZnNZbXoyUjA4VTlJRURRRG1xRUZvWnpkVmhlWmduZTJFY3BiQjVBSnNwVTBVc2p3dlBIUjBZRHo3MTBlMFRGeWNUM1hlTG1oVlQ2SlYzLU5VRVNzeVBHQnN2Wjl5MmVEUC11NFZQRUMxT1d3eGZDV2h0LTdta1h3MV9CbHRBNFNFR0ZSVXpRWjJGTzdOQWhjOFRBdElmczVMc3MtWUs1NklFeEpXUHFVUHVFOVV6NGc0QmQ?oc=5"
     },
     {
       "entidad": "Congreso de la República",
@@ -349,13 +356,6 @@
       "fecha": "Thu, 29 Oct 2026",
       "titular": "LEY RESCATE ECONÓMICO - Cámara de representantes",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB6QXBnalJJeWdBV3ZuSW1YV3dGRExPd1RKWjEyLTdBbzB5MHZTa3p5Vk9obGdtLXBiMzVFYkZlNU5sWXc4bkJZYnpmZG9JT2l3YmtoQkZZX1N0akh2?oc=5"
-    },
-    {
-      "entidad": "Congreso de la República",
-      "area": "Congreso y Reforma",
-      "fecha": "Wed, 16 Dec 2026",
-      "titular": "Gobierno convoca al Congreso a sesiones extraordinarias para Ley de Rescate y autonomía presupuestal del CNE - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcUF4MXdhdmVZN3VSQWFhUnk5b0UzeUprbFhFNFN1czJkZ2swUTROZmx1U1pNR3dKTDBwejZzNnNWWldITE80VmdXTTE3T3NxTjd5MHdHcWc0R1ppVnByZlp1QUhXcVpGSzdLOEc3bl9RR1liMmp5S0VDa0NMbkF4V1JhcDl0SWtVTUZnaXdNZi1QM1o0WmFEN0ZaWEhncHpQVkZDZE9nU1NDMzV4dFZyRE9NM0JRX2xHcEhsZGRxVTQ5NDJnemgzQmkydVF0NTJG?oc=5"
     },
     {
       "entidad": "DANE",
@@ -367,9 +367,9 @@
     {
       "entidad": "DANE",
       "area": "Inflación y Empleo",
-      "fecha": "Wed, 21 Sep 2016",
-      "titular": "Índice de precios al consumidor (IPC) Base 2018 - DANE",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbjlSdjBaMG5odlk3NndjRlJVYlRnTk9Qa1pnalJFUmFZMHE0Mnp5c1ktQThTMTJlUEk0MHZoNzE5TUFzMFAtdE5SZlNpQVQyWnNjQ2RheUNiWkV0aklBUlRiTVFsdDdZSVUyTEZxMnBXLS1ueDNDb2RXM0hmNG9uN2ZtV3U0YWE0OE5GUVVMa09lNTZ6cWd0YnhiS3pZUGFrRTlRd0xPdG5sV3dP?oc=5"
+      "fecha": "Wed, 06 Feb 2019",
+      "titular": "IPC información técnica - DANE",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWUlDOWlnV3pOangyNC1yZHZuNm0zLXBBMFlvSXVXbzVUWlVMNk9PU1BSc2lwYXRiNC13bWExSTRlLUJUa0d1ck5aSUJKS3pwd0RBbXUzMzNfb24zd2gxRzlfTnZKbVR5dVlqeU02VWt1dXNBSWJobzBwczlkaHU4QWRjNW9DTGZsYVJod3dXU2lvc3c1bzRuYXYta0MyUmlMVFNsS0Jya2V1cGUxVi00cldiVVdoV0pPVjVSRkotS1RMM1FnbXdhT0VfSFg?oc=5"
     },
     {
       "entidad": "DANE",
@@ -402,16 +402,23 @@
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
-      "fecha": "Sat, 29 Jul 2006",
-      "titular": "Trámites y servicios DIAN - Muisca Dian",
-      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE90X19yT0ROeEE1VTVFVEQ0Rm9Bd1B5d2lIblJCU0dNRTBENXdXSVJBaTlCUDV6bGlIbUw3RlFJX28?oc=5"
+      "fecha": "Sun, 15 Nov 2020",
+      "titular": "Páginas - RUT - DIAN",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcU9OMDlTTm8ycGVtRDluZFhzcmM1R1dVS0N1bXpoNFU3NUtDZFRPZ2g0V3lMeXJpQWszM3JwTk5zcWJXZG1KbVpJWFNFOUNSUHY5c2t3TkhhTXE2Q2hYZTZORER5NGI4b00xd2ExTFgxeW5IT1NXcUZwbG9EN0cyQTdDLW54dV9Vd0llUTZKT2YxNHZNV3c?oc=5"
     },
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
-      "fecha": "Wed, 11 Jan 2023",
-      "titular": "Inicio - DIAN",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNc05SdUViQVRfajU4S2cxWjlEdXNmMW85SkFubWhnMDdKN3NaeGtSUC1YTnlpdU9LemFYM3pfMHd5SWN0MlZERjVvSy1fbFFfd3FLdUNrMTBneDhncURoZmh5azRXX25hemhXaHNVOHl0N3VZSmhSRVY3OVNOOVhlSGVFQjFXS3ZFTldn?oc=5"
+      "fecha": "Sat, 29 Jul 2006",
+      "titular": "Trámites y servicios DIAN - DIAN Muisca",
+      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE90X19yT0ROeEE1VTVFVEQ0Rm9Bd1B5d2lIblJCU0dNRTBENXdXSVJBaTlCUDV6bGlIbUw3RlFJX28?oc=5"
+    },
+    {
+      "entidad": "DNP",
+      "area": "Planeación y Gasto",
+      "fecha": "Mon, 21 Dec 2026",
+      "titular": "Ley de Rescate Económico, clave para blindar el Plan Nacional de Desarrollo y transformar la planeación en resultados reales para Colombia: Julián Buitrago, Director del DNP - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYjlhSVFnNmxvSTI4ZzZxWWx4MVV0YkRjLWhjSUNiSWRUNXAxcmN2LUVzMkQyRUhsOU1ZaVIyakNJTGZkU05iajNJUGFIeEkzNk1WNUJPck5LX1U1VVhSVXZySi1kTzMwdWpyYTV1TWFQVEdlSXQ2Sld2WHVUTVVMOFZkSW1VUi1XYTJxRHRQaWYxdjdmanoxRWZzdUJYUUlzVjQ3MFpTMXVsU3Zzbzc1UzdLUl9DZmJnZG1hek5CZjdxUXBKN3FMS2ZDMkNkbGNocnlRcFVRRHI0bmhobm9mUGxkVkZ6Rk8zUnJTeFFoZU05VjVwWGtlWkVR?oc=5"
     },
     {
       "entidad": "DNP",
@@ -430,29 +437,22 @@
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Fri, 10 Feb 2023",
-      "titular": "Plataforma Integrada de Inversión Pública - PIIP - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMiPEFVX3lxTE43dHNnVXAyQlIxRXk3clZZQkdGMzRDbWJKZl94VGE5M3JnMGFXd0p0djd6STh2aV81YnJiUQ?oc=5"
-    },
-    {
-      "entidad": "DNP",
-      "area": "Planeación y Gasto",
-      "fecha": "Wed, 24 Feb 2016",
-      "titular": "Inicio - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBuaEZWNWdwODVtM19VSG53UWdfRmdxQ0c0dnhaRWVZUks2SS0yUkJhT0xOeUwyOFNwOHlrWFNHcExsZVptWXpYdlFYSmktbWVwZnBOTQ?oc=5"
+      "fecha": "Thu, 30 Nov 2017",
+      "titular": "TerriData - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTFBNWGw2ZndPZWhHUTgxV1ptck9DRlB2V1liaUlPeERoZy1MNGVrNTVMdE45dXVtSnk2TjhXb3NiRE9sWXM?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
       "fecha": "Wed, 27 Dec 2017",
-      "titular": "BID | Banco Interamericano de Desarrollo - IDB | Inter American Development Bank",
+      "titular": "BID | Banco Interamericano de Desarrollo - Inter-American Development Bank",
       "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4xUmFLZFA1SFh4ZXZfMFg1TXhOa1dpcjJydUk2QWpiVUpwajd1VU5GRzNWczF0UUpzS1dZ?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
       "fecha": "Wed, 01 Jul 2020",
-      "titular": "Descentralización y autonomía fiscal subnacional en América Latina: Panorama comparado de Brasil, Colombia, México y Perú - Inter-American Development Bank",
+      "titular": "Descentralización y autonomía fiscal subnacional en América Latina: Panorama comparado de Brasil, Colombia, México y Perú - IDB | Inter American Development Bank",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXRLeUpBcmF6TFpqZ0tNUFh5Zk9Ld1o2ck5DRmJOQW5QTzl5eU5GOV9KLUNJYW51V0R6T0stMFdocWdXMGF3alVHU0dtVE1vM0VBVUZzMUVMNTVKX1J1VlR0cXBrNXRFSElBejRXVWxYZkIwN1QxckVnTzZyVFBLM29sTFFITkgyZUlfaG1zc2xFaUctdjJHcElqZ095X0thYUtrMXJBQk40VzlUTU4taHVreG9xQTdGRUVHS1RFWnRWZGE3Yjk4?oc=5"
     },
     {
@@ -502,33 +502,33 @@
     "tpm": {
       "nombre": "Tasa de Política Monetaria (TPM)",
       "valor": 12.5,
-      "cambio": 0.25,
+      "cambio": 0.0,
       "unidad": "%",
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "fuente": "Banco de la República (API SDMX)"
     },
     "uvr": {
       "nombre": "Unidad de Valor Real (UVR)",
-      "valor": 422.3656,
+      "valor": 422.4159,
       "cambio": 0.0503,
       "unidad": "COP",
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "fuente": "Banco de la República (API SDMX)"
     },
     "dtf": {
       "nombre": "DTF (90 días E.A.)",
       "valor": 11.04,
-      "cambio": 0.25,
+      "cambio": 0.0,
       "unidad": "%",
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "fuente": "Banco de la República (API SDMX)"
     },
     "tib": {
       "nombre": "Tasa Interbancaria (TIB)",
-      "valor": 12.26,
-      "cambio": 0.0,
+      "valor": 12.25,
+      "cambio": -0.01,
       "unidad": "%",
-      "fecha": "2026-12-17",
+      "fecha": "2026-12-18",
       "fuente": "Banco de la República (API SDMX)"
     },
     "colcap": {
@@ -542,7 +542,7 @@
   },
   "datos_croma": {
     "conectado": true,
-    "ultima_verificacion": "2026-12-21T15:49:43-05:00",
+    "ultima_verificacion": "2026-12-22T13:46:17-05:00",
     "ipc_oficial": {
       "valor": 6.62,
       "periodo": "2026-11",
