@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-25T13:20:19-05:00",
+  "ultima_actualizacion": "2026-12-26T12:19:39-05:00",
   "estado_legislativo": {
     "etapa_actual": "APROBADA EN CONGRESO — Conciliación final (21 dic 2026 · Senado 55-36, Cámara 111-42 · Gaceta 2042 · 166 artículos)",
     "proximo_hito": "Sanción presidencial y entrada en vigencia (1 ene 2027; licores 1 may 2027; Airbnb 1 jul 2027)",
@@ -9,9 +9,9 @@
       "Empresas: renta 35% + sobretasa 40% (>=38.000 UVT), Art. 114-1 restringido a <=3 SMLMV y facultades extraordinarias 6 meses al Presidente para recortar gasto estatal."
     ],
     "ultimo_registro_congreso": {
-      "titular": "La Cámara de Representantes aprobó la conciliación de la ley de rescate fiscal - Cámara de representantes",
+      "titular": "Bogotá, D.C. 20 de diciembre de 2026 Honorable Senador HONORIO MIGUEL HENRÍQUEZ PINEDO Presidente Senado de la República H - Cámara de representantes",
       "fecha": "Mon, 21 Dec 2026",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnNqVmxZUXFlVmNPYV9HQ1JDclJJNDJRR2ZFZXFDNnVWNHNjTDhMOXdaVmhqUVRWRmxIc2NlZWxqb2drRkVpekR0MTFLTnlYSXFGSFpYd2ZNV0tYa3ZPbUF4UEFQeXk2VFlLWk83dW5zREYxbVJtRVB1UF9lX0dqbFZZNjk3cU1zeWVKNVMwNTlLS2tfYW1RbUpEWk9HRTZBS1JqVFFRUnM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcXpQbF80cEZjMDdxZkNya1RPYjU3dWZJQjZ6b2I2ZWY2LW1oV3cwTGh6TmRDQjYwVG8xVDkzVW5QOUN0c296azJxbXJDTkZlU0xQNTBnMXpEOHl6dnpRVGJUZFJpVkxscGxaWkpJSXhyM0lJUTkyUlkyMkl1b0dtRXJqRFlDdDN4Y1BhUUtJOFA0MFZBR1lPNmdtTzZiUkhBOVlreHBGMWluTFMyaGItNGtqbDY5empQaU9jbHRlalpnbHg3b0RDSkxqOFFwZlhpZU51Sw?oc=5",
       "fuente": "Congreso de la República (senado.gov.co / camara.gov.co)"
     }
   },
@@ -39,20 +39,12 @@
   },
   "pulso_prensa": [
     {
-      "fecha": "Tue, 22 Dec 2026",
-      "medio": "CAMBIO Colombia",
-      "titular": "ABC de la reforma tributaria 2026: nuevo tramo de renta del 9 por ciento, sobretasa a empresas y más impuestos a cigarrillos - CAMBIO Colombia",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTEMxVmhER09MbVR4ZDZHamVYQnVDcGlqM3JRQVJOOXZZWlVWTThhcWcwc0x0RzEyQnRCbGNYclF4Z1Ziamh2X0gybzVTaDlOd3VyVlNyaUZ1M0thWnVqbXlHM3dGWGU0VDNFdlE5akdLWVdTWkpGSWlsSDRHQk9zRlNaYlJab2E5OUFsd1NxdWx4XzRZZFVNMVVYWXMya1U4amYxekR0TDFIR2pmTEVEeS1LR3p0NDR3c0dMakxVVnZCZw?oc=5"
-    },
-    {
       "fecha": "Fri, 25 Dec 2026",
-      "medio": "La FM",
-      "titular": "Abelardo De La Espriella sancionó la Ley de Rescate Fiscal: estos son sus alcances - La FM",
+      "medio": "El Colombiano",
+      "titular": "De la Espriella sancionó la Ley de Rescate; empiezan a contar los seis meses de facultades extraordinarias | El Colombiano - El Colombiano",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTDdwMGhoUXF2WTFyeWt3UDgybzlJc1JEM3pNVDNSS1hYVzcwdElHb080ZjBuX0xyMWlvX2RSTUZhRGNHZGwtZmpJY3dtWmlua2w5YUpVWThIdHRzVWIyNTNDU2d2YldhUzJveGZ0V1piSElyRi1vVThFcHlHbnhkVm5qRFNsUWFKeWJDU2FoT0Jnell2czg3M0YwazVJWTMzZFczeEJCSERLMGY3VzI5dkZON0x6SnYzYXBaSkJ5TzNkVGZNUG1B0gHHAUFVX3lxTE53Z3pmaWltWkpyQWJnR0xPUEpsYjEycld0RDF3eW9mU0VlMW1SZDhldDM5ZV9ndzhnV1dNNG5XM0xJWElsTHVvckZIZmZXWnR6Q3A0cnMtRmtXNkZESUsyNTh3Z0w3RXVPSFlyTXh6VHdUMkJieFRCeVdXVGQ2VTQ2bkIzY2RKTElpOENOcm5yWG5TcE9Wb2hUNVk2aEdZbWw0NVhiUGN1LXJOc2JjRUM0VUhWajNXNTMtdk1OejdPYUVrdnRyc1E?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQkV5Ny1yQmtaUVhJTkUwWHJaNjFjOVcyWmY1amtnX2tZcVZFWDFnWU42d2I2aGNkeThBOVRxQmlxRmFfZHlYSEpkNDlEM0xvV2UxX1l4V0ZUc2pnbC1xZE4tT0stckxlT05iM3FfZnlrNTZ0dmFjTGI4a2hIZXpCYVRsdzZGY3VYTnQ0SlBhMVBza013THVQU2lPYlZ5QXpqYjdJRC1mSjUtVHBoNmdWd3NCb2FSZ9IBuwFBVV95cUxPMHZkR2RHelIwTk5xYVI3aEllV0ZMUTl4eXBqTGZPTXU4MXl4c0J1aHFCRlhoZ1RWS2d3UGNKMFpRRTZrTThFQVVzczBnYzdLNURPTjNfbFFnTkduYkltbElTcXFjOHN0VS1RZ0FxR1BBUHVrNkdod05yN1QwcU0wYlk3dEo0SFFiX05xS2R4N3BWTzVfYl9GbXVOSFJjVHVQRGd5SE1ZSHRVYlFlTkFSaUQyVkdNZmFHYnRj?oc=5"
     },
     {
       "fecha": "Fri, 25 Dec 2026",
@@ -63,6 +55,14 @@
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNbVZkUDlBLWtVcFJ0M0FZN0QzSy11X1RZZFhQWDMxT050TlVnMDFXT3JiRWxLNzRkUll1N09ycnpjaVdDWnJZZVA5TnRDTFowcGV6dzVlUkt0bEE5QTVoNDZLbEs3bjdVd2FYX092dW83eDJpM01ad0IxcDkxS29hT1ZiNEZEMy0zcWVCMGZXeG9kNy1VdXQ5bU9sckpBcGhMSWdQV1NTcG9FMkVocFpiOXpjdW81RHo1bnlqTjBSWlFYWjRKcGh6cjNic2RZbG9O0gHWAUFVX3lxTE15V1RweFpqb2hMQk1VSUltZjhhWTVMRzBrV2FmZFpMSkxyUThjVkJTVXg1YzJLTXp6cUVjX1NGUHpIX1RBeFBTcjVnOTlZVVduck9hQVlUUDBfQnZ3LVF5bjk1VXc1ajZDVFZhX1RBdGFkc09kd3JGNjlNVWhkMTZSVmF3cWt5MmhsdFJycUtBbzN4NG5PbUhNY0hzaUdMSDdlenlNd3l0WU16cFY1eUFXYmVmMWI3dlh5Q1F0SktId0NGbUZVcVJrT2lBTGNaZUdoWlBWelE?oc=5"
     },
     {
+      "fecha": "Fri, 25 Dec 2026",
+      "medio": "La FM",
+      "titular": "Abelardo De La Espriella sancionó la Ley de Rescate Fiscal: estos son sus alcances - La FM",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPTDdwMGhoUXF2WTFyeWt3UDgybzlJc1JEM3pNVDNSS1hYVzcwdElHb080ZjBuX0xyMWlvX2RSTUZhRGNHZGwtZmpJY3dtWmlua2w5YUpVWThIdHRzVWIyNTNDU2d2YldhUzJveGZ0V1piSElyRi1vVThFcHlHbnhkVm5qRFNsUWFKeWJDU2FoT0Jnell2czg3M0YwazVJWTMzZFczeEJCSERLMGY3VzI5dkZON0x6SnYzYXBaSkJ5TzNkVGZNUG1B0gHHAUFVX3lxTE53Z3pmaWltWkpyQWJnR0xPUEpsYjEycld0RDF3eW9mU0VlMW1SZDhldDM5ZV9ndzhnV1dNNG5XM0xJWElsTHVvckZIZmZXWnR6Q3A0cnMtRmtXNkZESUsyNTh3Z0w3RXVPSFlyTXh6VHdUMkJieFRCeVdXVGQ2VTQ2bkIzY2RKTElpOENOcm5yWG5TcE9Wb2hUNVk2aEdZbWw0NVhiUGN1LXJOc2JjRUM0VUhWajNXNTMtdk1OejdPYUVrdnRyc1E?oc=5"
+    },
+    {
       "fecha": "Mon, 21 Dec 2026",
       "medio": "El Tiempo",
       "titular": "Estos son los impuestos que trae la ley de rescate fiscal y tributaria aprobada por el Congreso: todo lo que debe saber - El Tiempo",
@@ -71,28 +71,20 @@
       "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQc1VNbzZVeXBDV1p3SXdfVmNSbGpIR1FadXIyX2NlQlRUNUZpenRaLWRPYk9jOFVJczlyQ2dHdExwcDN6amdCVHpEd0hMZ1Z5NmVmYV9xakVQVmtneXQzdHFmZjM1alp2Y0hMbjBvV1ZyTkVEcVYwTW01TWlIOEtfMjJDYnc4OERxZ3lfaHFxcEp4VVlWT2huSnBWenRHbjlUNnBZb01peFN1VDJkNUxBVUw2UWtpTG1pTGJ5NnNHVlAzY24zVHd1eWt6UE5LMjZfVGlxelRtY18wT1pEZkxmRnVuM0VudlVmWXJ5SmdUVkJDWUVjVjA0SzdwZVp0UdIBgwJBVV95cUxOWTVLamtsVElfMTAxdlVlckFxb2xJbzNVeEoyYXBLa1pqNURmdnlsS3N1TTBCY2xsYnVtRjVKNjRjcHFiM3ViRWZGbHdMQUhzM3hQUFhzOFpEeU5aRHBGaTltdGVDaW5RZlF0bTlLc0FLcEkzT2lUaHJ4VllaOHlCOVVVQXdTaTktRUtFOGg0SE5zeURFWktHQ3hOMWttUEZvNGlhRHNvOEhqR1E0OVR0YnpwbHBMeUJHVkYwZFNrQkRfbnpvbXM0TzAyZDQxOHZmUGNfdHdPNXNYZ2FuQzRzSElXYm9uVDhpaWpBamlGUE5xa3h1ZHF5TTVXSFg2M0I1eTVz?oc=5"
     },
     {
-      "fecha": "Tue, 22 Dec 2026",
-      "medio": "El Colombiano",
-      "titular": "Así queda, mes a mes, el calendario de los nuevos impuestos de la Ley de Rescate | El Colombiano - El Colombiano",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQY0VtMUtxWXk0anNMLU5HZy1BakZYbHhQV3M2cjRlTWJvLWpteTdkeEZ3Nk1GS0tvcW9ZTnNfY0ZlOXFPR1pjXzZJV05LQVV2TzJzN3AtOWUxRHZfZm82SlhmU2NhMGVtdDFpcWx1d1JSWk1YSVZpUnpIcWNfenpRdXFYVGdRRFRWZWhPaUY5bVFTWVREdjhJdnN5TTBlSFJvYmgzdnVtVzFSOTdOU0RWTDk0eljSAboBQVVfeXFMT1pOSUdpbWlYYzZLNXBad2dxVU5hcUNoSklDWnV1VXpXMjJJNXp6a2R2WXdiTVhXbEp4MDRQRXo0dks5Q0RTbU5yamRlUnV5UllNSVBmbTR6cXZpOGJQNlY1SGdwV2V5c2t2aU45TUNfdEl0azVOQ05YdHRBRzNSUG8zcHdNbERabzByMFRMVGJ4Nks5ckk4ZlN5RUM1ZExxRmRwRnpKSXJvSWRjWW1oLVNlY2xlcHZhUzlR?oc=5"
-    },
-    {
-      "fecha": "Mon, 21 Dec 2026",
-      "medio": "Infobae",
-      "titular": "Congreso aprobó la Ley de Rescate Económico: qué quedó aprobado, qué cambió y qué medidas se eliminaron - Infobae",
-      "categoria": "Congreso y Reforma",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZEw4aGtfbEFrc0tMMmlfMFhGQmxuc0o1aXJMcFJFZUlMdTVjdXloZ01YUkd1dFJhMldKVV84djY3MFE1U1ZFMENWRmZYbXcxRm1ZS2VGREJ1cGVPT3Jrd3JROHozcUlTbmgxVjZOUUFINy1RUTNBRWg1VWlYeTN0Ym9tVHdKUjlpdVg4Sm9YWDU1UzhJZl9GX3VpaVA0aXYxbFdqTGwyckFEb3dIdThhaEt4WEpramZfTEF1VFdqRUhWQUhjWVVpb0VoT2Fzajh3WTd2ZG15NnJJeV9GdXJB0gH6AUFVX3lxTE1OeWQ2M3BSMFV2YkJjLTA0Rkw4OVhVTHNzc1I1cFR3aEJjNzYwdXotbWZuX0U1X2dUZ3lrVnpBc0dHWThtYVozbmhsWGN3U0NmSXpmWTFjLWszSmNyaVpNeVBhN3pQNTMwSlBjSE9KSXpROUtnWFlTZUpOVlJ6OUVnelBCZmFOS21lamNVd3g2c0h6VVI1UXFiQXllX2tGNzdMSjZ2MWZyS0JWNVdDZkxYQWlNdm83M3gwTWFBRlRkOUhVXzBpMklJa2RmMkRJTTU1TDF2czJTVHZieFB4Y1NlU3lZVzNuNG5mV2F4V2gtamNIYnJtNHlDZlE?oc=5"
-    },
-    {
-      "fecha": "Wed, 23 Dec 2026",
+      "fecha": "Sat, 26 Dec 2026",
       "medio": "Gerencie.com",
       "titular": "Reforma tributaria 2026: resumen de la Ley de Rescate Económico - Gerencie.com",
       "categoria": "Congreso y Reforma",
       "impacto_bolsillo": "Alto",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5fZGxVeFlRU19ZTFdiQXVJLU1FNk5EM3pnZ2pOQ292S1lqRnZKdUhoVDJjazh4elR5VGZLY0RGaEtwZHNVVXFrd1hvbjg2SXNfRnhXZ1N5QUdTaVM3WHVFc0Ixcw?oc=5"
+    },
+    {
+      "fecha": "Fri, 25 Dec 2026",
+      "medio": "Vanguardia",
+      "titular": "Ley de Rescate Fiscal: presidente sancionó la reforma, estos son los cambios que empiezan en 2027 - Vanguardia",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNajZZbEZhZjdQZUVCSzVjSWpxcDBsdVQzblhOWGJuX3V6TG1ZaXg3V21TcVp5X1JScGRiZ1NFUVpmRFExRXprS3FwaVI2T21RWEZ1dW95OTdsMlo0MXN2Sm55UTJpcFBwY2FLMkFJYXlZZDlLX0lGcC1PaEIzOGlYWkpRa1NCSXQzbHRXdG9uekZOZ3cyTnpmXzBWR201WGUwOU5NTXBiclVzYUtLYUJCVnBHb3NpNnBKYmlmX0RZc3N5Y0NOT2YwcUF0eHN2X203SER4eXVKdDVEWDQ?oc=5"
     },
     {
       "fecha": "Fri, 25 Dec 2026",
@@ -103,12 +95,20 @@
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOR3BONWljSk4tRHRXSHQyTFFFdUpucnNLaWpSYUtYclhZSmNlcU84R2tDMEdFZ0RxUTB1Vlk4emt2bE5aZTN2QXZaVXN6Wkh0Q3hsTkhtSmt6SmlUNHlJQ1htYjVxXzlZdXZkQUdZVzRJU1ZFOGVCSjk0QkZ0VjZLTWl0OFVEQTktSzhlc0FfUHVJNWR2QU1tS2hVSlJJdkQxa1VzaDljWDnSAa4BQVVfeXFMT2ZEdVNmVGlrRElXZE5tc19QbmtYcHBUZ2pWajBxd3VIZzdpTDBLN29tOXIwQ0oybG5Rd0pFTzVFTUdzUGt1NkJQS2FpclJPTnpnQjIxR25FNTdyUHBFMURRellycV8wMEFPMmZKTEd2V29PRDltRldRQ1l6czA2dEptM0pfNGdOSzh0VVVPQnpENDRsNDZHeF92ZDdFUVRIc3A4RDJNV01naFZfX0hn?oc=5"
     },
     {
-      "fecha": "Wed, 23 Dec 2026",
+      "fecha": "Mon, 21 Dec 2026",
       "medio": "Infobae",
-      "titular": "Así habría cerrado la inflación en Colombia en 2026, cifra que será clave para el aumento del valor de los arriendos y las pensiones - Infobae",
+      "titular": "Congreso aprobó la Ley de Rescate Económico: qué quedó aprobado, qué cambió y qué medidas se eliminaron - Infobae",
+      "categoria": "Congreso y Reforma",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOZEw4aGtfbEFrc0tMMmlfMFhGQmxuc0o1aXJMcFJFZUlMdTVjdXloZ01YUkd1dFJhMldKVV84djY3MFE1U1ZFMENWRmZYbXcxRm1ZS2VGREJ1cGVPT3Jrd3JROHozcUlTbmgxVjZOUUFINy1RUTNBRWg1VWlYeTN0Ym9tVHdKUjlpdVg4Sm9YWDU1UzhJZl9GX3VpaVA0aXYxbFdqTGwyckFEb3dIdThhaEt4WEpramZfTEF1VFdqRUhWQUhjWVVpb0VoT2Fzajh3WTd2ZG15NnJJeV9GdXJB0gH6AUFVX3lxTE1OeWQ2M3BSMFV2YkJjLTA0Rkw4OVhVTHNzc1I1cFR3aEJjNzYwdXotbWZuX0U1X2dUZ3lrVnpBc0dHWThtYVozbmhsWGN3U0NmSXpmWTFjLWszSmNyaVpNeVBhN3pQNTMwSlBjSE9KSXpROUtnWFlTZUpOVlJ6OUVnelBCZmFOS21lamNVd3g2c0h6VVI1UXFiQXllX2tGNzdMSjZ2MWZyS0JWNVdDZkxYQWlNdm83M3gwTWFBRlRkOUhVXzBpMklJa2RmMkRJTTU1TDF2czJTVHZieFB4Y1NlU3lZVzNuNG5mV2F4V2gtamNIYnJtNHlDZlE?oc=5"
+    },
+    {
+      "fecha": "Sat, 26 Dec 2026",
+      "medio": "La FM",
+      "titular": "Colombia enfrentaría una reducción más lenta de la inflación en 2027 por nuevos riesgos económicos - La FM",
       "categoria": "Bolsillo y Clase Media",
       "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcWN2NkFpNzY1MFcwVUdWN0RSOWdySkp0R2NZdURjeHl4RmRibVMzcXhvSXM2ekNqQUwycnpwSkpGMC03eldwRkdMcnJOQW9hdW1vOHRnTWp5SVU1OVdIWWNPUUpQdDJya0p4Z2ZmSTV6ckpadWxaUXhJRmZPTkNYZjY1Rk5zNUp2U05wUUJuNlVvVGFZVGhmZEpzYU1fNVJaZDJYVGpvNnZQUklNWnJaQi1WRmowN3Z5bEpvbm9FQ1NPa0s0RldRSWlDM2QydkZXbExpYmZqendjRkpJamFOOFdLM1FoanlIeW9adno0RmplZHJmVDFDV2dBU05kMkx4MGJqNXhqc9IBogJBVV95cUxPOFJ6X1FhTkp4dzBLZExBZ0szQU81RXg1ZkFhZzA0NkhKb2FOdVVKRm1saFRpOWlKYmx1dHNkM3JJM1pHaXFESXRZRk1YenpCaEtaTUVzelY0Z25IOFdYWTFndmFhVFU1VTVOQUV3TmR1ZF9TcVRKQXAxTldPa1RVSGFPbEhfY1ZVTENEMjIxaW9BN0lKUEhpWXV1dzR4N2pIa1kxa3FMcktuTjFmRi1XWUt2RWlDVDMwYTh4eVFRVjIzRXhGSzRjUV9aX3V2cTVQaTc4WXZEQTBnaU9CVk1ybmZrY0hYY2Rpb3ROcENxUjVSdm1QNmx2UnVHcEhEM0pULUVwdmVLc09veFdQd3FxNTdFZGdKcWRpaXc4eVMzTGd1dw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRkIydTlkcTN1T29fODNCSzQyNlVMYkNVaklqNVFuZkZGYzJEMGJ4LV9qTGdSc05nMXpwYWdwN25QYUFucUVDcE13SnI4WXRPQUROSWp5a3Y4LTI5dEJZSjFVUVI1bzlyd1FwUi1kVDlrR1RIaTBTd1cwRFJJbnctSXByTmVOdnRGQmtSOThEY0F0VG1LY2kxYdIBmAFBVV95cUxOV3dQZDNkQ2QyM3NSNzhRVHVSRUpMSEFzejE0SktKdTl0aXBmbVJ2a3Q2R0ZlaTVHZVoyVzdvbk1lOWxmN2psUG00WnRNazY1M2NnaWtFajJGd3pObGhKUklJUDJJQVYxMEI5TXhyMEw1Yk84M1JTYktWQzFmSlZYbjRsY0tnM3J5X0prVE5Ccms2ZEdHS2xhag?oc=5"
     },
     {
       "fecha": "Wed, 09 Dec 2026",
@@ -120,19 +120,19 @@
     },
     {
       "fecha": "Wed, 23 Dec 2026",
+      "medio": "Infobae",
+      "titular": "Así habría cerrado la inflación en Colombia en 2026, cifra que será clave para el aumento del valor de los arriendos y las pensiones - Infobae",
+      "categoria": "Bolsillo y Clase Media",
+      "impacto_bolsillo": "Alto",
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOcWN2NkFpNzY1MFcwVUdWN0RSOWdySkp0R2NZdURjeHl4RmRibVMzcXhvSXM2ekNqQUwycnpwSkpGMC03eldwRkdMcnJOQW9hdW1vOHRnTWp5SVU1OVdIWWNPUUpQdDJya0p4Z2ZmSTV6ckpadWxaUXhJRmZPTkNYZjY1Rk5zNUp2U05wUUJuNlVvVGFZVGhmZEpzYU1fNVJaZDJYVGpvNnZQUklNWnJaQi1WRmowN3Z5bEpvbm9FQ1NPa0s0RldRSWlDM2QydkZXbExpYmZqendjRkpJamFOOFdLM1FoanlIeW9adno0RmplZHJmVDFDV2dBU05kMkx4MGJqNXhqc9IBogJBVV95cUxPOFJ6X1FhTkp4dzBLZExBZ0szQU81RXg1ZkFhZzA0NkhKb2FOdVVKRm1saFRpOWlKYmx1dHNkM3JJM1pHaXFESXRZRk1YenpCaEtaTUVzelY0Z25IOFdYWTFndmFhVFU1VTVOQUV3TmR1ZF9TcVRKQXAxTldPa1RVSGFPbEhfY1ZVTENEMjIxaW9BN0lKUEhpWXV1dzR4N2pIa1kxa3FMcktuTjFmRi1XWUt2RWlDVDMwYTh4eVFRVjIzRXhGSzRjUV9aX3V2cTVQaTc4WXZEQTBnaU9CVk1ybmZrY0hYY2Rpb3ROcENxUjVSdm1QNmx2UnVHcEhEM0pULUVwdmVLc09veFdQd3FxNTdFZGdKcWRpaXc4eVMzTGd1dw?oc=5"
+    },
+    {
+      "fecha": "Wed, 23 Dec 2026",
       "medio": "Valora Analitik",
       "titular": "Codirector Villamizar: “Me preocupa que nos acostumbremos a incumplir la meta de inflación\" - Valora Analitik",
       "categoria": "Bolsillo y Clase Media",
       "impacto_bolsillo": "Alto",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMnNsYm1hX3VaUWp1ZGx4NDFmdWlzMGZmcnpKYWoyZXVtaVNIR3EzUGlzbUwxd0hrWlZZWVJfUFB6WWJWcEdZOFpaSW5aY1E0SndKUHBOeWxqX21XZEgtSlp1Zm9DNmJaUlpwbGNhM3BIc21yLVc4S0VkT05tNGpGNndzVldRa1NUd2s0dmd0S2cxWXZHeUZ2NFFIUzBKZG5aTE5yRGRuSUo0UFBCMjJfR2hrOUhwbXVCZmhWMtIBwgFBVV95cUxPYjJlMkplWTZqcUlFYWRva2VXbjZHaldkZXd4RGN3a2Ewdk4zM3M0TGZmMlVXemJCMWNLOWNKV3FBenZpa3ZUZXRwTk1wdGVvc0VldTVkV1ZDTS1WRnFSbklWNXREbHVLc3RKUUFIaTk3ZmFyZ1N5TlBERi1LRHpPX3g4WWxodmdQVm5VcVhIckxKWk9FZ0FtWTV5clVieGppN2ZsWG9ZRVF3TUVILUhiRjZBTGVPVmhjaWlCZHA1M0todw?oc=5"
-    },
-    {
-      "fecha": "Tue, 22 Dec 2026",
-      "medio": "RED+ Noticias",
-      "titular": "Suben más pagos obligatorios para colombianos desde 2027: DANE, del Gobierno de La Espriella, comienza cuenta regresiva - RED+ Noticias",
-      "categoria": "Bolsillo y Clase Media",
-      "impacto_bolsillo": "Alto",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQc0wycnFwSER5dXlQTFRWTGR3M2NBOTVpVVFrRVFBV2NpNW1Hb1Bkb0loaW53TzZjdVR3aUxnY21tMWFQczhvbzFmRGkySF9rMWprQjBzS2hLY0Nwd29MWjNlRkRnaGJOeklRNmV5S0FBc2tQU2lUUTI1TGpZMUllLUhWUzVybmFwU0RlQTJyckZsWkptRnM4eF9YQ1BpemlXZ25WQ1dRc2hBdXBhME43bzN0V0V1aGlNYmZDMVAxSlRLLTJ1WlhJQTB2TEtrQ2FaZEI3dUtVaWlIUkxDWE5tMGF2UVRrMnBLSlREUmJuX3NJVHhfNFVxVnFR?oc=5"
     }
   ],
   "fuentes_verificadas": {
@@ -333,8 +333,8 @@
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
       "fecha": "Mon, 21 Dec 2026",
-      "titular": "La Cámara de Representantes aprobó la conciliación de la ley de rescate fiscal - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnNqVmxZUXFlVmNPYV9HQ1JDclJJNDJRR2ZFZXFDNnVWNHNjTDhMOXdaVmhqUVRWRmxIc2NlZWxqb2drRkVpekR0MTFLTnlYSXFGSFpYd2ZNV0tYa3ZPbUF4UEFQeXk2VFlLWk83dW5zREYxbVJtRVB1UF9lX0dqbFZZNjk3cU1zeWVKNVMwNTlLS2tfYW1RbUpEWk9HRTZBS1JqVFFRUnM?oc=5"
+      "titular": "Bogotá, D.C. 20 de diciembre de 2026 Honorable Senador HONORIO MIGUEL HENRÍQUEZ PINEDO Presidente Senado de la República H - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcXpQbF80cEZjMDdxZkNya1RPYjU3dWZJQjZ6b2I2ZWY2LW1oV3cwTGh6TmRDQjYwVG8xVDkzVW5QOUN0c296azJxbXJDTkZlU0xQNTBnMXpEOHl6dnpRVGJUZFJpVkxscGxaWkpJSXhyM0lJUTkyUlkyMkl1b0dtRXJqRFlDdDN4Y1BhUUtJOFA0MFZBR1lPNmdtTzZiUkhBOVlreHBGMWluTFMyaGItNGtqbDY5empQaU9jbHRlalpnbHg3b0RDSkxqOFFwZlhpZU51Sw?oc=5"
     },
     {
       "entidad": "Congreso de la República",
@@ -353,9 +353,9 @@
     {
       "entidad": "Congreso de la República",
       "area": "Congreso y Reforma",
-      "fecha": "Wed, 16 Dec 2026",
-      "titular": "Plenaria de la Cámara avanza en la aprobación del articulado de la ley de rescate fiscal - Cámara de representantes",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUWtFSjBjVS1QQWJpSzhCQk5MclZpZUtLSnlodjE1eUk3Z3lvRGxQUkw0M1FLWEVxRURhS1NXa01MMXlEeGp4cUhiTEFTSm0wbXo3ZUJZQjk0ZHliaUltVE4xWUVuMEo0TjFpUk1STFNFS3hjWWpEay1oTXp3ME40R0RDdnRmZnJSUEU2QW1xUUZ3dzRieGFEc1hmeFhnYVhrLTFzdy1HdHF5bXJXTExKdjV0SjVZZw?oc=5"
+      "fecha": "Mon, 21 Dec 2026",
+      "titular": "La Cámara de Representantes aprobó la conciliación de la ley de rescate fiscal - Cámara de representantes",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbnNqVmxZUXFlVmNPYV9HQ1JDclJJNDJRR2ZFZXFDNnVWNHNjTDhMOXdaVmhqUVRWRmxIc2NlZWxqb2drRkVpekR0MTFLTnlYSXFGSFpYd2ZNV0tYa3ZPbUF4UEFQeXk2VFlLWk83dW5zREYxbVJtRVB1UF9lX0dqbFZZNjk3cU1zeWVKNVMwNTlLS2tfYW1RbUpEWk9HRTZBS1JqVFFRUnM?oc=5"
     },
     {
       "entidad": "DANE",
@@ -402,30 +402,16 @@
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
-      "fecha": "Sat, 29 Jul 2006",
-      "titular": "Trámites y servicios DIAN - Muisca Dian",
-      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE90X19yT0ROeEE1VTVFVEQ0Rm9Bd1B5d2lIblJCU0dNRTBENXdXSVJBaTlCUDV6bGlIbUw3RlFJX28?oc=5"
+      "fecha": "Fri, 25 Dec 2026",
+      "titular": "ESTOS SON LOS VENCIMIENTOS DE IMPUESTOS NACIONALES EN ENERO DE 2027 - DIAN",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBtTFJSLWZpMFdUdWlueERIU013RkR3b0wyQldSNHI3NVA0ZTFlNXVaMTQyV1Zza1YtT1VxcG1WR2V2cVRaUnplR0lYelQyQWdidmIyTEdtTjNrS1FuVFRJZ0h6QzZERC15ZE1xME5BY2NTbHo0N2FoY3BzQUk?oc=5"
     },
     {
       "entidad": "DIAN",
       "area": "Tributario y Recaudo",
       "fecha": "Mon, 21 Dec 2026",
-      "titular": "ESTOS SON LOS VENCIMIENTOS DE IMPUESTOS NACIONALES EN ENERO DE 2027 - DIAN",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBtTFJSLWZpMFdUdWlueERIU013RkR3b0wyQldSNHI3NVA0ZTFlNXVaMTQyV1Zza1YtT1VxcG1WR2V2cVRaUnplR0lYelQyQWdidmIyTEdtTjNrS1FuVFRJZ0h6QzZERC15ZE1xME5BY2NTbHo0N2FoY3BzQUk?oc=5"
-    },
-    {
-      "entidad": "DNP",
-      "area": "Planeación y Gasto",
-      "fecha": "Wed, 23 Dec 2026",
-      "titular": "Primer OCAD Paz del Gobierno del Presidente Abelardo De La Espriella aprueba 103 proyectos por un monto de $702.598 millones - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxNcXFxbjF0YTN6SFNOUUxqX3ZnZ2VPcmRnTFpDS2g1QmZWS2dFRW9wdTJ3WDdyQUUxMktreGVINWdUQWRzb1ZoVUVORXpKNng2djVnQ3ZMNTNkQ3k1NE9nWG9iSjMzLXZmU3E5NVlSN2t4SURjUDhfWlR5UkRrUVd6V0hLVU5OT29uTFFqTmpWcG9UZnFKZEtOMkdYVzBUZzJoeFZtTUhpUEtmYVduUGtMNk5LcjhzV0ZJSGlGZUFjQVpvTWRoTXU1X0tJOW1WQkU2R29JYzBodFF6VE5tajl2djlYWTF6SGNmdC1FODZraFBjVGxKcFBuWDRud0YtZVl4UWJ6aFln?oc=5"
-    },
-    {
-      "entidad": "DNP",
-      "area": "Planeación y Gasto",
-      "fecha": "Mon, 21 Dec 2026",
-      "titular": "Ley de Rescate Económico, clave para blindar el Plan Nacional de Desarrollo y transformar la planeación en resultados reales para Colombia: Julián Buitrago, Director del DNP - Departamento Nacional de Planeación",
-      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYjlhSVFnNmxvSTI4ZzZxWWx4MVV0YkRjLWhjSUNiSWRUNXAxcmN2LUVzMkQyRUhsOU1ZaVIyakNJTGZkU05iajNJUGFIeEkzNk1WNUJPck5LX1U1VVhSVXZySi1kTzMwdWpyYTV1TWFQVEdlSXQ2Sld2WHVUTVVMOFZkSW1VUi1XYTJxRHRQaWYxdjdmanoxRWZzdUJYUUlzVjQ3MFpTMXVsU3Zzbzc1UzdLUl9DZmJnZG1hek5CZjdxUXBKN3FMS2ZDMkNkbGNocnlRcFVRRHI0bmhobm9mUGxkVkZ6Rk8zUnJTeFFoZU05VjVwWGtlWkVR?oc=5"
+      "titular": "Comunicado de Prensa No. 151 - DIAN",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSDVKQ0k5R1R3dXhUeGhDQzRBVzhKZWVFd0VEMk5LRXFWa19WNFYzcjlUUm5sbXBfaGRGYkU0S2dFMU9ubnRRLU9pLTJJZXl4bzhKZ2M0OWc5enVrWXZmUGpHMzVIOHUyLVFhT0ZyWE9lR19BRkxNcHFVSi0yTHRua2VB?oc=5"
     },
     {
       "entidad": "DNP",
@@ -437,22 +423,29 @@
     {
       "entidad": "DNP",
       "area": "Planeación y Gasto",
-      "fecha": "Wed, 24 Dec 2025",
+      "fecha": "Mon, 21 Dec 2026",
+      "titular": "Ley de Rescate Económico, clave para blindar el Plan Nacional de Desarrollo y transformar la planeación en resultados reales para Colombia: Julián Buitrago, Director del DNP - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYjlhSVFnNmxvSTI4ZzZxWWx4MVV0YkRjLWhjSUNiSWRUNXAxcmN2LUVzMkQyRUhsOU1ZaVIyakNJTGZkU05iajNJUGFIeEkzNk1WNUJPck5LX1U1VVhSVXZySi1kTzMwdWpyYTV1TWFQVEdlSXQ2Sld2WHVUTVVMOFZkSW1VUi1XYTJxRHRQaWYxdjdmanoxRWZzdUJYUUlzVjQ3MFpTMXVsU3Zzbzc1UzdLUl9DZmJnZG1hek5CZjdxUXBKN3FMS2ZDMkNkbGNocnlRcFVRRHI0bmhobm9mUGxkVkZ6Rk8zUnJTeFFoZU05VjVwWGtlWkVR?oc=5"
+    },
+    {
+      "entidad": "DNP",
+      "area": "Planeación y Gasto",
+      "fecha": "Thu, 25 Dec 2025",
       "titular": "SICODIS - Departamento Nacional de Planeación",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB2dVJrSUZ4WW5acXYzZGJHZkVIdUZaQUlySzBpNDcyQjVIa0QzQk54cS1ndUo2SnhmdXRpNVA5RDdkaE1KbW55N3FBWnl0SFNNWnhaOWVNNGNwckdKWDJuSw?oc=5"
     },
     {
-      "entidad": "BID",
-      "area": "Multilateral (BID)",
-      "fecha": "Thu, 13 Dec 2018",
-      "titular": "Publications - Inter-American Development Bank",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE1vWmdTREVyWnhCazU5QU9WejhsMEtDbGZQY2l1bnZnS2wzWjB0UUtMWnIzVnNvVlhQMnJpQ2sxV2U5c0FOLXVR?oc=5"
+      "entidad": "DNP",
+      "area": "Planeación y Gasto",
+      "fecha": "Thu, 09 Feb 2023",
+      "titular": "Ayudas de la MGA | DNP - Departamento Nacional de Planeación",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1IUkpYcHlub3lSbGxSSlpMVVVZQ0VsaTlmcGppOEI4cmlKeFYwNGxCbUV3aUxTSkh6d21SejNxS1lIQQ?oc=5"
     },
     {
       "entidad": "BID",
       "area": "Multilateral (BID)",
       "fecha": "Wed, 01 Jul 2020",
-      "titular": "Descentralización y autonomía fiscal subnacional en América Latina: Panorama comparado de Brasil, Colombia, México y Perú - IDB | Inter American Development Bank",
+      "titular": "Descentralización y autonomía fiscal subnacional en América Latina: Panorama comparado de Brasil, Colombia, México y Perú - Inter-American Development Bank",
       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXRLeUpBcmF6TFpqZ0tNUFh5Zk9Ld1o2ck5DRmJOQW5QTzl5eU5GOV9KLUNJYW51V0R6T0stMFdocWdXMGF3alVHU0dtVE1vM0VBVUZzMUVMNTVKX1J1VlR0cXBrNXRFSElBejRXVWxYZkIwN1QxckVnTzZyVFBLM29sTFFITkgyZUlfaG1zc2xFaUctdjJHcElqZ095X0thYUtrMXJBQk40VzlUTU4taHVreG9xQTdGRUVHS1RFWnRWZGE3Yjk4?oc=5"
     },
     {
@@ -466,15 +459,22 @@
       "entidad": "BID",
       "area": "Multilateral (BID)",
       "fecha": "Fri, 12 Feb 2021",
-      "titular": "A Fiscal Rule to Achieve Debt Sustainability in Colombia - IDB | Inter American Development Bank",
+      "titular": "A Fiscal Rule to Achieve Debt Sustainability in Colombia - Inter-American Development Bank",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRDZDSk14MEVpbTVJN01mU1gtX3NoejBsblMwRk11S1I2Z1RYNjA4b0kwcWhDVl9vUjdwYWVsZ0R4c1dDV1lLaXlqNEN6WXVHOGU1TVEtQ2NYMjY3LVJDVkhldV95SDROcHd0Y19qakZKTjFLRDJzZndySTBBdHRTUzJBcHVwX01a?oc=5"
+    },
+    {
+      "entidad": "BID",
+      "area": "Multilateral (BID)",
+      "fecha": "Thu, 15 Dec 2022",
+      "titular": "Estudio de BID y BID Invest destaca oportunidades para la economía circular en Colombia - IDB | Inter American Development Bank",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQjNzTTY1X2c2ZnFtRHE0Zi05LUZBbWt3aGZPTXFHa0lWSFdyZGkwbDlSbjIzSTFsOS00WTM4ck85TDh2WDNHMmIxTWNkSzNlZ0dEeXBETzJZaVJxMG5oOW5oVTBLUVhRMDhMOHVFRnhJcE5vaVJEeElvNng2TmcxX3NvZ2lmU3Y1WUpDdUk2N2RyNXBwaXlpU1REd0Q4dVY4dEdBUnpjVU5QdUZvZVUzaDNydjM5dTJMTENCSQ?oc=5"
     },
     {
       "entidad": "Banco Mundial",
       "area": "Multilateral (BM)",
-      "fecha": "Tue, 22 Dec 2026",
+      "fecha": "Sat, 26 Dec 2026",
       "titular": "World Bank Open Data - Banco Mundial",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9QbVlPd1IwelBsMkNTbXNieS12bVQ1ODA1dVpNNDFlMmtOaWthbGJwZHJjRE5lMmdYblB3R3c3UGljUEFCcTR1dHFTNFRYRlpfSWk0Y0Y1Y1l3ek5kaFdlaGxVMkhGZ2NMbjVtQVFPNmFxTE5RVEow?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE52OXNZbzZmTkwyMzhIZ2JqSTVjbEMyZ0xUUWxkcDA0bzd1Zl9vSHFpTldjT2F1Qnl6c3RIazFQLThveEhpOFZRb3dYelpLTF9XSFNnMERnY3RWYkZOTDdKV0NTR0R0MmZDc2pJcnI4XzI3bkJjV2hv?oc=5"
     },
     {
       "entidad": "Banco Mundial",
@@ -509,10 +509,10 @@
     },
     "uvr": {
       "nombre": "Unidad de Valor Real (UVR)",
-      "valor": 422.5669,
-      "cambio": 0.0503,
+      "valor": 422.6173,
+      "cambio": 0.0504,
       "unidad": "COP",
-      "fecha": "2026-12-25",
+      "fecha": "2026-12-26",
       "fuente": "Banco de la República (API SDMX)"
     },
     "dtf": {
@@ -520,7 +520,7 @@
       "valor": 11.04,
       "cambio": 0.0,
       "unidad": "%",
-      "fecha": "2026-12-25",
+      "fecha": "2026-12-26",
       "fuente": "Banco de la República (API SDMX)"
     },
     "tib": {
@@ -542,7 +542,7 @@
   },
   "datos_croma": {
     "conectado": true,
-    "ultima_verificacion": "2026-12-25T13:20:56-05:00",
+    "ultima_verificacion": "2026-12-26T12:20:19-05:00",
     "ipc_oficial": {
       "valor": 6.62,
       "periodo": "2026-11",
@@ -574,6 +574,24 @@
     },
     "gaceta_congreso": [
       {
+        "gaceta": "2053",
+        "camara": "Senado",
+        "fecha": "2026-12-21",
+        "tipo": "proyecto",
+        "titulo": "Observaciones al Proyecto de ley 477 de 2026 Cámara, 328 de 2026 Senado",
+        "resumen": "por la cual se expide la Ley de rescate económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad y se dictan ot",
+        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=21-12-2026&num=2053&consec=88557"
+      },
+      {
+        "gaceta": "2053",
+        "camara": "Senado",
+        "fecha": "2026-12-21",
+        "tipo": "ponencia",
+        "titulo": "Ponencia y Texto para ser considerado en primer Debate del Proyecto de ley 477 de 2026 Cámara, 328 de 2026 Senado",
+        "resumen": "por la cual se expide la ley de rescate económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
+        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=21-12-2026&num=2053&consec=88558"
+      },
+      {
         "gaceta": "2042",
         "camara": "Senado",
         "fecha": "2026-12-20",
@@ -583,49 +601,31 @@
         "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=20-12-2026&num=2042&consec=88549"
       },
       {
-        "gaceta": "2023",
+        "gaceta": "2038",
         "camara": "Senado",
-        "fecha": "2026-12-16",
-        "tipo": "ponencia",
-        "titulo": "Comentarios y Modificaciones a la Ponencia para Primer Debate al Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
+        "fecha": "2026-12-18",
+        "tipo": "proyecto",
+        "titulo": "Proposición Artículo Nuevo al Proyecto de Ley 328 de 2026 Senado, 477 de 2026 Cámara",
         "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2023&consec=88528"
+        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=18-12-2026&num=2038&consec=88567"
       },
       {
-        "gaceta": "2023",
+        "gaceta": "2038",
         "camara": "Senado",
-        "fecha": "2026-12-16",
-        "tipo": "concepto",
-        "titulo": "Concepto Jurídico del Ministerio de Defensa Nacional al Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
+        "fecha": "2026-12-18",
+        "tipo": "proyecto",
+        "titulo": "Proposición Artículo Nuevo al Proyecto de Ley 328 de 2026 Senado, 477 de 2026 Cámara",
         "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2023&consec=88529"
+        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=18-12-2026&num=2038&consec=88568"
       },
       {
-        "gaceta": "2023",
+        "gaceta": "2037",
         "camara": "Senado",
-        "fecha": "2026-12-16",
-        "tipo": "ponencia",
-        "titulo": "Observaciones al Informe de Ponencia Para Segundo Debate del Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
-        "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2023&consec=88530"
-      },
-      {
-        "gaceta": "2024",
-        "camara": "Senado",
-        "fecha": "2026-12-16",
-        "tipo": "concepto",
-        "titulo": "Concepto Jurídico del Ministerio del Trabajo al Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
-        "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2024&consec=88535"
-      },
-      {
-        "gaceta": "2024",
-        "camara": "Senado",
-        "fecha": "2026-12-16",
-        "tipo": "ponencia",
-        "titulo": "Observaciones al Informe de Ponencia Para Segundo Debate del Proyecto de Ley 477 de 2026 Cámara",
-        "resumen": "OBSERVACIONES ciudadanas",
-        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2024&consec=88536"
+        "fecha": "2026-12-18",
+        "tipo": "acta",
+        "titulo": "Acta 14 del 24 de Noviembre de 2026 Senado",
+        "resumen": "Comisión Quinta Constitucional Permanente ACTA NÚMERO 14 DE 2026 Legislatura 20262027 Primer Período Período Constitucional 20262030 En la ciudad de Bogotá D C, sede constitucional del Congreso de la República, el martes",
+        "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=18-12-2026&num=2037&consec=88574"
       }
     ],
     "fuente": "Croma MCP (api.croma.run/mcp)"
@@ -655,6 +655,24 @@
   },
   "gaceta_congreso": [
     {
+      "gaceta": "2053",
+      "camara": "Senado",
+      "fecha": "2026-12-21",
+      "tipo": "proyecto",
+      "titulo": "Observaciones al Proyecto de ley 477 de 2026 Cámara, 328 de 2026 Senado",
+      "resumen": "por la cual se expide la Ley de rescate económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad y se dictan ot",
+      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=21-12-2026&num=2053&consec=88557"
+    },
+    {
+      "gaceta": "2053",
+      "camara": "Senado",
+      "fecha": "2026-12-21",
+      "tipo": "ponencia",
+      "titulo": "Ponencia y Texto para ser considerado en primer Debate del Proyecto de ley 477 de 2026 Cámara, 328 de 2026 Senado",
+      "resumen": "por la cual se expide la ley de rescate económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
+      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=21-12-2026&num=2053&consec=88558"
+    },
+    {
       "gaceta": "2042",
       "camara": "Senado",
       "fecha": "2026-12-20",
@@ -664,49 +682,31 @@
       "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=20-12-2026&num=2042&consec=88549"
     },
     {
-      "gaceta": "2023",
+      "gaceta": "2038",
       "camara": "Senado",
-      "fecha": "2026-12-16",
-      "tipo": "ponencia",
-      "titulo": "Comentarios y Modificaciones a la Ponencia para Primer Debate al Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
+      "fecha": "2026-12-18",
+      "tipo": "proyecto",
+      "titulo": "Proposición Artículo Nuevo al Proyecto de Ley 328 de 2026 Senado, 477 de 2026 Cámara",
       "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2023&consec=88528"
+      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=18-12-2026&num=2038&consec=88567"
     },
     {
-      "gaceta": "2023",
+      "gaceta": "2038",
       "camara": "Senado",
-      "fecha": "2026-12-16",
-      "tipo": "concepto",
-      "titulo": "Concepto Jurídico del Ministerio de Defensa Nacional al Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
+      "fecha": "2026-12-18",
+      "tipo": "proyecto",
+      "titulo": "Proposición Artículo Nuevo al Proyecto de Ley 328 de 2026 Senado, 477 de 2026 Cámara",
       "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2023&consec=88529"
+      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=18-12-2026&num=2038&consec=88568"
     },
     {
-      "gaceta": "2023",
+      "gaceta": "2037",
       "camara": "Senado",
-      "fecha": "2026-12-16",
-      "tipo": "ponencia",
-      "titulo": "Observaciones al Informe de Ponencia Para Segundo Debate del Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
-      "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2023&consec=88530"
-    },
-    {
-      "gaceta": "2024",
-      "camara": "Senado",
-      "fecha": "2026-12-16",
-      "tipo": "concepto",
-      "titulo": "Concepto Jurídico del Ministerio del Trabajo al Proyecto de Ley 477 de 2026 Cámara, 328 de 2026 Senado",
-      "resumen": "por la cual se expide la Ley de Rescate Económico, con el propósito de estabilizar las finanzas públicas, reducir el gasto y generar crecimiento económico en un marco de equidad, eficiencia y progresividad, y se dictan o",
-      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2024&consec=88535"
-    },
-    {
-      "gaceta": "2024",
-      "camara": "Senado",
-      "fecha": "2026-12-16",
-      "tipo": "ponencia",
-      "titulo": "Observaciones al Informe de Ponencia Para Segundo Debate del Proyecto de Ley 477 de 2026 Cámara",
-      "resumen": "OBSERVACIONES ciudadanas",
-      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=16-12-2026&num=2024&consec=88536"
+      "fecha": "2026-12-18",
+      "tipo": "acta",
+      "titulo": "Acta 14 del 24 de Noviembre de 2026 Senado",
+      "resumen": "Comisión Quinta Constitucional Permanente ACTA NÚMERO 14 DE 2026 Legislatura 20262027 Primer Período Período Constitucional 20262030 En la ciudad de Bogotá D C, sede constitucional del Congreso de la República, el martes",
+      "url": "https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=18-12-2026&num=2037&consec=88574"
     }
   ]
 }
